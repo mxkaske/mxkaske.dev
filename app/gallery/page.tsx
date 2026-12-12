@@ -13,7 +13,7 @@ const DESCRIPTION = "Never. Stop. Looking.";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  metadataBase: new URL("https://gallery.mxkaske.dev"),
+  metadataBase: new URL("https://v3.mxkaske.dev"),
   twitter: {
     images: [`/api/og?title=${TITLE}&description=${DESCRIPTION}`],
     card: "summary_large_image",

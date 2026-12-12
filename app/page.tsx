@@ -9,7 +9,7 @@ import { Calendar } from "lucide-react";
 export const metadata: Metadata = {
   title: "mxkaske.dev",
   description: "Never. Stop. Building.",
-  metadataBase: new URL("https://mxkaske.dev"),
+  metadataBase: new URL("https://v3.mxkaske.dev"),
   twitter: {
     images: [`/api/og`],
     card: "summary_large_image",
@@ -79,7 +79,7 @@ const links: LinkProps[] = [
   { children: "openstatus.dev", href: "https://openstatus.dev" },
   {
     children: "craft.mxkaske.dev",
-    href: "https://craft.mxkaske.dev",
+    href: "/craft",
     internal: true,
   },
   { children: "light.openstatus.dev", href: "https://light.openstatus.dev" },

@@ -10,7 +10,7 @@ const DESCRIPTION = "Never. Stop. Brewing.";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  metadataBase: new URL("https://brew.mxkaske.dev"),
+  metadataBase: new URL("https://v3.mxkaske.dev"),
   twitter: {
     images: [`/api/og?title=${TITLE}&description=${DESCRIPTION}`],
     card: "summary_large_image",

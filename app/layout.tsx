@@ -16,7 +16,7 @@ const calSans = LocalFont({
 export const metadata: Metadata = {
   title: "mxkaske.dev",
   description: "Never. Stop. Crafting.",
-  metadataBase: new URL("https://mxkaske.dev"),
+  metadataBase: new URL("https://v3.mxkaske.dev"),
   twitter: {
     images: [`/api/og`],
     card: "summary_large_image",

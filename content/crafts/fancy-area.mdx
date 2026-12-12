@@ -149,7 +149,7 @@ Important implementation details are:
 
 - The `Textarea` listens to the caret position and the current word where the caret actually is and will be displayed whenever the `currentWord.startsWith(“@“)`.
 
-- We didn't wrap our `Command` Component around a `Popover` or `CommandDialog` (like we did in [`Fancy Box`](https://craft.mxkaske.dev/post/fancy-box)). The Components would focus automatically and we would lose the ability to continue writing in the textarea.
+- We didn't wrap our `Command` Component around a `Popover` or `CommandDialog` (like we did in [`Fancy Box`](/craft/post/fancy-box)). The Components would focus automatically and we would lose the ability to continue writing in the textarea.
 
 - The supported `people` are statically written inside of the code (see [data.ts](https://github.com/mxkaske/mxkaske.dev/tree/main/components/craft/fancy-area/data.ts)). A re-iteration of that **Fancy Area** Component could include dynamic data fetching via API and therefore using the `Command.Loading` Component.
 

@@ -6,27 +6,35 @@ import {
 import { MetadataRoute } from "next";
 
 const crafts = allCrafts.map((craft) => ({
-  url: `https://craft.mxkaske.dev/post/${craft.slug}`,
+  url: `https://v3.mxkaske.dev${craft.url}`,
   lastModified: craft.date,
 }));
 
 const brews = allBrews.map((brew) => ({
-  url: `https://brew.mxkaske.dev/post/${brew.slug}`,
+  url: `https://v3.mxkaske.dev${brew.url}`,
   lastModified: brew.date,
 }));
 
 const photos = allPhotos.map((photo) => ({
-  url: `https://gallery.mxkaske.dev/photo/${photo.slug}`,
+  url: `https://v3.mxkaske.dev${photo.url}`,
   lastModified: photo.date,
 }));
 
 const rest = [
   {
-    url: "https://mxkaske.dev",
+    url: "https://v3.mxkaske.dev",
     lastModified: new Date(),
   },
   {
-    url: "https://gallery.mxkaske.dev",
+    url: "https://v3.mxkaske.dev/craft",
+    lastModified: new Date(),
+  },
+  {
+    url: "https://v3.mxkaske.dev/brew",
+    lastModified: new Date(),
+  },
+  {
+    url: "https://v3.mxkaske.dev/gallery",
     lastModified: new Date(),
   },
 ];

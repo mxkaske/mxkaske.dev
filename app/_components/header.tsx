@@ -3,38 +3,33 @@
 import { cn } from "@/lib/utils";
 import { Name } from "./name";
 import { Link } from "@/components/mdx/link";
-import { Fragment, useEffect } from "react";
-import { useState } from "react";
+import { Fragment } from "react";
+import { usePathname } from "next/navigation";
 
-function subdomain() {
-  if (typeof window === "undefined") {
-    return null;
-  }
-
-  const host = window.location.host;
-  const subdomain = host.split(".")[0];
-  return subdomain;
+function section(pathname: string | null) {
+  const segment = pathname?.split("/")[1];
+  return segment ? segment : "www";
 }
 
 const level = [
   {
     name: "Home",
-    href: "https://www.mxkaske.dev",
+    href: "/",
     active: "www",
   },
   {
     name: "Craft",
-    href: "https://craft.mxkaske.dev",
+    href: "/craft",
     active: "craft",
   },
   {
     name: "Brew",
-    href: "https://brew.mxkaske.dev",
+    href: "/brew",
     active: "brew",
   },
   {
     name: "Gallery",
-    href: "https://gallery.mxkaske.dev",
+    href: "/gallery",
     active: "gallery",
   },
 ];
@@ -43,11 +38,7 @@ export function Header({
   className,
   ...props
 }: React.PropsWithChildren<React.HTMLAttributes<HTMLElement>>) {
-  const [active, setActive] = useState<string | null>(null);
-
-  useEffect(() => {
-    setActive(subdomain() ?? null);
-  }, []);
+  const active = section(usePathname());
 
   return (
     <header

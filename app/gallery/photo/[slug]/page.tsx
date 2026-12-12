@@ -29,7 +29,7 @@ export async function generateMetadata({
   const description = photo ? `${photo.location} · ${photo.camera}` : undefined;
 
   return {
-    metadataBase: new URL("https://gallery.mxkaske.dev"),
+    metadataBase: new URL("https://v3.mxkaske.dev"),
     title: photo?.title,
     description,
     twitter: {
