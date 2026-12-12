@@ -18,7 +18,7 @@ export function CraftWrapper({
     <div
       // TODO: make the height fixed and the box scrollable. That way, the container will have always the same size for different craft components. (which means avoid py/px)
       className={cn(
-        "not-prose my-12 flex w-full flex-col items-center border px-8 py-8 font-sans text-base leading-7 sm:px-16 md:px-24",
+        "not-prose my-12 flex w-full flex-col items-center border px-8 py-8 font-sans text-base normal-case leading-7 sm:px-16 md:px-24",
         className,
       )}
       {...props}

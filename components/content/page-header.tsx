@@ -15,7 +15,7 @@ export function PageHeaderTitle({
   className,
   ...props
 }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h1 className={cn("font-bold", className)} {...props} />;
+  return <h1 className={cn("page-title font-bold", className)} {...props} />;
 }
 
 /**

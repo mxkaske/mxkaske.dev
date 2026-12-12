@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- satori renders plain <img>; next/image doesn't exist inside ImageResponse */
 import { allPhotos } from "@/.content-collections/generated";
 import { ImageResponse } from "next/og";
-import { COLORS, fonts } from "../fonts";
+import { COLORS } from "../colors";
 
 export const runtime = "edge";
 
@@ -33,8 +33,8 @@ function layout({ width, height }: { width: number; height: number }) {
 /**
  * Satori has no way to tell us how wide a rendered string came out, so the size
  * is decided up front: wrap the title at each candidate size and take the first
- * pairing that holds. The face is monospaced, so every character is exactly
- * 0.6em wide and the estimate is no longer a guess.
+ * pairing that holds. No font is bundled, so the renderer's built-in sans
+ * draws the title; it averages ~0.55em per character in mixed case.
  *
  * The order encodes the preference: as large as possible over two lines, and
  * only a longer title is allowed to shrink further and take a third or fourth.
@@ -44,7 +44,7 @@ const FITS = [
   { lines: 3, sizes: [48, 40] },
   { lines: 4, sizes: [40, 32] },
 ];
-const AVG_CHAR = 0.6;
+const AVG_CHAR = 0.55;
 
 function fitTitle(title: string, width: number) {
   for (const { lines, sizes } of FITS) {
@@ -110,8 +110,7 @@ export async function GET(request: Request) {
         <div
           style={{
             display: "flex",
-            fontFamily: "mono",
-            fontWeight: 700,
+            textTransform: "lowercase",
             fontSize: titleSize,
             lineHeight: 1.2,
             color: COLORS.foreground,
@@ -124,7 +123,6 @@ export async function GET(request: Request) {
     {
       width: CANVAS.width,
       height: CANVAS.height,
-      fonts: await fonts(),
       headers: {
         "cache-control":
           "public, immutable, no-transform, max-age=31536000, s-maxage=31536000",

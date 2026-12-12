@@ -15,8 +15,12 @@
  * Weight  bold   page titles and the active nav item. Nothing else.
  * Color   foreground for what you came to read, muted-foreground for
  *         everything about it (dates, labels, separators, descriptions).
- * Italic  descriptions and taglines.
- * Links   underlined; the underline darkens on hover. Buttons are bracketed.
+ * Case    lowercase for everything in mono, set by CSS (`lowercase` on the
+ *         page column), never typed. Prose and live demos keep their case.
+ * Dates   ISO (`2026-12-01`), a fixed 10ch column to the left of a title.
+ * Links   underlined; the underline darkens on hover. Buttons and the
+ *         section nav are bracketed. Descriptions are `//` comments.
+ * Rule    one dashed hairline, under the header and above the footer.
  * Border  one hairline: 1px solid `border`, never rounded. Only around
  *         things that are objects rather than text (code blocks, live demos).
  *
@@ -138,7 +142,7 @@
     --tw-prose-hr: hsl(var(--border));
     --tw-prose-th-borders: hsl(var(--border));
     --tw-prose-td-borders: hsl(var(--border));
-    @apply max-w-none font-serif text-[17px] leading-[1.65];
+    @apply max-w-none font-serif text-[17px] normal-case leading-[1.65];
   }
 
   .prose.post :where(h1, h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
@@ -220,7 +224,14 @@
     content: "####" / "";
   }
 
-  /* Buttons wear brackets; links wear underlines. */
+  /* A page title is a level-one heading, written the way markdown would. */
+  .page-title::before {
+    @apply font-normal text-muted-foreground;
+    content: "# ";
+    content: "# " / "";
+  }
+
+  /* Buttons and the section nav wear brackets; other links wear underlines. */
   .bracketed::before {
     @apply text-muted-foreground;
     content: "[";
@@ -231,8 +242,11 @@
     content: "]";
     content: "]" / "";
   }
+  /* The current choice (section, theme) keeps its brackets lit. */
   .bracketed:hover::before,
-  .bracketed:hover::after {
+  .bracketed:hover::after,
+  .bracketed:is([aria-current="page"], [aria-pressed="true"])::before,
+  .bracketed:is([aria-current="page"], [aria-pressed="true"])::after {
     @apply text-foreground;
   }
 }

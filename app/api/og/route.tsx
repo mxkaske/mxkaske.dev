@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { COLORS, fonts } from "./fonts";
+import { COLORS } from "./colors";
 
 export const runtime = "edge";
 
@@ -19,29 +19,21 @@ export async function GET(request: Request) {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 80,
-        fontFamily: "mono",
         fontSize: 36,
         lineHeight: 1.4,
+        textTransform: "lowercase",
         backgroundColor: COLORS.background,
         color: COLORS.foreground,
       }}
     >
-      <div style={{ display: "flex", fontWeight: 700 }}>mxkaske</div>
+      <div style={{ display: "flex" }}>mxkaske</div>
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", fontWeight: 700, fontSize: 56 }}>
-          {title ?? TITLE}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            fontStyle: "italic",
-            color: COLORS.muted,
-          }}
-        >
-          {description ?? DESCRIPTION}
+        <div style={{ display: "flex", fontSize: 56 }}>{title ?? TITLE}</div>
+        <div style={{ display: "flex", color: COLORS.muted }}>
+          {`// ${description ?? DESCRIPTION}`}
         </div>
       </div>
     </div>,
-    { width: 1200, height: 630, fonts: await fonts() },
+    { width: 1200, height: 630 },
   );
 }

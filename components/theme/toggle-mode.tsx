@@ -19,6 +19,9 @@ export function ModeToggle() {
 
   return (
     <div role="group" aria-label="Theme">
+      <span className="text-muted-foreground" aria-hidden>
+        theme:{" "}
+      </span>
       {themes.map((value, index) => {
         const current = mounted && theme === value;
         return (

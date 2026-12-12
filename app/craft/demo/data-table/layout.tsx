@@ -11,7 +11,8 @@ export default function BaseLayout({
 }) {
   return (
     <main className="container mx-auto flex min-h-screen flex-col gap-8 px-4 py-8">
-      <p className="font-mono text-sm italic leading-6 text-muted-foreground">
+      <p className="font-mono text-sm lowercase leading-6 text-muted-foreground">
+        <span aria-hidden>{"// "}</span>
         Work in progress
       </p>
       <div className="flex flex-1 flex-col">{children}</div>

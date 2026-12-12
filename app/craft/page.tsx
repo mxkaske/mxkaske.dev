@@ -32,19 +32,17 @@ const sortedCrafts = [...allCrafts].sort((a, b) =>
 export default function Page() {
   return (
     <BasicLayout>
-      <h1 className="mb-6 font-bold">Never. Stop. Crafting.</h1>
-      <ul className="space-y-4 sm:space-y-2">
+      <h1 className="page-title mb-6 font-bold">Never. Stop. Crafting.</h1>
+      <ul className="space-y-3">
         {sortedCrafts.map((post) => (
           <li key={post.slug}>
-            {/* One link per row. The date column is a fixed 12ch — the width
-              of "Dec 01, 2026" in mono — so every title starts on the same
-              column, and a title too long for the row is cut with an ellipsis
-              (the full title opens the post). Below `sm` a 12ch column would
-              leave a title ~20 characters, so the date stacks above it and
-              the title wraps instead. */}
+            {/* The whole row is one link: date, title and comment. The date
+              column is a fixed 10ch, the width of an ISO date in mono, so
+              every title and its comment share one left edge. Below `sm`
+              the date stacks above the title. */}
             <Link
               href={post.url}
-              className="group grid sm:grid-cols-[12ch_minmax(0,1fr)] sm:gap-x-[2ch] sm:py-1"
+              className="group grid sm:grid-cols-[10ch_minmax(0,1fr)] sm:gap-x-[2ch]"
             >
               <time
                 dateTime={post.date.toISOString()}
@@ -52,19 +50,23 @@ export default function Page() {
               >
                 {formatDay(post.date)}
               </time>
-              <span className="sm:truncate">
+              <span className="min-w-0">
                 <span className="underline decoration-muted-foreground/50 underline-offset-[3px] group-hover:decoration-foreground">
                   {post.title}
                 </span>
               </span>
-              {/* Description: second line, under the title column, wraps. */}
-              <span className="italic text-muted-foreground sm:col-start-2">
+              {/* Description: a comment under the title. */}
+              <span className="text-muted-foreground sm:col-start-2">
+                <span aria-hidden>{"// "}</span>
                 {post.description}
               </span>
             </Link>
           </li>
         ))}
       </ul>
+      <p className="mt-6 text-muted-foreground">
+        {sortedCrafts.length} entries
+      </p>
     </BasicLayout>
   );
 }

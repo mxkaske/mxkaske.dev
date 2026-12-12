@@ -2,19 +2,12 @@ export function formatNumber(value: number) {
   return new Intl.NumberFormat("en-US").format(value);
 }
 
-/** "Dec 2026": always 8 characters, matching formatDay's short month. */
+/** "2026-12": the month of an ISO date. */
 export function formatMonth(date: Date) {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-  }).format(date);
+  return date.toISOString().slice(0, 7);
 }
 
-/** "Dec 01, 2026": always 12 characters, so dates line up in a mono column. */
+/** "2026-12-01": ISO, always 10 characters, so dates line up in a mono column. */
 export function formatDay(date: Date) {
-  return new Intl.DateTimeFormat("en-US", {
-    day: "2-digit",
-    year: "numeric",
-    month: "short",
-  }).format(date);
+  return date.toISOString().slice(0, 10);
 }

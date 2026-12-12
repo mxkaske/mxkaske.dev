@@ -25,18 +25,14 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <BasicLayout>
-      <h1 className="mb-6 font-bold">Never. Stop. Building.</h1>
+      <h1 className="page-title mb-6 font-bold">Never. Stop. Building.</h1>
       <div className="space-y-6">
         <section>
           <h2 className="text-muted-foreground">Building</h2>
           <ul>
             {links.map(({ year, note, ...props }) => (
-              <li key={props.href} className="flex gap-[2ch]">
-                <span className="text-muted-foreground">{year}</span>
-                <Link {...props} />
-                {note ? (
-                  <span className="italic text-muted-foreground">{note}</span>
-                ) : null}
+              <li key={props.href}>
+                <Row year={year} note={note} {...props} />
               </li>
             ))}
           </ul>
@@ -60,9 +56,8 @@ export default function Home() {
           <h2 className="text-muted-foreground">Versioning</h2>
           <ul>
             {versions.map(({ year, ...props }) => (
-              <li key={props.href} className="flex gap-[2ch]">
-                <span className="text-muted-foreground">{year}</span>
-                <Link {...props} />
+              <li key={props.href}>
+                <Row year={year} {...props} />
               </li>
             ))}
           </ul>
@@ -73,6 +68,32 @@ export default function Home() {
         </section>
       </div>
     </BasicLayout>
+  );
+}
+
+/**
+ * The whole line is the link, from the year to the end of the column; only
+ * the name is underlined, so it still reads as the thing you are opening.
+ */
+function Row({
+  year,
+  note,
+  children,
+  ...props
+}: LinkProps & { year: number; note?: string }) {
+  return (
+    <Link className="group flex gap-[2ch] no-underline" {...props}>
+      <span className="text-muted-foreground">{year}</span>
+      <span className="underline decoration-muted-foreground/50 underline-offset-[3px] group-hover:decoration-foreground">
+        {children}
+      </span>
+      {note ? (
+        <span className="text-muted-foreground">
+          <span aria-hidden>{"// "}</span>
+          {note}
+        </span>
+      ) : null}
+    </Link>
   );
 }
 
