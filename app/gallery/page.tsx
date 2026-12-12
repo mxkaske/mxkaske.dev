@@ -1,4 +1,5 @@
 import { allPhotos } from "@/.content-collections/generated";
+import { PageHeaderTitle } from "@/components/content/page-header";
 import { PhotoImage } from "@/components/gallery/photo-image";
 import { formatDay } from "@/lib/formats";
 import { cn } from "@/lib/utils";
@@ -40,7 +41,9 @@ export default function Page() {
   return (
     <BasicLayout>
       <div>
-        <h1 className="page-title mb-6 font-bold">Never. Stop. Looking.</h1>
+        <PageHeaderTitle className="mb-6">
+          Never. Stop. Looking.
+        </PageHeaderTitle>
         {/* Tile height comes from the tile's own aspect ratio, not a fixed row
           track. A constant track height only matches the photo at one viewport
           width — everywhere else the column has grown or shrunk underneath it,

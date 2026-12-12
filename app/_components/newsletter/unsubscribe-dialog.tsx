@@ -12,16 +12,8 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { unsubscribe } from "./action";
 import { DialogTriggerProps } from "@radix-ui/react-dialog";
-
-/**
- * The field is a line to write on; the button is a bracketed word, like
- * every button on the site. Shared with the subscribe form. 16px below `sm` so iOS Safari
- * doesn't zoom in on focus.
- */
-export const fieldClassName =
-  "w-full min-w-0 rounded-none border-0 border-b border-muted-foreground/50 bg-transparent px-0 py-1 text-base placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:outline-none sm:text-sm";
-export const buttonClassName =
-  "bracketed -my-2 shrink-0 py-2 disabled:text-muted-foreground";
+import { Button } from "@/components/content/button";
+import { Input } from "@/components/content/input";
 
 export function UnsubscribeDialog(props: DialogTriggerProps) {
   const [isPending, startTransition] = useTransition();
@@ -54,8 +46,8 @@ export function UnsubscribeDialog(props: DialogTriggerProps) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="bracketed text-foreground" {...props}>
-        unsubscribe
+      <DialogTrigger asChild {...props}>
+        <Button size="text">Unsubscribe</Button>
       </DialogTrigger>
       {/* Portalled to <body>, outside the page column, so it restates the
           column's type. */}
@@ -73,25 +65,24 @@ export function UnsubscribeDialog(props: DialogTriggerProps) {
           <label htmlFor="unsubscribe-email" className="sr-only">
             Email
           </label>
-          <input
+          <Input
             id="unsubscribe-email"
             name="email"
             type="email"
             autoComplete="email"
             placeholder="max@openstatus.dev"
-            className={fieldClassName}
             required
           />
         </form>
         <DialogFooter>
-          <button
+          <Button
             form="unsubscribe"
             type="submit"
+            size="flush"
             disabled={isPending}
-            className={buttonClassName}
           >
-            unsubscribe
-          </button>
+            Unsubscribe
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

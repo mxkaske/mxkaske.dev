@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import React from "react";
+import { InlineList } from "./inline-list";
 
 /**
  * The block every post opens with: a bold title and a muted meta line.
@@ -18,30 +19,15 @@ export function PageHeaderTitle({
   return <h1 className={cn("page-title font-bold", className)} {...props} />;
 }
 
-/**
- * The `|` between items belongs to the meta line, not to the caller — written
- * out by hand at each call site it drifts. Pass the values, get the separators.
- */
+/** Pass the values, get the `|` separators. */
 export function PageHeaderMeta({
   className,
-  children,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div
+    <InlineList
       className={cn("flex flex-wrap text-muted-foreground", className)}
       {...props}
-    >
-      {React.Children.toArray(children).map((child, index) => (
-        <React.Fragment key={index}>
-          {index > 0 ? (
-            <span className="mx-[1ch]" aria-hidden>
-              |
-            </span>
-          ) : null}
-          {child}
-        </React.Fragment>
-      ))}
-    </div>
+    />
   );
 }

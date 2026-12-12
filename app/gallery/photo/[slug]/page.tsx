@@ -7,6 +7,7 @@ import {
 } from "@/components/content/page-header";
 import { PaginationFooter } from "@/components/content/pagination-footer";
 import { ViewsNumber } from "@/components/content/views-number";
+import { linkVariants } from "@/components/mdx/link";
 import { PhotoImage } from "@/components/gallery/photo-image";
 import { formatDay } from "@/lib/formats";
 import type { Metadata } from "next";
@@ -97,7 +98,7 @@ export default async function PhotoPage({
             <a
               href={photo.image}
               download={photo.image.split("/").pop()}
-              className="text-foreground underline decoration-muted-foreground/50 underline-offset-[3px] hover:decoration-foreground"
+              className={linkVariants()}
             >
               Download
             </a>

@@ -2,7 +2,8 @@
 
 import { cn } from "@/lib/utils";
 import { Name } from "./name";
-import { Link } from "@/components/mdx/link";
+import { Button } from "@/components/content/button";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 
@@ -67,19 +68,16 @@ export function Header({
         as rows under the header. The section is only known after mount, so
         the label stays hidden (but keeps its place) until then, rather than
         flashing a wrong one. */}
-      <button
+      <Button
         type="button"
         aria-expanded={open}
         aria-controls={navId}
         onClick={() => setOpen((value) => !value)}
-        className={cn(
-          "bracketed py-2 lowercase sm:hidden",
-          !active && "invisible",
-        )}
+        className={cn("sm:hidden", !active && "invisible")}
       >
         {level.find((item) => item.active === active)?.name ?? "menu"}{" "}
         <span aria-hidden>{open ? "-" : "+"}</span>
-      </button>
+      </Button>
       <nav
         id={navId}
         aria-label="Sections"
@@ -89,19 +87,18 @@ export function Header({
         )}
       >
         {level.map((item) => (
-          <Link
-            key={item.name}
-            href={item.href}
-            aria-current={active === item.active ? "page" : undefined}
-            onClick={() => setOpen(false)}
-            // Bracketed like every button: the brackets turn foreground on
-            // hover. Rows on a phone are full-width and 44px tall; in the
-            // desktop row the padding only grows the tap target.
-            className="bracketed py-2.5 no-underline aria-[current=page]:font-bold sm:py-2"
-            internal
-          >
-            {item.name}
-          </Link>
+          // Bracketed like every button: the brackets turn foreground on
+          // hover. Rows on a phone are full-width and 44px tall; in the
+          // desktop row the padding only grows the tap target.
+          <Button key={item.name} asChild className="py-2.5 sm:py-2">
+            <Link
+              href={item.href}
+              aria-current={active === item.active ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {item.name}
+            </Link>
+          </Button>
         ))}
       </nav>
     </header>

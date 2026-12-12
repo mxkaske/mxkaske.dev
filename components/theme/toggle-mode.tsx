@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useTheme } from "next-themes";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/content/button";
 
 const themes = ["light", "dark", "system"] as const;
 
@@ -26,14 +26,14 @@ export function ModeToggle() {
         const current = mounted && theme === value;
         return (
           <React.Fragment key={value}>
-            <button
+            <Button
               type="button"
+              size="flush"
               onClick={() => setTheme(value)}
               aria-pressed={current}
-              className={cn("bracketed -my-2 py-2", current && "font-bold")}
             >
               {value}
-            </button>
+            </Button>
             {index < themes.length - 1 && " "}
           </React.Fragment>
         );

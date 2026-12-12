@@ -20,7 +20,8 @@
  * Dates   ISO (`2026-12-01`), a fixed 10ch column to the left of a title.
  * Links   underlined; the underline darkens on hover. Buttons and the
  *         section nav are bracketed. Descriptions are `//` comments.
- * Rule    one dashed hairline, under the header and above the footer.
+ * Rule    one dashed hairline: under the header, above the footer, and
+ *         between the sections of a page.
  * Border  one hairline: 1px solid `border`, never rounded. Only around
  *         things that are objects rather than text (code blocks, live demos).
  *

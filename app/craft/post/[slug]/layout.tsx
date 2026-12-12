@@ -1,6 +1,5 @@
 import { allCrafts } from "@/.content-collections/generated";
 import { BasicLayout } from "@/app/_components/basic-layout";
-import { Footer } from "@/app/_components/footer";
 import { Metadata } from "next";
 
 export async function generateMetadata({

@@ -1,4 +1,5 @@
 import { Footer } from "@/app/_components/footer";
+import { Comment } from "@/components/content/comment";
 
 /**
  * The table is the showcased work and keeps its sans; only the note above it
@@ -11,9 +12,8 @@ export default function BaseLayout({
 }) {
   return (
     <main className="container mx-auto flex min-h-screen flex-col gap-8 px-4 py-8">
-      <p className="font-mono text-sm lowercase leading-6 text-muted-foreground">
-        <span aria-hidden>{"// "}</span>
-        Work in progress
+      <p className="font-mono text-sm lowercase leading-6">
+        <Comment>Work in progress</Comment>
       </p>
       <div className="flex flex-1 flex-col">{children}</div>
       <Footer className="font-mono text-sm leading-6" />

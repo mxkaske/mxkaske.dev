@@ -1,5 +1,14 @@
 import { Metadata } from "next";
-import { Fragment } from "react";
+import {
+  Entry,
+  EntryDate,
+  EntryList,
+  EntryNote,
+  EntryTitle,
+} from "@/components/content/entry";
+import { InlineList } from "@/components/content/inline-list";
+import { PageHeaderTitle } from "@/components/content/page-header";
+import { Rule } from "@/components/content/rule";
 import { Link, LinkProps } from "@/components/mdx/link";
 import { BasicLayout } from "./_components/basic-layout";
 import { NewsletterForm } from "./_components/newsletter/form";
@@ -25,80 +34,54 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <BasicLayout>
-      <h1 className="page-title mb-6 font-bold">Never. Stop. Building.</h1>
-      <p className="mb-6 text-pretty text-muted-foreground">
+      <PageHeaderTitle className="mb-6">Never. Stop. Building.</PageHeaderTitle>
+      <p className="text-pretty text-muted-foreground">
         I&apos;m the co-founder of{" "}
         <Link href="https://openstatus.dev">openstatus.dev</Link>, the open
         source status page, uptime monitoring and incident response platform.
       </p>
-      <div className="space-y-6">
+      <div className="mt-6 space-y-6">
+        <Rule />
         <section>
           <h2 className="text-muted-foreground">Building</h2>
-          <ul>
-            {links.map(({ year, note, ...props }) => (
-              <li key={props.href}>
-                <Row year={year} note={note} {...props} />
-              </li>
+          <EntryList>
+            {links.map(({ year, note, children, ...props }) => (
+              <Entry key={props.href} {...props}>
+                <EntryDate>{year}</EntryDate>
+                <EntryTitle>{children}</EntryTitle>
+                {note ? <EntryNote>{note}</EntryNote> : null}
+              </Entry>
             ))}
-          </ul>
+          </EntryList>
         </section>
+        <Rule />
         <section>
           <h2 className="text-muted-foreground">Sharing</h2>
-          <p>
-            {socials.map((props, index) => (
-              <Fragment key={props.href}>
-                {index > 0 ? (
-                  <span aria-hidden className="mx-[1ch] text-muted-foreground">
-                    |
-                  </span>
-                ) : null}
-                <Link {...props} />
-              </Fragment>
+          <InlineList>
+            {socials.map((props) => (
+              <Link key={props.href} {...props} />
             ))}
-          </p>
+          </InlineList>
         </section>
+        <Rule />
         <section>
           <h2 className="text-muted-foreground">Versioning</h2>
-          <ul>
-            {versions.map(({ year, ...props }) => (
-              <li key={props.href}>
-                <Row year={year} {...props} />
-              </li>
+          <EntryList>
+            {versions.map(({ year, children, ...props }) => (
+              <Entry key={props.href} {...props}>
+                <EntryDate>{year}</EntryDate>
+                <EntryTitle>{children}</EntryTitle>
+              </Entry>
             ))}
-          </ul>
+          </EntryList>
         </section>
+        <Rule />
         <section>
           <h2 className="text-muted-foreground">Newsletter</h2>
           <NewsletterForm />
         </section>
       </div>
     </BasicLayout>
-  );
-}
-
-/**
- * The whole line is the link, from the year to the end of the column; only
- * the name is underlined, so it still reads as the thing you are opening.
- */
-function Row({
-  year,
-  note,
-  children,
-  ...props
-}: LinkProps & { year: number; note?: string }) {
-  return (
-    <Link className="group flex gap-[2ch] no-underline" {...props}>
-      <span className="text-muted-foreground">{year}</span>
-      <span className="underline decoration-muted-foreground/50 underline-offset-[3px] group-hover:decoration-foreground">
-        {children}
-      </span>
-      {note ? (
-        <span className="text-muted-foreground">
-          <span aria-hidden>{"// "}</span>
-          {note}
-        </span>
-      ) : null}
-    </Link>
   );
 }
 

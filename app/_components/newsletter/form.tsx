@@ -4,11 +4,9 @@ import { subscribe } from "./action";
 import { useTransition } from "react";
 import { toast } from "sonner";
 import { generateServerActionPromise } from "@/lib/promise";
-import {
-  UnsubscribeDialog,
-  buttonClassName,
-  fieldClassName,
-} from "./unsubscribe-dialog";
+import { Button } from "@/components/content/button";
+import { Input } from "@/components/content/input";
+import { UnsubscribeDialog } from "./unsubscribe-dialog";
 
 // How to avoid reseting the form: https://github.com/facebook/react/issues/29034#issuecomment-2398001316
 // Send toast notification on submission: https://github.com/vercel/next.js/discussions/67660
@@ -43,18 +41,22 @@ export function NewsletterForm() {
         <label htmlFor="subscribe-email" className="sr-only">
           Email
         </label>
-        <input
+        <Input
           id="subscribe-email"
           name="email"
           type="email"
           autoComplete="email"
           placeholder="max@openstatus.dev"
-          className={fieldClassName}
           required
         />
-        <button type="submit" disabled={isPending} className={buttonClassName}>
-          subscribe
-        </button>
+        <Button
+          type="submit"
+          size="flush"
+          disabled={isPending}
+          className="shrink-0"
+        >
+          Subscribe
+        </Button>
       </form>
       <p className="max-w-lg text-xs leading-5 text-muted-foreground">
         Thanks for your trust. You will rarely receive an email from me. But

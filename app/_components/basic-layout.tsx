@@ -1,3 +1,4 @@
+import { Rule } from "@/components/content/rule";
 import { cn } from "@/lib/utils";
 import { Footer } from "./footer";
 import { Header } from "./header";
@@ -7,9 +8,6 @@ import { Header } from "./header";
  * the type system in styles/globals.css); children only change color, weight
  * or style, never size.
  */
-// The only rule on the site: a dashed hairline above and below the page.
-const rule = "border-t border-dashed border-muted-foreground/40";
-
 export function BasicLayout({
   children,
   className,
@@ -25,9 +23,9 @@ export function BasicLayout({
       )}
     >
       <Header />
-      <hr className={rule} />
+      <Rule />
       <main className="flex flex-1 flex-col">{children}</main>
-      <hr className={rule} />
+      <Rule />
       <Footer />
     </div>
   );

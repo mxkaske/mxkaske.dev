@@ -1,3 +1,4 @@
+import { InlineList } from "@/components/content/inline-list";
 import { Link } from "@/components/mdx/link";
 import { ModeToggle } from "@/components/theme/toggle-mode";
 import { cn } from "@/lib/utils";
@@ -14,23 +15,17 @@ export function Footer({
       )}
       {...props}
     >
-      <div>
+      <InlineList>
         <Link href="https://x.com/mxkaske" className="py-2">
           X
         </Link>
-        <span className="mx-2 text-muted-foreground" aria-hidden>
-          |
-        </span>
         <Link href="https://github.com/mxkaske/mxkaske.dev" className="py-2">
           GitHub
         </Link>
-        <span className="mx-2 text-muted-foreground" aria-hidden>
-          |
-        </span>
         <Link href="https://openstatus.dev" className="py-2">
           OpenStatus
         </Link>
-      </div>
+      </InlineList>
       <ModeToggle />
     </footer>
   );
