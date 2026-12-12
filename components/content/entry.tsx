@@ -23,7 +23,8 @@ export function EntryList({
 }
 
 /**
- * inline   date, title and note on one line.
+ * inline   date, title and note on one line. On touch the row is padded to
+ *          44px, since these lists stack with no gap.
  * stacked  the date is a fixed 10ch column, the width of an ISO date in mono,
  *          so every title and its note share one left edge. Below `sm` the
  *          date stacks above the title.
@@ -31,7 +32,7 @@ export function EntryList({
 const entryVariants = cva("", {
   variants: {
     layout: {
-      inline: "flex gap-[2ch]",
+      inline: "flex gap-[2ch] [@media(pointer:coarse)]:py-2.5",
       stacked: "grid sm:grid-cols-[10ch_minmax(0,1fr)] sm:gap-x-[2ch]",
     },
   },

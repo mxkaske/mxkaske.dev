@@ -18,8 +18,8 @@ const buttonVariants = cva(
   {
     variants: {
       size: {
-        default: "py-2",
-        flush: "-my-2 py-2",
+        default: "py-2.5",
+        flush: "-my-2.5 py-2.5",
         text: "",
       },
     },

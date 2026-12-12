@@ -36,8 +36,9 @@ export default async function CraftPage({
         <PageHeaderMeta>
           <span>{formatMonth(new Date(post.date))}</span>
           <span>{post.readingTime}</span>
-          <ViewsNumber />
           <Link href={post.githubUrl}>Source code</Link>
+          {/* Last: its width changes when the count arrives. */}
+          <ViewsNumber />
         </PageHeaderMeta>
       </PageHeader>
       <Content post={post} />

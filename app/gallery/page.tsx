@@ -100,7 +100,7 @@ export default function Page() {
                       // or a sunlit slope. Extra stops hold the scrim dark
                       // through both caption lines and only then fall away.
                       "bg-[linear-gradient(to_top,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.65)_35%,rgba(0,0,0,0.25)_70%,transparent_100%)]",
-                      "translate-y-2 opacity-0 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none",
+                      "translate-y-2 opacity-0 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none",
                       "group-hover:translate-y-0 group-hover:opacity-100",
                       // Keyboard users tab to the link, so mirror hover on focus.
                       "group-focus-visible:translate-y-0 group-focus-visible:opacity-100",

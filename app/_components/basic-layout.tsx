@@ -18,7 +18,7 @@ export function BasicLayout({
   return (
     <div
       className={cn(
-        "mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-4 py-8 font-mono text-sm lowercase tabular-nums leading-6 antialiased sm:px-6 sm:py-12",
+        "mx-auto flex min-h-dvh max-w-2xl flex-col gap-6 px-4 py-8 font-mono text-sm lowercase tabular-nums leading-6 sm:px-6 sm:py-12",
         className,
       )}
     >

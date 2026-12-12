@@ -92,7 +92,6 @@ export default async function PhotoPage({
           <PageHeaderTitle>{photo.title}</PageHeaderTitle>
           <PageHeaderMeta>
             <span>{photo.readingTime}</span>
-            <ViewsNumber />
             {/* Same-origin, so `download` names the file the visitor gets
                 instead of navigating them to the raw asset. */}
             <a
@@ -102,6 +101,8 @@ export default async function PhotoPage({
             >
               Download
             </a>
+            {/* Last: its width changes when the count arrives. */}
+            <ViewsNumber />
           </PageHeaderMeta>
         </PageHeader>
         <div
@@ -115,8 +116,8 @@ export default async function PhotoPage({
             sizes={`(min-width: 920px) ${Math.round((CONTENT_WIDTH * widthShare) / 100)}px, ${Math.round(widthShare)}vw`}
           />
         </div>
-        {/* Same 12ch label column as the dates on the index pages. */}
-        <dl className="my-6 grid grid-cols-[12ch_1fr] gap-x-[2ch] [&_dt]:text-muted-foreground">
+        {/* Same 10ch label column as the dates on the index pages. */}
+        <dl className="my-6 grid grid-cols-[10ch_1fr] gap-x-[2ch] [&_dt]:text-muted-foreground">
           <dt>Date</dt>
           <dd>{formatDay(new Date(photo.date))}</dd>
           <dt>Location</dt>

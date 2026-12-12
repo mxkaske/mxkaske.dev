@@ -1,7 +1,7 @@
 "use client";
 
 import { subscribe } from "./action";
-import { useTransition } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { generateServerActionPromise } from "@/lib/promise";
 import { Button } from "@/components/content/button";
@@ -12,7 +12,9 @@ import { UnsubscribeDialog } from "./unsubscribe-dialog";
 // Send toast notification on submission: https://github.com/vercel/next.js/discussions/67660
 
 export function NewsletterForm() {
-  const [isPending, startTransition] = useTransition();
+  // Not useTransition: on React 18 it does not wait for the promise, so the
+  // button was never disabled while the request was in flight.
+  const [isPending, setIsPending] = useState(false);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,17 +23,19 @@ export function NewsletterForm() {
     };
     const values = { email: form.email.value };
 
-    startTransition(() => {
-      toast.promise(generateServerActionPromise(subscribe(values)), {
-        success: (value) => {
-          return value?.message ?? "Thanks for subscribing!";
-        },
-        loading: "Subscribing...",
-        error: (error) => {
-          if (error instanceof Error) return error.message;
-          return "Something went wrong. Please try again.";
-        },
-      });
+    if (isPending) return;
+    setIsPending(true);
+    const promise = generateServerActionPromise(subscribe(values));
+    promise.catch(() => {}).finally(() => setIsPending(false));
+    toast.promise(promise, {
+      success: (value) => {
+        return value?.message ?? "Thanks for subscribing!";
+      },
+      loading: "Subscribing...",
+      error: (error) => {
+        if (error instanceof Error) return error.message;
+        return "Something went wrong. Please try again.";
+      },
     });
   }
 

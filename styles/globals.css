@@ -71,7 +71,7 @@
     --muted-foreground: 0 0% 60%;
 
     --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 65%;
+    --popover-foreground: 0 0% 91%;
 
     --card: 0 0% 5%;
     --card-foreground: 0 0% 91%;
@@ -91,7 +91,7 @@
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
 
-    --ring: 0 0% 17%;
+    --ring: 0 0% 60%;
 
     --radius: 0.5rem;
   }
@@ -106,6 +106,8 @@
     font-feature-settings:
       "rlig" 1,
       "calt" 1;
+    /* A missing bold or italic shows as missing rather than being faked. */
+    font-synthesis: none;
   }
 
   /* Components that draw their own ring opt out with `focus-visible:outline-none`. */
@@ -226,6 +228,9 @@
   }
 
   /* A page title is a level-one heading, written the way markdown would. */
+  .page-title {
+    text-wrap: balance;
+  }
   .page-title::before {
     @apply font-normal text-muted-foreground;
     content: "# ";

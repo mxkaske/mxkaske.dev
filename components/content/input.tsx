@@ -3,8 +3,8 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * The site's field: a line to write on. 16px below `sm` so iOS Safari doesn't
- * zoom in on focus.
+ * The site's field: a line to write on. 16px on touch devices (any width, an iPad
+ * included) so iOS Safari doesn't zoom in on focus.
  */
 const Input = React.forwardRef<
   HTMLInputElement,
@@ -13,7 +13,7 @@ const Input = React.forwardRef<
   return (
     <input
       className={cn(
-        "w-full min-w-0 rounded-none border-0 border-b border-muted-foreground/50 bg-transparent px-0 py-1 text-base placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:outline-none sm:text-sm",
+        "w-full min-w-0 rounded-none border-0 border-b border-muted-foreground bg-transparent px-0 py-1 text-base placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:outline-none [@media(pointer:fine)]:text-sm",
         className,
       )}
       ref={ref}
