@@ -1,5 +1,3 @@
-const { fontFamily } = require("tailwindcss/defaultTheme");
-
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
@@ -7,6 +5,8 @@ module.exports = {
     "app/**/*.{ts,tsx}",
     "components/**/*.{ts,tsx}",
     "content/**/*.mdx",
+    // Class names the rehype plugins add, e.g. `heading-anchor`.
+    "content/plugins/*.ts",
   ],
   theme: {
     container: {
@@ -64,9 +64,18 @@ module.exports = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      // sans and mono stay Tailwind's system stacks. Only serif is replaced:
+      // the default leads with ui-serif, which Safari maps to New York and
+      // Chrome ignores, so the same page would change face between browsers.
       fontFamily: {
-        sans: ["var(--font-sans)", ...fontFamily.sans],
-        cal: ["var(--font-calsans)"],
+        serif: [
+          "Charter",
+          '"Bitstream Charter"',
+          '"Sitka Text"',
+          "Cambria",
+          "Georgia",
+          "serif",
+        ],
       },
       keyframes: {
         "accordion-down": {

@@ -2,42 +2,39 @@
 
 import * as React from "react";
 import { useTheme } from "next-themes";
+import { cn } from "@/lib/utils";
 
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Laptop, Moon, Sun } from "lucide-react";
+const themes = ["light", "dark", "system"] as const;
 
+/**
+ * All three choices in plain sight, bracketed like every button; the current
+ * one is set bold, the same way the header marks the current section. The theme is
+ * unknown until mount, so nothing is marked on the server render.
+ */
 export function ModeToggle() {
-  const { setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => setMounted(true), []);
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="w-9 px-0">
-          <Sun className="rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
-          <Sun className="mr-2 h-4 w-4" />
-          <span>Light</span>
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
-          <Moon className="mr-2 h-4 w-4" />
-          <span>Dark</span>
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
-          <Laptop className="mr-2 h-4 w-4" />
-          <span>System</span>
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <div role="group" aria-label="Theme">
+      {themes.map((value, index) => {
+        const current = mounted && theme === value;
+        return (
+          <React.Fragment key={value}>
+            <button
+              type="button"
+              onClick={() => setTheme(value)}
+              aria-pressed={current}
+              className={cn("bracketed -my-2 py-2", current && "font-bold")}
+            >
+              {value}
+            </button>
+            {index < themes.length - 1 && " "}
+          </React.Fragment>
+        );
+      })}
+    </div>
   );
 }

@@ -1,17 +1,7 @@
-import { BGGrid } from "@/components/craft/bg-grid";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import "@/styles/globals.css";
 import { Metadata } from "next";
-import { Inter } from "next/font/google";
-import LocalFont from "next/font/local";
-
-const inter = Inter({ subsets: ["latin"] });
-
-const calSans = LocalFont({
-  src: "../public/fonts/CalSans-SemiBold.ttf",
-  variable: "--font-calsans",
-});
 
 export const metadata: Metadata = {
   title: "mxkaske.dev",
@@ -38,9 +28,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} ${calSans.variable}`}>
+      <body className="font-sans">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <BGGrid>{children}</BGGrid>
+          {children}
           <Toaster />
         </ThemeProvider>
       </body>

@@ -1,4 +1,3 @@
-import React from "react";
 import { allBrews } from "@/.content-collections/generated";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -25,33 +24,46 @@ export const metadata: Metadata = {
   },
 };
 
+const sortedBrews = [...allBrews].sort((a, b) =>
+  a.date.getTime() > b.date.getTime() ? -1 : 1,
+);
+
 export default function Page() {
   return (
-    <div className="space-y-8">
-      <h1 className="font-cal text-3xl text-foreground">
-        Never. Stop. Brewing.
-      </h1>
-      <div className="flex flex-col gap-6 sm:gap-8">
-        {allBrews
-          .sort((a, b) => (a.date.getTime() > b.date.getTime() ? -1 : 1))
-          .map((post) => {
-            return (
-              <Link key={post.slug} href={post.url} className="group">
-                <p className="font-mono text-xs font-light text-muted-foreground">
-                  <span>{formatDay(new Date(post.date))}</span>
-                  <span className="mx-1">·</span>
-                  <span>{post.readingTime}</span>
-                </p>
-                <p className="font-cal text-xl text-foreground group-hover:underline">
+    <>
+      <h1 className="mb-6 font-bold">Never. Stop. Brewing.</h1>
+      <ul className="space-y-4 sm:space-y-2">
+        {sortedBrews.map((post) => (
+          <li key={post.slug}>
+            {/* One link per row. The date column is a fixed 12ch — the width
+              of "Dec 01, 2026" in mono — so every title starts on the same
+              column, and a title too long for the row is cut with an ellipsis
+              (the full title opens the post). Below `sm` a 12ch column would
+              leave a title ~20 characters, so the date stacks above it and
+              the title wraps instead. */}
+            <Link
+              href={post.url}
+              className="group grid sm:grid-cols-[12ch_minmax(0,1fr)] sm:gap-x-[2ch] sm:py-1"
+            >
+              <time
+                dateTime={post.date.toISOString()}
+                className="text-muted-foreground"
+              >
+                {formatDay(post.date)}
+              </time>
+              <span className="sm:truncate">
+                <span className="underline decoration-muted-foreground/50 underline-offset-[3px] group-hover:decoration-foreground">
                   {post.title}
-                </p>
-                <p className="font-light text-muted-foreground">
-                  {post.description}
-                </p>
-              </Link>
-            );
-          })}
-      </div>
-    </div>
+                </span>
+              </span>
+              {/* Description: second line, under the title column, wraps. */}
+              <span className="italic text-muted-foreground sm:col-start-2">
+                {post.description}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

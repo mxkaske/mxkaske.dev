@@ -39,10 +39,8 @@ const sortedPhotos = [...allPhotos].sort((a, b) =>
 export default function Page() {
   return (
     <BasicLayout>
-      <div className="space-y-8">
-        <h1 className="font-cal text-3xl text-foreground">
-          Never. Stop. Looking.
-        </h1>
+      <div>
+        <h1 className="mb-6 font-bold">Never. Stop. Looking.</h1>
         {/* Tile height comes from the tile's own aspect ratio, not a fixed row
           track. A constant track height only matches the photo at one viewport
           width — everywhere else the column has grown or shrunk underneath it,
@@ -59,7 +57,7 @@ export default function Page() {
           share a two-column row, so the horizontal wrapped and left the cell
           beside the vertical empty; dense pulls a later single-column tile up
           into it. It's a no-op at four columns, where the set already packs. */}
-        <div className="grid grid-flow-row-dense grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-flow-row-dense grid-cols-2 gap-1 sm:grid-cols-4">
           {sortedPhotos.map((photo, index) => {
             const wide = photo.orientation === "horizontal";
             return (
@@ -112,12 +110,14 @@ export default function Page() {
                     {/* The shadow is the second line of defence: it rides along
                       with the glyphs, so it still separates them from whatever
                       detail the scrim alone doesn't flatten. */}
-                    <p className="truncate font-cal text-sm text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
+                    <p className="truncate text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
                       {photo.title}
                     </p>
-                    <p className="truncate font-mono text-xs font-light text-white/80 [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
+                    <p className="truncate text-white/80 [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
                       <span>{photo.location}</span>
-                      <span className="mx-1">·</span>
+                      <span className="mx-[1ch]" aria-hidden>
+                        |
+                      </span>
                       <span>{formatDay(new Date(photo.date))}</span>
                     </p>
                   </div>

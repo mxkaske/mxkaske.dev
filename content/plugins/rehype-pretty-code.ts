@@ -1,6 +1,8 @@
 import rehypePrettyCode, { Options } from "rehype-pretty-code";
 
 const config = {
+  // Both themes are emitted as CSS variables; styles/globals.css picks one.
+  theme: { light: "github-light", dark: "github-dark" },
   keepBackground: false,
   onVisitLine(node) {
     // Prevent lines from collapsing in `display: grid` mode, and

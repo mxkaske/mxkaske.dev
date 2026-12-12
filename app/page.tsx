@@ -1,10 +1,8 @@
-import React from "react";
 import { Metadata } from "next";
+import { Fragment } from "react";
 import { Link, LinkProps } from "@/components/mdx/link";
 import { BasicLayout } from "./_components/basic-layout";
-import { Separator } from "@/components/ui/separator";
 import { NewsletterForm } from "./_components/newsletter/form";
-import { Calendar } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "mxkaske.dev",
@@ -27,66 +25,91 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <BasicLayout>
-      <div className="space-y-8">
-        <h1 className="font-cal text-3xl">Never. Stop. Building.</h1>
-        <div className="space-y-1">
-          <p className="font-medium text-muted-foreground">Building</p>
-          <ul className="list-inside list-disc space-y-1 marker:text-muted-foreground/70">
-            {links.map((props) => (
-              <li key={props.href}>
+      <h1 className="mb-6 font-bold">Never. Stop. Building.</h1>
+      <div className="space-y-6">
+        <section>
+          <h2 className="text-muted-foreground">Building</h2>
+          <ul>
+            {links.map(({ year, note, ...props }) => (
+              <li key={props.href} className="flex gap-[2ch]">
+                <span className="text-muted-foreground">{year}</span>
+                <Link {...props} />
+                {note ? (
+                  <span className="italic text-muted-foreground">{note}</span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2 className="text-muted-foreground">Sharing</h2>
+          <p>
+            {socials.map((props, index) => (
+              <Fragment key={props.href}>
+                {index > 0 ? (
+                  <span aria-hidden className="mx-[1ch] text-muted-foreground">
+                    |
+                  </span>
+                ) : null}
+                <Link {...props} />
+              </Fragment>
+            ))}
+          </p>
+        </section>
+        <section>
+          <h2 className="text-muted-foreground">Versioning</h2>
+          <ul>
+            {versions.map(({ year, ...props }) => (
+              <li key={props.href} className="flex gap-[2ch]">
+                <span className="text-muted-foreground">{year}</span>
                 <Link {...props} />
               </li>
             ))}
           </ul>
-        </div>
-        <Separator />
-        <div className="space-y-1">
-          <p className="font-medium text-muted-foreground">Sharing</p>
-          <ul className="list-inside list-disc space-y-1 marker:text-muted-foreground/70">
-            {socials.map((props) => (
-              <li key={props.href}>
-                <Link {...props} />
-              </li>
-            ))}
-          </ul>
-        </div>
-        <Separator />
-        <div className="space-y-1">
-          <p className="font-medium text-muted-foreground">Versioning</p>
-          <ul className="list-inside list-disc space-y-1 marker:text-muted-foreground/70">
-            {versions.map((props) => (
-              <li key={props.href} className="flex items-center gap-4">
-                <Link className="shrink-0" {...props} />
-                <Separator orientation="horizontal" className="shrink" />
-                <div className="flex items-center gap-1 font-mono shrink-0">
-                  {props.value}
-                  <Calendar className="h-4 w-4 text-muted-foreground" />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <Separator />
-        <div className="border border-border rounded-lg p-4 bg-muted/50">
+        </section>
+        <section>
+          <h2 className="text-muted-foreground">Newsletter</h2>
           <NewsletterForm />
-        </div>
+        </section>
       </div>
     </BasicLayout>
   );
 }
 
-const links: LinkProps[] = [
-  { children: "openstatus.dev", href: "https://openstatus.dev" },
+// Newest first. The year is when it first shipped, not when it last changed.
+const links: (LinkProps & { year: number; note?: string })[] = [
+  { children: "auditlog.dev", href: "https://auditlog.dev", year: 2026 },
+  {
+    children: "template.openstatus.dev",
+    href: "https://template.openstatus.dev",
+    year: 2025,
+  },
+  {
+    children: "light.openstatus.dev",
+    href: "https://light.openstatus.dev",
+    year: 2024,
+  },
+  {
+    children: "data-table.openstatus.dev",
+    href: "https://data-table.openstatus.dev",
+    year: 2024,
+  },
+  {
+    children: "time.openstatus.dev",
+    href: "https://time.openstatus.dev",
+    year: 2023,
+  },
+  {
+    children: "openstatus.dev",
+    href: "https://openstatus.dev",
+    year: 2023,
+    note: "co-founder",
+  },
   {
     children: "craft.mxkaske.dev",
     href: "https://craft.mxkaske.dev",
     internal: true,
-  },
-  { children: "light.openstatus.dev", href: "https://light.openstatus.dev" },
-  { children: "time.openstatus.dev", href: "https://time.openstatus.dev" },
-  {
-    children: "data-table.openstatus.dev",
-    href: "https://data-table.openstatus.dev",
+    year: 2023,
   },
 ];
 
@@ -97,15 +120,21 @@ const socials: LinkProps[] = [
   { children: "BlueSky", href: "https://bsky.app/profile/mxkaske.dev" },
 ];
 
-const versions: (LinkProps & { value: number })[] = [
+// Newest first, like the rest of the site. The design these replaced is v3.
+const versions: (LinkProps & { year: number })[] = [
   {
-    children: "v1.mxkaske.dev",
-    href: "https://v1.mxkaske.dev",
-    value: 2020,
+    children: "v3.mxkaske.dev",
+    href: "https://v3.mxkaske.dev",
+    year: 2023,
   },
   {
     children: "v2.mxkaske.dev",
     href: "https://v2.mxkaske.dev",
-    value: 2022,
+    year: 2022,
+  },
+  {
+    children: "v1.mxkaske.dev",
+    href: "https://v1.mxkaske.dev",
+    year: 2020,
   },
 ];

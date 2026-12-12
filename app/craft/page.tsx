@@ -1,8 +1,7 @@
-import React from "react";
-import { type Craft, allCrafts } from "@/.content-collections/generated";
-import { components } from "@/lib/mdx";
-import { Thumbnail } from "./_components/thumbnail";
+import { allCrafts } from "@/.content-collections/generated";
+import { formatDay } from "@/lib/formats";
 import { Metadata } from "next";
+import Link from "next/link";
 import { BasicLayout } from "../_components/basic-layout";
 
 const TITLE = "craft.mxkaske.dev";
@@ -26,66 +25,46 @@ export const metadata: Metadata = {
   },
 };
 
-const allCraftsByMonth = allCrafts.reduce(
-  (acc, curr) => {
-    const month = new Date(curr.date).toLocaleString("default", {
-      month: "long",
-      year: "numeric",
-    });
-    if (acc.hasOwnProperty(month)) {
-      acc[month].push(curr);
-    } else {
-      acc[month] = [curr];
-    }
-
-    return acc;
-  },
-  {} as { [month: string]: Craft[] },
+const sortedCrafts = [...allCrafts].sort((a, b) =>
+  a.date.getTime() > b.date.getTime() ? -1 : 1,
 );
 
 export default function Page() {
   return (
     <BasicLayout>
-      <div className="space-y-8">
-        <h1 className="font-cal text-3xl text-foreground">
-          Never. Stop. Crafting.
-        </h1>
-        <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-8">
-          {Object.keys(allCraftsByMonth)
-            .sort((a, b) =>
-              new Date(a).getTime() > new Date(b).getTime() ? -1 : 1,
-            )
-            .map((month) => {
-              return (
-                <React.Fragment key={month}>
-                  <div>
-                    <p className="font-mono text-sm font-light text-muted-foreground">
-                      {month}
-                    </p>
-                  </div>
-                  <div className="grid gap-6 sm:gap-4">
-                    {allCraftsByMonth[month]
-                      .sort((a, b) => (a.date > b.date ? -1 : 1))
-                      .map((post) => {
-                        const Component =
-                          components[post.component as keyof typeof components];
-                        return (
-                          <Thumbnail
-                            key={post.slug}
-                            url={post.url}
-                            title={post.title}
-                            description={post.description}
-                            component={<Component />}
-                            componentClassName={post.componentClassName}
-                          />
-                        );
-                      })}
-                  </div>
-                </React.Fragment>
-              );
-            })}
-        </div>
-      </div>
+      <h1 className="mb-6 font-bold">Never. Stop. Crafting.</h1>
+      <ul className="space-y-4 sm:space-y-2">
+        {sortedCrafts.map((post) => (
+          <li key={post.slug}>
+            {/* One link per row. The date column is a fixed 12ch — the width
+              of "Dec 01, 2026" in mono — so every title starts on the same
+              column, and a title too long for the row is cut with an ellipsis
+              (the full title opens the post). Below `sm` a 12ch column would
+              leave a title ~20 characters, so the date stacks above it and
+              the title wraps instead. */}
+            <Link
+              href={post.url}
+              className="group grid sm:grid-cols-[12ch_minmax(0,1fr)] sm:gap-x-[2ch] sm:py-1"
+            >
+              <time
+                dateTime={post.date.toISOString()}
+                className="text-muted-foreground"
+              >
+                {formatDay(post.date)}
+              </time>
+              <span className="sm:truncate">
+                <span className="underline decoration-muted-foreground/50 underline-offset-[3px] group-hover:decoration-foreground">
+                  {post.title}
+                </span>
+              </span>
+              {/* Description: second line, under the title column, wraps. */}
+              <span className="italic text-muted-foreground sm:col-start-2">
+                {post.description}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </BasicLayout>
   );
 }

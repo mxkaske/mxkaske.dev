@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -8,14 +7,21 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { generateServerActionPromise } from "@/lib/promise";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { unsubscribe } from "./action";
-import { LoaderCircle } from "lucide-react";
 import { DialogTriggerProps } from "@radix-ui/react-dialog";
+
+/**
+ * The field is a line to write on; the button is a bracketed word, like
+ * every button on the site. Shared with the subscribe form. 16px below `sm` so iOS Safari
+ * doesn't zoom in on focus.
+ */
+export const fieldClassName =
+  "w-full min-w-0 rounded-none border-0 border-b border-muted-foreground/50 bg-transparent px-0 py-1 text-base placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:outline-none sm:text-sm";
+export const buttonClassName =
+  "bracketed -my-2 shrink-0 py-2 disabled:text-muted-foreground";
 
 export function UnsubscribeDialog(props: DialogTriggerProps) {
   const [isPending, startTransition] = useTransition();
@@ -48,35 +54,44 @@ export function UnsubscribeDialog(props: DialogTriggerProps) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger {...props}>unsubscribe</DialogTrigger>
-      <DialogContent>
+      <DialogTrigger className="bracketed text-foreground" {...props}>
+        unsubscribe
+      </DialogTrigger>
+      {/* Portalled to <body>, outside the page column, so it restates the
+          column's type. */}
+      <DialogContent className="font-mono text-sm leading-6 sm:rounded-none">
         <DialogHeader>
-          <DialogTitle>Unsubscribe from the Newsletter</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-sm font-bold leading-6">
+            Unsubscribe from the Newsletter
+          </DialogTitle>
+          <DialogDescription className="leading-6">
             No hard feelings! Enter your email to unsubscribe. You can always
             subscribe again later.
           </DialogDescription>
         </DialogHeader>
-        <form id="unsubscribe" onSubmit={handleSubmit} className="py-4">
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="unsubscribe-email">Email</Label>
-            <Input
-              id="unsubscribe-email"
-              name="email"
-              type="email"
-              placeholder="max@openstatus.dev"
-              className="col-span-3"
-              required
-            />
-          </div>
+        <form id="unsubscribe" onSubmit={handleSubmit}>
+          <label htmlFor="unsubscribe-email" className="sr-only">
+            Email
+          </label>
+          <input
+            id="unsubscribe-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="max@openstatus.dev"
+            className={fieldClassName}
+            required
+          />
         </form>
         <DialogFooter>
-          <Button form="unsubscribe" type="submit" disabled={isPending}>
-            Unsubscribe
-            {isPending ? (
-              <LoaderCircle className="animate-spin ml-1 h-4 w-4" />
-            ) : null}
-          </Button>
+          <button
+            form="unsubscribe"
+            type="submit"
+            disabled={isPending}
+            className={buttonClassName}
+          >
+            unsubscribe
+          </button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

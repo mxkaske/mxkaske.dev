@@ -10,7 +10,6 @@ import {
   PageHeaderTitle,
 } from "@/components/content/page-header";
 import { ViewsNumber } from "@/components/content/views-number";
-import { Separator } from "@/components/ui/separator";
 
 export async function generateMetadata({
   params,
@@ -62,7 +61,7 @@ export default async function BrewPage({
   const next = sortedBrews[postIndex + 1];
 
   return (
-    <article className="space-y-8">
+    <article>
       <PageHeader>
         <PageHeaderTitle>{post.title}</PageHeaderTitle>
         <PageHeaderMeta>
@@ -72,7 +71,6 @@ export default async function BrewPage({
         </PageHeaderMeta>
       </PageHeader>
       <Content post={post} />
-      <Separator className="my-8" />
       <PaginationFooter prev={prev} next={next} />
     </article>
   );

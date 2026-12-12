@@ -52,30 +52,32 @@ export function Header({
   return (
     <header
       className={cn(
-        "flex flex-wrap items-center justify-between gap-x-4 gap-y-1",
+        "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2",
         className,
       )}
       {...props}
     >
-      <div>
-        <Name />
-      </div>
-      <div>
+      <Name />
+      <nav>
         {level.map((item, index) => (
           <Fragment key={item.name}>
             <Link
               href={item.href}
-              className={cn(active === item.active && "decoration-foreground")}
+              aria-current={active === item.active ? "page" : undefined}
+              // Vertical padding on an inline link grows the tap target, not the line.
+              className="py-2 aria-[current=page]:font-bold aria-[current=page]:no-underline"
               internal
             >
               {item.name}
             </Link>
             {index < level.length - 1 && (
-              <span className="mx-2 text-muted-foreground">·</span>
+              <span className="mx-2 text-muted-foreground" aria-hidden>
+                |
+              </span>
             )}
           </Fragment>
         ))}
-      </div>
+      </nav>
     </header>
   );
 }

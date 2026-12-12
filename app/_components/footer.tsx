@@ -8,19 +8,30 @@ export function Footer({
 }: React.PropsWithChildren<React.HTMLAttributes<HTMLElement>>) {
   return (
     <footer
-      className={cn("flex items-center justify-between", className)}
+      className={cn(
+        "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2",
+        className,
+      )}
       {...props}
     >
       <div>
-        <Link href="https://x.com/mxkaske">X</Link>
-        <span className="mx-2 text-muted-foreground">·</span>
-        <Link href="https://github.com/mxkaske/mxkaske.dev">GitHub</Link>
-        <span className="mx-2 text-muted-foreground">·</span>
-        <Link href="https://openstatus.dev">OpenStatus</Link>
+        <Link href="https://x.com/mxkaske" className="py-2">
+          X
+        </Link>
+        <span className="mx-2 text-muted-foreground" aria-hidden>
+          |
+        </span>
+        <Link href="https://github.com/mxkaske/mxkaske.dev" className="py-2">
+          GitHub
+        </Link>
+        <span className="mx-2 text-muted-foreground" aria-hidden>
+          |
+        </span>
+        <Link href="https://openstatus.dev" className="py-2">
+          OpenStatus
+        </Link>
       </div>
-      <div>
-        <ModeToggle />
-      </div>
+      <ModeToggle />
     </footer>
   );
 }
