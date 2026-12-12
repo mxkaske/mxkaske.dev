@@ -108,7 +108,7 @@ export function Container() {
   }, [form.watch("date")?.from, form.watch("date")?.to]);
 
   return (
-    <div className="w-full space-y-4 not-prose">
+    <div className="w-full space-y-4">
       <ActivityCalendar
         data={data}
         size={form.watch("size")}
