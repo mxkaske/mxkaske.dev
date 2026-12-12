@@ -26,6 +26,11 @@ export default function Home() {
   return (
     <BasicLayout>
       <h1 className="page-title mb-6 font-bold">Never. Stop. Building.</h1>
+      <p className="mb-6 text-pretty text-muted-foreground">
+        I&apos;m the co-founder of{" "}
+        <Link href="https://openstatus.dev">openstatus.dev</Link>, the open
+        source status page, uptime monitoring and incident response platform.
+      </p>
       <div className="space-y-6">
         <section>
           <h2 className="text-muted-foreground">Building</h2>
