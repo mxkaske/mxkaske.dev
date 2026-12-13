@@ -3,7 +3,7 @@ import { Brew } from "../../../../.content-collections/generated";
 import { components } from "../../../../lib/mdx";
 import { MDXContent } from "@content-collections/mdx/react";
 
-export function Content({ post }: { post: Brew }) {
+export function Content({ post }: { post: Pick<Brew, "slug" | "mdx"> }) {
   React.useEffect(() => {
     fetch(`/api/views?slug=${post.slug}`, { method: "POST" });
   }, [post.slug]);

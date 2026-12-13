@@ -1,4 +1,4 @@
-import { allPhotos } from "../../../../.content-collections/generated";
+import { useData } from "@hamur/adapter-react";
 import { BasicLayout } from "../../../_components/basic-layout";
 import {
   PageHeader,
@@ -10,49 +10,8 @@ import { ViewsNumber } from "../../../../components/content/views-number";
 import { linkVariants } from "../../../../components/mdx/link";
 import { PhotoImage } from "../../../../components/gallery/photo-image";
 import { formatDay } from "../../../../lib/formats";
-import type { Metadata } from "next";
 import { Content } from "../../../gallery/photo/[slug]/content";
-import { notFound } from "hamur/app";
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const photo = allPhotos.find((p) => p.slug === slug);
-  const og = `/api/og/gallery?slug=${slug}`;
-  const description = photo ? `${photo.location} | ${photo.camera}` : undefined;
-
-  return {
-    metadataBase: new URL("https://gallery.mxkaske.dev"),
-    // The markdown twin (see next.config.js), so agents need not guess the suffix.
-    alternates: { types: { "text/markdown": `/photo/${slug}.md` } },
-    title: photo?.title,
-    description,
-    twitter: {
-      images: [og],
-      card: "summary_large_image",
-      title: photo?.title,
-      description,
-    },
-    openGraph: {
-      type: "article",
-      images: [og],
-      title: photo?.title,
-      description,
-      url: photo?.url,
-    },
-  };
-}
-
-export async function generateStaticParams() {
-  return allPhotos.map((photo) => ({ slug: photo.slug }));
-}
-
-const sortedPhotos = [...allPhotos].sort((a, b) =>
-  a.date.getTime() > b.date.getTime() ? -1 : 1,
-);
+import type { Route } from "./+types/[slug]";
 
 /**
  * Every photo is capped at the height a 3:2 landscape reaches across the full
@@ -68,19 +27,8 @@ const LANDSCAPE_RATIO = 3 / 2;
  */
 const CONTENT_WIDTH = 640;
 
-export default async function PhotoPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const photoIndex = sortedPhotos.findIndex((p) => p.slug === slug);
-  const photo = sortedPhotos[photoIndex];
-
-  if (!photo) notFound();
-
-  const prev = sortedPhotos[photoIndex - 1];
-  const next = sortedPhotos[photoIndex + 1];
+export default function PhotoPage() {
+  const { item: photo, prev, next } = useData<Route.Name>();
 
   // The cap has to be expressed as a width, since the frame keeps the photo's
   // own aspect ratio — and as a share of the container, so it holds at every
@@ -115,7 +63,7 @@ export default async function PhotoPage({
             photo={photo}
             mode="resolve"
             priority
-            sizes={`(min-width: 920px) ${Math.round((CONTENT_WIDTH * widthShare) / 100)}px, ${Math.round(widthShare)}vw`}
+            sizes={`${Math.round(widthShare)}vw content:${Math.round((CONTENT_WIDTH * widthShare) / 100)}px`}
           />
         </div>
         {/* Same 10ch label column as the dates on the index pages. */}

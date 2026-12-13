@@ -1,5 +1,4 @@
-import { allBrews } from "../../../.content-collections/generated";
-import { Metadata } from "next";
+import { useData, useHead } from "@hamur/adapter-react";
 import {
   Entry,
   EntryDate,
@@ -8,15 +7,17 @@ import {
 } from "../../../components/content/entry";
 import { PageHeaderTitle } from "../../../components/content/page-header";
 import { formatDay } from "../../../lib/formats";
+import { head, type Metadata } from "../../../lib/metadata";
+import type { Route } from "./+types/index";
 
 const TITLE = "brew.mxkaske.dev";
 const DESCRIPTION = "Never. Stop. Brewing.";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   metadataBase: new URL("https://brew.mxkaske.dev"),
-  // The markdown twin (see next.config.js), so agents need not guess the suffix.
+  // The markdown twin (see server/api/markdown.ts), so agents need not guess the suffix.
   alternates: { types: { "text/markdown": "/index.md" } },
   twitter: {
     images: [`/api/og?title=${TITLE}&description=${DESCRIPTION}`],
@@ -32,11 +33,10 @@ export const metadata: Metadata = {
   },
 };
 
-const sortedBrews = [...allBrews].sort((a, b) =>
-  a.date.getTime() > b.date.getTime() ? -1 : 1,
-);
-
 export default function Page() {
+  const { sortedBrews } = useData<Route.Name>();
+  useHead(head(metadata));
+
   return (
     <>
       <PageHeaderTitle className="mb-6">Never. Stop. Brewing.</PageHeaderTitle>

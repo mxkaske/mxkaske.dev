@@ -1,12 +1,11 @@
 /* eslint-disable react/no-unescaped-entities */
 import { Input } from "../../ui/input";
 import { Label } from "../../ui/label";
-import { usePathname, useSearchParams } from "next/navigation";
-import { submitEmail } from "./actions";
+import { submitEmail } from "#server";
 import { SubmitButton } from "./submit-button";
 import { Suspense, useCallback, useEffect } from "react";
 import { toast } from "sonner";
-import { useRouter } from "@hamur/adapter-react";
+import { Form as HamurForm, useRoute, useRouter } from "@hamur/adapter-react";
 
 export function Form() {
   return (
@@ -17,19 +16,19 @@ export function Form() {
 }
 
 export function FormWithoutSuspense() {
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
+  const { search } = new URL(useRoute().fullPath, "http://x");
   const router = useRouter();
 
   const resetSearchParams = useCallback(() => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(search);
     console.log({ params });
     params.delete("email");
     params.delete("form");
-    router.replace(`${pathname}?${params.toString()}`);
-  }, [searchParams, router, pathname]);
+    router.replace(`${window.location.pathname}?${params.toString()}`);
+  }, [search, router]);
 
   useEffect(() => {
+    const searchParams = new URLSearchParams(search);
     const form = searchParams.has("form") && searchParams.get("form");
     const email = searchParams.has("email") && searchParams.get("email");
 
@@ -39,13 +38,10 @@ export function FormWithoutSuspense() {
       });
       resetSearchParams();
     }
-  }, [searchParams, resetSearchParams]);
+  }, [search, resetSearchParams]);
 
   return (
-    <form
-      action={submitEmail}
-      className="grid gap-1.5 w-full max-w-sm"
-    >
+    <HamurForm action={submitEmail} className="grid gap-1.5 w-full max-w-sm">
       <div className="grid gap-1.5 w-full">
         <div className="flex gap-1.5 items-end w-full">
           <div className="grid gap-1.5 w-full">
@@ -64,6 +60,6 @@ export function FormWithoutSuspense() {
           Enter any fake email schema.
         </p>
       </div>
-    </form>
+    </HamurForm>
   );
 }

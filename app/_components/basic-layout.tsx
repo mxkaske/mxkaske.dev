@@ -5,7 +5,7 @@ import { Header } from "./header";
 
 /**
  * The page column. Everything outside prose is 14px mono on a 24px line (see
- * the type system in styles/globals.css); children only change color, weight
+ * the type system in app/styles/globals.css); children only change color, weight
  * or style, never size.
  */
 export function BasicLayout({

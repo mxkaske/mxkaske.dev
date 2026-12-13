@@ -3,16 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "hamur dev",
+    "build": "hamur build",
+    "start": "hamur preview",
+    "postinstall": "hamur typegen",
     "lint": "next lint",
-    "tsc": "tsc",
+    "tsc": "hamur typecheck",
     "format:check": "prettier --check .",
     "format:write": "prettier --write ."
   },
   "dependencies": {
     "@hamur/adapter-react": "0.0.6",
+    "@hamur/css": "0.0.6",
+    "@hamur/image": "0.0.7",
     "@hookform/resolvers": "^3.9.1",
     "@radix-ui/react-accordion": "^1.2.1",
     "@radix-ui/react-alert-dialog": "^1.1.2",
@@ -76,8 +79,10 @@
   },
   "devDependencies": {
     "@content-collections/core": "^0.7.3",
+    "@content-collections/integrations": "^0.2.1",
     "@content-collections/mdx": "^0.2.0",
     "@content-collections/next": "^0.2.4",
+    "@types/bun": "^1.4.5",
     "@types/dom-speech-recognition": "^0.0.6",
     "prettier": "^3.4.1",
     "prettier-plugin-tailwindcss": "^0.6.9"

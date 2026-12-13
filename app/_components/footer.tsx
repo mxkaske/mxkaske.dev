@@ -8,7 +8,7 @@ import { cn } from "../../lib/utils";
 const tap = "-mx-[1.5ch] px-[1.5ch] py-2.5";
 
 // Vercel sets this at build time; anywhere else there is no deploy to name.
-const SHA = process.env.VERCEL_GIT_COMMIT_SHA;
+const SHA = import.meta.env.VERCEL_GIT_COMMIT_SHA;
 const REPO = "https://github.com/mxkaske/mxkaske.dev";
 
 export function Footer({

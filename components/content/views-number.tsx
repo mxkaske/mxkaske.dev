@@ -1,11 +1,11 @@
-import { useParams } from "next/navigation";
+import { useRoute } from "@hamur/adapter-react";
 import { useEffect, useState } from "react";
 
 // TODO: use dynamicIO to fetch the views number
 
 export function ViewsNumber() {
   const [value, setValue] = useState<number>();
-  const params = useParams<{ slug: string }>();
+  const params = useRoute().params as { slug?: string };
 
   useEffect(() => {
     if (!params.slug) return;

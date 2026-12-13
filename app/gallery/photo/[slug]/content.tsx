@@ -3,7 +3,7 @@ import { components } from "../../../../lib/mdx";
 import { MDXContent } from "@content-collections/mdx/react";
 import React from "react";
 
-export function Content({ photo }: { photo: Photo }) {
+export function Content({ photo }: { photo: Pick<Photo, "slug" | "mdx"> }) {
   React.useEffect(() => {
     fetch(`/api/views?slug=${photo.slug}`, { method: "POST" });
   }, [photo.slug]);

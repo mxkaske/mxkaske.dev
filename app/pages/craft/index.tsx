@@ -1,4 +1,4 @@
-import { allCrafts } from "../../../.content-collections/generated";
+import { useData, useHead } from "@hamur/adapter-react";
 import {
   Entry,
   EntryDate,
@@ -7,17 +7,18 @@ import {
 } from "../../../components/content/entry";
 import { PageHeaderTitle } from "../../../components/content/page-header";
 import { formatDay } from "../../../lib/formats";
-import { Metadata } from "next";
 import { BasicLayout } from "../../_components/basic-layout";
+import { head, type Metadata } from "../../../lib/metadata";
+import type { Route } from "./+types/index";
 
 const TITLE = "craft.mxkaske.dev";
 const DESCRIPTION = "Never. Stop. Crafting.";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   metadataBase: new URL("https://craft.mxkaske.dev"),
-  // The markdown twin (see next.config.js), so agents need not guess the suffix.
+  // The markdown twin (see server/api/markdown.ts), so agents need not guess the suffix.
   alternates: { types: { "text/markdown": "/index.md" } },
   twitter: {
     images: [`/api/og?title=${TITLE}&description=${DESCRIPTION}`],
@@ -33,11 +34,10 @@ export const metadata: Metadata = {
   },
 };
 
-const sortedCrafts = [...allCrafts].sort((a, b) =>
-  a.date.getTime() > b.date.getTime() ? -1 : 1,
-);
-
 export default function Page() {
+  const { sortedCrafts } = useData<Route.Name>();
+  useHead(head(metadata));
+
   return (
     <BasicLayout>
       <PageHeaderTitle className="mb-6">Never. Stop. Crafting.</PageHeaderTitle>

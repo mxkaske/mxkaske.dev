@@ -1,20 +1,20 @@
-import { allPhotos } from "../../../.content-collections/generated";
 import { PageHeaderTitle } from "../../../components/content/page-header";
 import { PhotoImage } from "../../../components/gallery/photo-image";
 import { cn } from "../../../lib/utils";
-import { Metadata } from "next";
 import React from "react";
 import { BasicLayout } from "../../_components/basic-layout";
-import { Link } from "@hamur/adapter-react";
+import { Link, useData, useHead } from "@hamur/adapter-react";
+import { head, type Metadata } from "../../../lib/metadata";
+import type { Route } from "./+types/index";
 
 const TITLE = "gallery.mxkaske.dev";
 const DESCRIPTION = "Never. Stop. Looking.";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   metadataBase: new URL("https://gallery.mxkaske.dev"),
-  // The markdown twin (see next.config.js), so agents need not guess the suffix.
+  // The markdown twin (see server/api/markdown.ts), so agents need not guess the suffix.
   alternates: { types: { "text/markdown": "/index.md" } },
   twitter: {
     images: [`/api/og?title=${TITLE}&description=${DESCRIPTION}`],
@@ -34,11 +34,10 @@ export const metadata: Metadata = {
 // skip the placeholder entirely and keep LCP fast.
 const EAGER = 3;
 
-const sortedPhotos = [...allPhotos].sort((a, b) =>
-  a.date.getTime() > b.date.getTime() ? -1 : 1,
-);
-
 export default function Page() {
+  const { sortedPhotos } = useData<Route.Name>();
+  useHead(head(metadata));
+
   return (
     <BasicLayout>
       <div>
@@ -67,7 +66,7 @@ export default function Page() {
             return (
               <Link
                 key={photo.slug}
-                href={photo.url}
+                to={photo.url}
                 className={cn(
                   "group relative",
                   // Only the vertical tile declares a ratio, and that is what
@@ -87,11 +86,7 @@ export default function Page() {
                   photo={photo}
                   crop
                   priority={index < EAGER}
-                  sizes={
-                    wide
-                      ? "(min-width: 640px) 330px, 100vw"
-                      : "(min-width: 640px) 170px, 50vw"
-                  }
+                  sizes={wide ? "100vw sm:330px" : "50vw sm:170px"}
                 >
                   {/* The cursor, as in the lists: the title in reverse video
                     while the tile is hovered, focused or pressed. One line,

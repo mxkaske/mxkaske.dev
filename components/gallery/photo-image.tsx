@@ -1,5 +1,5 @@
 import { cn } from "../../lib/utils";
-import Image from "next/image";
+import { Img } from "@hamur/image/react";
 import { useState } from "react";
 
 type Photo = {
@@ -10,14 +10,9 @@ type Photo = {
   blurDataURL: string;
 };
 
-/**
- * Next defaults to 75, which visibly smears rock and foliage detail once you
- * look closely. Photographs are the whole point here, so pay the bytes.
- */
-const QUALITY = 90;
-
 type PhotoImageProps = {
   photo: Photo;
+  /** `@hamur/image` sizes: `"100vw sm:330px"`. */
   sizes: string;
   priority?: boolean;
   className?: string;
@@ -73,17 +68,17 @@ export function PhotoImage({
         className="absolute inset-0 scale-110 bg-cover bg-center blur-xl"
         style={{ backgroundImage: `url(${photo.blurDataURL})` }}
       />
-      <Image
+      <Img
         src={photo.image}
         alt={photo.alt}
         width={photo.width}
         height={photo.height}
         sizes={sizes}
-        quality={QUALITY}
-        priority={priority}
-        // next/image invokes onLoad from a ref callback when `img.complete` is
-        // already true, so this stays reliable for cached images — a raw <img>
-        // would miss loads that finished before hydration.
+        preset="photo"
+        preload={priority}
+        // Img replays the load event when `img.complete` is already true, so
+        // this stays reliable for cached images — a raw <img> would miss loads
+        // that finished before hydration.
         onLoad={() => setLoaded(true)}
         onTransitionEnd={() => setSettled(true)}
         className={cn(

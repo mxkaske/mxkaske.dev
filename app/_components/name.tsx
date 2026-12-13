@@ -69,7 +69,7 @@ export function Name() {
 
   return (
     <Link
-      href="/"
+      to="/"
       // The label stays the handle; the typing is for the eye only.
       aria-label="mxkaske"
       // Pressed, it inverts like every other link; the padding is tap
@@ -80,7 +80,7 @@ export function Name() {
         setEngaged(true)
       }
       onMouseLeave={() => setEngaged(false)}
-      onFocus={(e) =>
+      onFocus={(e: React.FocusEvent<HTMLAnchorElement>) =>
         e.currentTarget.matches(":focus-visible") && setEngaged(true)
       }
       onBlur={() => setEngaged(false)}

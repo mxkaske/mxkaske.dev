@@ -1,4 +1,4 @@
-import { allCrafts } from "../../../../../.content-collections/generated";
+import { useData } from "@hamur/adapter-react";
 import { Content } from "../../../../craft/post/[slug]/content";
 import { formatDay } from "../../../../../lib/formats";
 import { PaginationFooter } from "../../../../../components/content/pagination-footer";
@@ -9,25 +9,10 @@ import {
 } from "../../../../../components/content/page-header";
 import { ViewsNumber } from "../../../../../components/content/views-number";
 import { Link } from "../../../../../components/mdx/link";
-import { notFound } from "hamur/app";
+import type { Route } from "./+types/index";
 
-const sortedCrafts = allCrafts.sort((a, b) =>
-  a.date.getTime() > b.date.getTime() ? -1 : 1,
-);
-
-export default async function CraftPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const slug = (await params).slug;
-  const postIndex = sortedCrafts.findIndex((c) => c.slug === slug);
-  const post = sortedCrafts[postIndex];
-
-  if (!post) notFound();
-
-  const prev = sortedCrafts[postIndex - 1];
-  const next = sortedCrafts[postIndex + 1];
+export default function CraftPage() {
+  const { item: post, prev, next } = useData<Route.Name>();
 
   return (
     <article>

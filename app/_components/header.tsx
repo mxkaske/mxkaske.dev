@@ -1,9 +1,8 @@
 import { cn } from "../../lib/utils";
 import { Name } from "./name";
 import { Button } from "../../components/content/button";
-import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { Link } from "@hamur/adapter-react";
+import { Link, useRoute } from "@hamur/adapter-react";
 
 const level = [
   {
@@ -32,7 +31,7 @@ export function Header({
   className,
   ...props
 }: React.PropsWithChildren<React.HTMLAttributes<HTMLElement>>) {
-  const pathname = usePathname();
+  const pathname = useRoute().path;
   const [active, setActive] = useState<string | null>(null);
 
   // In production the section is the subdomain (craft.mxkaske.dev). Anywhere

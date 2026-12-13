@@ -1,4 +1,4 @@
-import { subscribe } from "./action";
+import { subscribe } from "#server";
 import { useState } from "react";
 import { toast } from "sonner";
 import { generateServerActionPromise } from "../../../lib/promise";

@@ -3,7 +3,7 @@ import {
   allCrafts,
   allPhotos,
 } from "../.content-collections/generated";
-import { MetadataRoute } from "next";
+import { defineHandler } from "hamur/server";
 
 const crafts = allCrafts.map((craft) => ({
   url: `https://craft.mxkaske.dev/post/${craft.slug}`,
@@ -31,6 +31,23 @@ const rest = [
   },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+function sitemap() {
   return [...crafts, ...brews, ...photos, ...rest];
 }
+
+/** The XML Next wrote for `app/sitemap.ts`. */
+export const sitemapXml = defineHandler({
+  route: "/sitemap.xml",
+  method: "GET",
+  raw: true,
+  handler: () => {
+    const urls = sitemap().map(
+      ({ url, lastModified }) =>
+        `<url>\n<loc>${url}</loc>\n<lastmod>${lastModified.toISOString()}</lastmod>\n</url>\n`,
+    );
+    return new Response(
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("")}</urlset>\n`,
+      { headers: { "Content-Type": "application/xml" } },
+    );
+  },
+});

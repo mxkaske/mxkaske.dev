@@ -1,8 +1,7 @@
-import { type LinkProps as NextLinkProps } from "next/link";
 import React from "react";
 import { type VariantProps, cva } from "class-variance-authority";
 import { cn } from "../../lib/utils";
-import { Link as NextLink } from "@hamur/adapter-react";
+import { Link as HamurLink } from "@hamur/adapter-react";
 
 /**
  * Links wear underlines; the underline darkens on hover. Pressed, a link
@@ -31,8 +30,7 @@ const linkVariants = cva("text-foreground", {
 
 export interface LinkProps
   extends
-    Omit<NextLinkProps, "href">,
-    Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof NextLinkProps>,
+    Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">,
     VariantProps<typeof linkVariants> {
   href?: string;
   /**
@@ -57,18 +55,27 @@ function Link({
     ? { target: "_blank", rel: "noreferrer" }
     : undefined;
 
-  const Anchor = !isInternal ? "a" : NextLink;
+  if (!isInternal) {
+    return (
+      <a
+        className={cn(linkVariants({ variant }), className)}
+        href={href}
+        {...externalLinkProps}
+        {...props}
+      >
+        {children}
+      </a>
+    );
+  }
 
   return (
-    <Anchor
+    <HamurLink
       className={cn(linkVariants({ variant }), className)}
-      // @ts-ignore FIXME: Url only works in NextLink
-      href={href}
-      {...externalLinkProps}
+      to={href ?? ""}
       {...props}
     >
       {children}
-    </Anchor>
+    </HamurLink>
   );
 }
 

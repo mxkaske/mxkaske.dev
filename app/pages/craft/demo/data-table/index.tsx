@@ -1,3 +1,4 @@
+import { useRoute } from "@hamur/adapter-react";
 import { columns } from "../../../../../components/craft/fancy-data-table/columns";
 import {
   data,
@@ -6,12 +7,8 @@ import {
 import { DataTable } from "../../../../../components/craft/fancy-data-table/data-table";
 import { columnFilterSchema } from "../../../../../components/craft/fancy-data-table/schema";
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}) {
-  const search = columnFilterSchema.safeParse(await searchParams);
+export default function Page() {
+  const search = columnFilterSchema.safeParse(useRoute().query);
 
   if (!search.success) {
     console.log(search.error);

@@ -1,10 +1,8 @@
-/* eslint-disable @next/next/no-img-element -- satori renders plain <img>; next/image doesn't exist inside ImageResponse */
-import { allPhotos } from "../../../../.content-collections/generated";
-import { ImageResponse } from "next/og";
-import { COLORS } from "../colors";
-import { fonts } from "../fonts";
-
-export const runtime = "edge";
+import { allPhotos } from "../../../.content-collections/generated";
+import { ImageResponse } from "@vercel/og";
+import { defineHandler } from "hamur/server";
+import { COLORS } from "./colors";
+import { fonts } from "./fonts";
 
 const CANVAS = { width: 1200, height: 630 };
 
@@ -75,60 +73,67 @@ function lineCount(text: string, perLine: number) {
   return lines;
 }
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const slug = searchParams.get("slug");
-  const photo = slug ? allPhotos.find((p) => p.slug === slug) : undefined;
+export const ogGallery = defineHandler({
+  route: "/api/og/gallery",
+  method: "GET",
+  raw: true,
+  async handler(_, { event }) {
+    const { searchParams } = event.url;
+    const slug = searchParams.get("slug");
+    const photo = slug ? allPhotos.find((p) => p.slug === slug) : undefined;
 
-  if (!photo) return new Response("Not found", { status: 404 });
+    if (!photo) return new Response("Not found", { status: 404 });
 
-  const { photo: photoWidth, column } = layout(photo);
-  const titleSize = fitTitle(photo.title, column - PADDING.x * 2);
+    const { photo: photoWidth, column } = layout(photo);
+    const titleSize = fitTitle(photo.title, column - PADDING.x * 2);
 
-  return new ImageResponse(
-    <div
-      style={{
-        height: "100%",
-        width: "100%",
-        display: "flex",
-        backgroundColor: COLORS.background,
-      }}
-    >
-      <img
-        src={new URL(photo.image, request.url).href}
-        width={photoWidth}
-        height={CANVAS.height}
-        alt=""
-        style={{ objectFit: "cover" }}
-      />
-      <div
-        tw="flex flex-col justify-end"
-        style={{
-          width: column,
-          padding: `${PADDING.y}px ${PADDING.x}px`,
-        }}
-      >
+    return new ImageResponse(
+      (
         <div
           style={{
+            height: "100%",
+            width: "100%",
             display: "flex",
-            textTransform: "lowercase",
-            fontSize: titleSize,
-            lineHeight: 1.2,
-            color: COLORS.foreground,
+            backgroundColor: COLORS.background,
           }}
         >
-          {photo.title}
+          <img
+            src={new URL(photo.image, event.url).href}
+            width={photoWidth}
+            height={CANVAS.height}
+            alt=""
+            style={{ objectFit: "cover" }}
+          />
+          <div
+            tw="flex flex-col justify-end"
+            style={{
+              width: column,
+              padding: `${PADDING.y}px ${PADDING.x}px`,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                textTransform: "lowercase",
+                fontSize: titleSize,
+                lineHeight: 1.2,
+                color: COLORS.foreground,
+              }}
+            >
+              {photo.title}
+            </div>
+          </div>
         </div>
-      </div>
-    </div>,
-    {
-      width: CANVAS.width,
-      height: CANVAS.height,
-      fonts: await fonts(),
-      headers: {
-        "cache-control":
-          "public, immutable, no-transform, max-age=31536000, s-maxage=31536000",
+      ),
+      {
+        width: CANVAS.width,
+        height: CANVAS.height,
+        fonts: await fonts(),
+        headers: {
+          "cache-control":
+            "public, immutable, no-transform, max-age=31536000, s-maxage=31536000",
+        },
       },
-    },
-  );
-}
+    );
+  },
+});

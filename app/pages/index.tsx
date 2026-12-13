@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import { useHead } from "@hamur/adapter-react";
 import {
   Entry,
   EntryDate,
@@ -9,15 +9,16 @@ import { InlineList } from "../../components/content/inline-list";
 import { PageHeaderTitle } from "../../components/content/page-header";
 import { Rule } from "../../components/content/rule";
 import { Link } from "../../components/mdx/link";
+import { head, type Metadata } from "../../lib/metadata";
 import { building, socials, versions } from "../../lib/site";
 import { BasicLayout } from "../_components/basic-layout";
 import { NewsletterForm } from "../_components/newsletter/form";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "mxkaske.dev",
   description: "Never. Stop. Building.",
   metadataBase: new URL("https://mxkaske.dev"),
-  // The markdown twin (see next.config.js), so agents need not guess the suffix.
+  // The markdown twin (see server/api/markdown.ts), so agents need not guess the suffix.
   alternates: { types: { "text/markdown": "/index.md" } },
   twitter: {
     images: [`/api/og`],
@@ -34,6 +35,8 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  useHead(head(metadata));
+
   return (
     <BasicLayout>
       <PageHeaderTitle className="mb-6">Never. Stop. Building.</PageHeaderTitle>
