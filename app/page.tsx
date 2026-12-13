@@ -9,7 +9,8 @@ import {
 import { InlineList } from "@/components/content/inline-list";
 import { PageHeaderTitle } from "@/components/content/page-header";
 import { Rule } from "@/components/content/rule";
-import { Link, LinkProps } from "@/components/mdx/link";
+import { Link } from "@/components/mdx/link";
+import { building, socials, versions } from "@/lib/site";
 import { BasicLayout } from "./_components/basic-layout";
 import { NewsletterForm } from "./_components/newsletter/form";
 
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
   title: "mxkaske.dev",
   description: "Never. Stop. Building.",
   metadataBase: new URL("https://mxkaske.dev"),
+  // The markdown twin (see next.config.js), so agents need not guess the suffix.
+  alternates: { types: { "text/markdown": "/index.md" } },
   twitter: {
     images: [`/api/og`],
     card: "summary_large_image",
@@ -45,10 +48,10 @@ export default function Home() {
         <section>
           <h2 className="section-title">Building</h2>
           <EntryList>
-            {links.map(({ year, note, children, ...props }) => (
+            {building.map(({ label, year, note, ...props }) => (
               <Entry key={props.href} {...props}>
                 <EntryDate>{year}</EntryDate>
-                <EntryTitle>{children}</EntryTitle>
+                <EntryTitle>{label}</EntryTitle>
                 {note ? <EntryNote>{note}</EntryNote> : null}
               </Entry>
             ))}
@@ -58,8 +61,10 @@ export default function Home() {
         <section>
           <h2 className="section-title">Sharing</h2>
           <InlineList>
-            {socials.map((props) => (
-              <Link key={props.href} {...props} />
+            {socials.map(({ label, href }) => (
+              <Link key={href} href={href}>
+                {label}
+              </Link>
             ))}
           </InlineList>
         </section>
@@ -67,10 +72,10 @@ export default function Home() {
         <section>
           <h2 className="section-title">Versioning</h2>
           <EntryList>
-            {versions.map(({ year, children, ...props }) => (
+            {versions.map(({ label, year, note, ...props }) => (
               <Entry key={props.href} {...props}>
                 <EntryDate>{year}</EntryDate>
-                <EntryTitle>{children}</EntryTitle>
+                <EntryTitle>{label}</EntryTitle>
               </Entry>
             ))}
           </EntryList>
@@ -84,66 +89,3 @@ export default function Home() {
     </BasicLayout>
   );
 }
-
-// Newest first. The year is when it first shipped, not when it last changed.
-const links: (LinkProps & { year: number; note?: string })[] = [
-  { children: "auditlog.dev", href: "https://auditlog.dev", year: 2026 },
-  {
-    children: "template.openstatus.dev",
-    href: "https://template.openstatus.dev",
-    year: 2025,
-  },
-  {
-    children: "light.openstatus.dev",
-    href: "https://light.openstatus.dev",
-    year: 2024,
-  },
-  {
-    children: "data-table.openstatus.dev",
-    href: "https://data-table.openstatus.dev",
-    year: 2024,
-  },
-  {
-    children: "time.openstatus.dev",
-    href: "https://time.openstatus.dev",
-    year: 2023,
-  },
-  {
-    children: "openstatus.dev",
-    href: "https://openstatus.dev",
-    year: 2023,
-    note: "co-founder",
-  },
-  {
-    children: "craft.mxkaske.dev",
-    href: "https://craft.mxkaske.dev",
-    internal: true,
-    year: 2023,
-  },
-];
-
-const socials: LinkProps[] = [
-  { children: "GitHub", href: "https://github.com/mxkaske" },
-  { children: "X (formerly Twitter)", href: "https://x.com/mxkaske" },
-  { children: "LinkedIn", href: "https://linkedin.com/in/mxkaske" },
-  { children: "BlueSky", href: "https://bsky.app/profile/mxkaske.dev" },
-];
-
-// Newest first, like the rest of the site. The design these replaced is v3.
-const versions: (LinkProps & { year: number })[] = [
-  {
-    children: "v3.mxkaske.dev",
-    href: "https://v3.mxkaske.dev",
-    year: 2023,
-  },
-  {
-    children: "v2.mxkaske.dev",
-    href: "https://v2.mxkaske.dev",
-    year: 2022,
-  },
-  {
-    children: "v1.mxkaske.dev",
-    href: "https://v1.mxkaske.dev",
-    year: 2020,
-  },
-];

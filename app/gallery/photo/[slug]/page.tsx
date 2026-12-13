@@ -26,6 +26,8 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL("https://gallery.mxkaske.dev"),
+    // The markdown twin (see next.config.js), so agents need not guess the suffix.
+    alternates: { types: { "text/markdown": `/photo/${slug}.md` } },
     title: photo?.title,
     description,
     twitter: {

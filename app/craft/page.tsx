@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   metadataBase: new URL("https://craft.mxkaske.dev"),
+  // The markdown twin (see next.config.js), so agents need not guess the suffix.
+  alternates: { types: { "text/markdown": "/index.md" } },
   twitter: {
     images: [`/api/og?title=${TITLE}&description=${DESCRIPTION}`],
     card: "summary_large_image",

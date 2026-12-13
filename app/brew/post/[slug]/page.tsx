@@ -20,6 +20,8 @@ export async function generateMetadata({
   const post = allBrews.find((c) => c.slug === slug);
   return {
     metadataBase: new URL("https://brew.mxkaske.dev"),
+    // The markdown twin (see next.config.js), so agents need not guess the suffix.
+    alternates: { types: { "text/markdown": `/post/${slug}.md` } },
     title: post?.title,
     description: post?.description,
     twitter: {
