@@ -1,7 +1,7 @@
-import { Comment } from "@/components/content/comment";
-import { PageHeaderTitle } from "@/components/content/page-header";
-import { Link } from "@/components/mdx/link";
-import { BasicLayout } from "./_components/basic-layout";
+import { Comment } from "../../components/content/comment";
+import { PageHeaderTitle } from "../../components/content/page-header";
+import { Link } from "../../components/mdx/link";
+import { BasicLayout } from "../_components/basic-layout";
 
 export default function NotFound() {
   return (

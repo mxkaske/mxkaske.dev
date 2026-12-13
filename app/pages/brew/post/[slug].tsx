@@ -1,15 +1,15 @@
-import { allBrews } from "@/.content-collections/generated";
-import { notFound } from "next/navigation";
-import { Content } from "./content";
-import { formatDay } from "@/lib/formats";
+import { allBrews } from "../../../../.content-collections/generated";
+import { Content } from "../../../brew/post/[slug]/content";
+import { formatDay } from "../../../../lib/formats";
 import type { Metadata } from "next";
-import { PaginationFooter } from "@/components/content/pagination-footer";
+import { PaginationFooter } from "../../../../components/content/pagination-footer";
 import {
   PageHeader,
   PageHeaderMeta,
   PageHeaderTitle,
-} from "@/components/content/page-header";
-import { ViewsNumber } from "@/components/content/views-number";
+} from "../../../../components/content/page-header";
+import { ViewsNumber } from "../../../../components/content/views-number";
+import { notFound } from "hamur/app";
 
 export async function generateMetadata({
   params,

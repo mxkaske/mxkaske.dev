@@ -1,5 +1,5 @@
-import { Link, type LinkProps } from "@/components/mdx/link";
-import { cn } from "@/lib/utils";
+import { Link, type LinkProps } from "../mdx/link";
+import { cn } from "../../lib/utils";
 
 /**
  * A dated list: the index pages and the lists on home.

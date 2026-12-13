@@ -1,12 +1,10 @@
-"use client";
-
 import {
   Tooltip,
   TooltipContent,
   TooltipPortal,
   TooltipProvider,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "../../ui/tooltip";
 import "./styles.css";
 
 const DAYS_PER_WEEK = 7;

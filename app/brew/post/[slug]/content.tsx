@@ -1,8 +1,6 @@
-"use client";
-
 import React from "react";
-import { Brew } from "@/.content-collections/generated";
-import { components } from "@/lib/mdx";
+import { Brew } from "../../../../.content-collections/generated";
+import { components } from "../../../../lib/mdx";
 import { MDXContent } from "@content-collections/mdx/react";
 
 export function Content({ post }: { post: Brew }) {

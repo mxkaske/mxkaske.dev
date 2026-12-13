@@ -1,5 +1,3 @@
-"use client";
-
 import * as React from "react";
 
 import { ActivityCalendar } from "./activity-calendar";
@@ -8,21 +6,21 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { format, isEqual } from "date-fns";
 import { Calendar as CalendarIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
+import { cn } from "../../../lib/utils";
+import { Button } from "../../ui/button";
+import { Calendar } from "../../ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "../../ui/popover";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "../../ui/select";
 import {
   Form,
   FormControl,
@@ -31,10 +29,10 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+} from "../../ui/form";
+import { Input } from "../../ui/input";
 import { colors, generateDateRange, getActivityLevel } from "./utils";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "../../ui/checkbox";
 import { defaultData } from "./data";
 
 const WEEK_DAY_INDEXES = [0, 1, 2, 3, 4, 5, 6];

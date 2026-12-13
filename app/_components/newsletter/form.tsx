@@ -1,12 +1,10 @@
-"use client";
-
 import { subscribe } from "./action";
 import { useState } from "react";
 import { toast } from "sonner";
-import { generateServerActionPromise } from "@/lib/promise";
-import { Button } from "@/components/content/button";
-import { Comment } from "@/components/content/comment";
-import { Input } from "@/components/content/input";
+import { generateServerActionPromise } from "../../../lib/promise";
+import { Button } from "../../../components/content/button";
+import { Comment } from "../../../components/content/comment";
+import { Input } from "../../../components/content/input";
 import { UnsubscribeDialog } from "./unsubscribe-dialog";
 
 // How to avoid reseting the form: https://github.com/facebook/react/issues/29034#issuecomment-2398001316

@@ -1,11 +1,9 @@
 // Props to https://github.com/shadcn-ui/ui/issues/885#issuecomment-2059600641
 
-"use client";
-
 import * as React from "react";
 import * as SliderPrimitive from "@radix-ui/react-slider";
 
-import { cn } from "@/lib/utils";
+import { cn } from "../../lib/utils";
 
 const Slider = React.forwardRef<
   React.ElementRef<typeof SliderPrimitive.Root>,

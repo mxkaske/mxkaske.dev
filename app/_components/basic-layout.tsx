@@ -1,5 +1,5 @@
-import { Rule } from "@/components/content/rule";
-import { cn } from "@/lib/utils";
+import { Rule } from "../../components/content/rule";
+import { cn } from "../../lib/utils";
 import { Footer } from "./footer";
 import { Header } from "./header";
 

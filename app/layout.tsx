@@ -1,6 +1,6 @@
-import { ThemeProvider } from "@/components/theme/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
-import "@/styles/globals.css";
+import { ThemeProvider } from "../components/theme/theme-provider";
+import { Toaster } from "../components/ui/sonner";
+import "../styles/globals.css";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

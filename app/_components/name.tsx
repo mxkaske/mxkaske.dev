@@ -1,7 +1,5 @@
-"use client";
-
-import Link from "next/link";
 import * as React from "react";
+import { Link } from "@hamur/adapter-react";
 
 // "mxkaske" with the letters it abbreviates, in the order they are typed.
 const BEFORE_X = "a";

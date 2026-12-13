@@ -1,7 +1,7 @@
-import { InlineList } from "@/components/content/inline-list";
-import { Link } from "@/components/mdx/link";
-import { ModeToggle } from "@/components/theme/toggle-mode";
-import { cn } from "@/lib/utils";
+import { InlineList } from "../../components/content/inline-list";
+import { Link } from "../../components/mdx/link";
+import { ModeToggle } from "../../components/theme/toggle-mode";
+import { cn } from "../../lib/utils";
 
 // 44px tall, and widened into the space around the `|` separators (the
 // negative margin cancels the padding, so nothing moves): "X" alone is 1ch.

@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- satori renders plain <img>; next/image doesn't exist inside ImageResponse */
-import { allPhotos } from "@/.content-collections/generated";
+import { allPhotos } from "../../../../.content-collections/generated";
 import { ImageResponse } from "next/og";
 import { COLORS } from "../colors";
 import { fonts } from "../fonts";

@@ -1,5 +1,5 @@
-import { allCrafts } from "@/.content-collections/generated";
-import { BasicLayout } from "@/app/_components/basic-layout";
+import { allCrafts } from "../../../../.content-collections/generated";
+import { BasicLayout } from "../../../_components/basic-layout";
 import { Metadata } from "next";
 
 export async function generateMetadata({

@@ -1,7 +1,5 @@
-"use client";
-
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useRouter } from "@hamur/adapter-react";
 
 // Anything that already has a use for the arrow keys: text fields, and the
 // live demos (`.not-prose` is the demo frame) with their pickers, comboboxes

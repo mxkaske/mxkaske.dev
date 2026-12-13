@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "../../lib/utils";
 
 /**
  * The only rule on the site: a dashed hairline. Under the header, above the

@@ -1,10 +1,10 @@
-import { columns } from "@/components/craft/fancy-data-table/columns";
+import { columns } from "../../../../../components/craft/fancy-data-table/columns";
 import {
   data,
   filterFields,
-} from "@/components/craft/fancy-data-table/constants";
-import { DataTable } from "@/components/craft/fancy-data-table/data-table";
-import { columnFilterSchema } from "@/components/craft/fancy-data-table/schema";
+} from "../../../../../components/craft/fancy-data-table/constants";
+import { DataTable } from "../../../../../components/craft/fancy-data-table/data-table";
+import { columnFilterSchema } from "../../../../../components/craft/fancy-data-table/schema";
 
 export default async function Page({
   searchParams,

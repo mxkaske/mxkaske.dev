@@ -1,7 +1,5 @@
-"use client";
-
-import { Photo } from "@/.content-collections/generated";
-import { components } from "@/lib/mdx";
+import { Photo } from "../../../../.content-collections/generated";
+import { components } from "../../../../lib/mdx";
 import { MDXContent } from "@content-collections/mdx/react";
 import React from "react";
 

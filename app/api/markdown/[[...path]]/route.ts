@@ -1,4 +1,4 @@
-import { notFoundMarkdown, resolveMarkdown } from "@/lib/markdown";
+import { notFoundMarkdown, resolveMarkdown } from "../../../../lib/markdown";
 
 /**
  * next.config.js rewrites `<path>.md`, and any page requested with

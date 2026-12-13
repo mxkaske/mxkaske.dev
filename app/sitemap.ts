@@ -2,7 +2,7 @@ import {
   allBrews,
   allCrafts,
   allPhotos,
-} from "@/.content-collections/generated";
+} from "../.content-collections/generated";
 import { MetadataRoute } from "next";
 
 const crafts = allCrafts.map((craft) => ({

@@ -1,5 +1,5 @@
-import { Footer } from "@/app/_components/footer";
-import { Comment } from "@/components/content/comment";
+import { Footer } from "../../../_components/footer";
+import { Comment } from "../../../../components/content/comment";
 
 /**
  * The table is the showcased work and keeps its sans; only the note above it

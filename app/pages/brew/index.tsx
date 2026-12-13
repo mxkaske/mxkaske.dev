@@ -1,13 +1,13 @@
-import { allBrews } from "@/.content-collections/generated";
+import { allBrews } from "../../../.content-collections/generated";
 import { Metadata } from "next";
 import {
   Entry,
   EntryDate,
   EntryList,
   EntryTitle,
-} from "@/components/content/entry";
-import { PageHeaderTitle } from "@/components/content/page-header";
-import { formatDay } from "@/lib/formats";
+} from "../../../components/content/entry";
+import { PageHeaderTitle } from "../../../components/content/page-header";
+import { formatDay } from "../../../lib/formats";
 
 const TITLE = "brew.mxkaske.dev";
 const DESCRIPTION = "Never. Stop. Brewing.";

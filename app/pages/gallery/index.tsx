@@ -1,11 +1,11 @@
-import { allPhotos } from "@/.content-collections/generated";
-import { PageHeaderTitle } from "@/components/content/page-header";
-import { PhotoImage } from "@/components/gallery/photo-image";
-import { cn } from "@/lib/utils";
+import { allPhotos } from "../../../.content-collections/generated";
+import { PageHeaderTitle } from "../../../components/content/page-header";
+import { PhotoImage } from "../../../components/gallery/photo-image";
+import { cn } from "../../../lib/utils";
 import { Metadata } from "next";
-import Link from "next/link";
 import React from "react";
-import { BasicLayout } from "../_components/basic-layout";
+import { BasicLayout } from "../../_components/basic-layout";
+import { Link } from "@hamur/adapter-react";
 
 const TITLE = "gallery.mxkaske.dev";
 const DESCRIPTION = "Never. Stop. Looking.";

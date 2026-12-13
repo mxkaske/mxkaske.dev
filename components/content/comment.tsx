@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "../../lib/utils";
 
 /**
  * A description, written as a `//` comment. The slashes are decoration:

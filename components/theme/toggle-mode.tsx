@@ -1,8 +1,6 @@
-"use client";
-
 import * as React from "react";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/content/button";
+import { Button } from "../content/button";
 
 const themes = ["light", "dark", "system"] as const;
 

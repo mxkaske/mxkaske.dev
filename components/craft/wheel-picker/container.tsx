@@ -1,13 +1,11 @@
-"use client";
-
 import {
   WheelPicker,
   WheelPickerOptions,
   WheelPickerSelect,
-} from "@/components/craft/wheel-picker/wheel-picker";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+} from "./wheel-picker";
+import { Button } from "../../ui/button";
+import { cn } from "../../../lib/utils";
+import { useCopyToClipboard } from "../../../hooks/use-copy-to-clipboard";
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 

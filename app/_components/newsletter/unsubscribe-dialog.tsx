@@ -6,14 +6,14 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { generateServerActionPromise } from "@/lib/promise";
+} from "../../../components/ui/dialog";
+import { generateServerActionPromise } from "../../../lib/promise";
 import { useState } from "react";
 import { toast } from "sonner";
 import { unsubscribe } from "./action";
 import { DialogTriggerProps } from "@radix-ui/react-dialog";
-import { Button } from "@/components/content/button";
-import { Input } from "@/components/content/input";
+import { Button } from "../../../components/content/button";
+import { Input } from "../../../components/content/input";
 
 export function UnsubscribeDialog(props: DialogTriggerProps) {
   // Not useTransition: on React 18 it does not wait for the promise, so the

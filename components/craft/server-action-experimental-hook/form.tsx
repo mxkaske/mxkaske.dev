@@ -1,13 +1,12 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Input } from "../../ui/input";
+import { Label } from "../../ui/label";
+import { usePathname, useSearchParams } from "next/navigation";
 import { submitEmail } from "./actions";
 import { SubmitButton } from "./submit-button";
 import { Suspense, useCallback, useEffect } from "react";
 import { toast } from "sonner";
+import { useRouter } from "@hamur/adapter-react";
 
 export function Form() {
   return (

@@ -4,14 +4,14 @@ import {
   EntryDate,
   EntryList,
   EntryTitle,
-} from "@/components/content/entry";
-import { InlineList } from "@/components/content/inline-list";
-import { PageHeaderTitle } from "@/components/content/page-header";
-import { Rule } from "@/components/content/rule";
-import { Link } from "@/components/mdx/link";
-import { building, socials, versions } from "@/lib/site";
-import { BasicLayout } from "./_components/basic-layout";
-import { NewsletterForm } from "./_components/newsletter/form";
+} from "../../components/content/entry";
+import { InlineList } from "../../components/content/inline-list";
+import { PageHeaderTitle } from "../../components/content/page-header";
+import { Rule } from "../../components/content/rule";
+import { Link } from "../../components/mdx/link";
+import { building, socials, versions } from "../../lib/site";
+import { BasicLayout } from "../_components/basic-layout";
+import { NewsletterForm } from "../_components/newsletter/form";
 
 export const metadata: Metadata = {
   title: "mxkaske.dev",

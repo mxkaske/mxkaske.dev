@@ -2,15 +2,15 @@ import {
   allBrews,
   allCrafts,
   allPhotos,
-} from "@/.content-collections/generated";
-import { formatDay } from "@/lib/formats";
+} from "../.content-collections/generated";
+import { formatDay } from "./formats";
 import {
   SECTIONS,
   type SiteLink,
   building,
   socials,
   versions,
-} from "@/lib/site";
+} from "./site";
 
 /**
  * The markdown twin of every page, for agents and anything else that would

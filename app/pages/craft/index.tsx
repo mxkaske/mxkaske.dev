@@ -1,14 +1,14 @@
-import { allCrafts } from "@/.content-collections/generated";
+import { allCrafts } from "../../../.content-collections/generated";
 import {
   Entry,
   EntryDate,
   EntryList,
   EntryTitle,
-} from "@/components/content/entry";
-import { PageHeaderTitle } from "@/components/content/page-header";
-import { formatDay } from "@/lib/formats";
+} from "../../../components/content/entry";
+import { PageHeaderTitle } from "../../../components/content/page-header";
+import { formatDay } from "../../../lib/formats";
 import { Metadata } from "next";
-import { BasicLayout } from "../_components/basic-layout";
+import { BasicLayout } from "../../_components/basic-layout";
 
 const TITLE = "craft.mxkaske.dev";
 const DESCRIPTION = "Never. Stop. Crafting.";

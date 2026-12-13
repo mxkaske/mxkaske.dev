@@ -1,18 +1,18 @@
-import { allPhotos } from "@/.content-collections/generated";
-import { BasicLayout } from "@/app/_components/basic-layout";
+import { allPhotos } from "../../../../.content-collections/generated";
+import { BasicLayout } from "../../../_components/basic-layout";
 import {
   PageHeader,
   PageHeaderMeta,
   PageHeaderTitle,
-} from "@/components/content/page-header";
-import { PaginationFooter } from "@/components/content/pagination-footer";
-import { ViewsNumber } from "@/components/content/views-number";
-import { linkVariants } from "@/components/mdx/link";
-import { PhotoImage } from "@/components/gallery/photo-image";
-import { formatDay } from "@/lib/formats";
+} from "../../../../components/content/page-header";
+import { PaginationFooter } from "../../../../components/content/pagination-footer";
+import { ViewsNumber } from "../../../../components/content/views-number";
+import { linkVariants } from "../../../../components/mdx/link";
+import { PhotoImage } from "../../../../components/gallery/photo-image";
+import { formatDay } from "../../../../lib/formats";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { Content } from "./content";
+import { Content } from "../../../gallery/photo/[slug]/content";
+import { notFound } from "hamur/app";
 
 export async function generateMetadata({
   params,

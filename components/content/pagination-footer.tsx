@@ -1,5 +1,5 @@
-import { cn } from "@/lib/utils";
-import { Link, linkVariants } from "@/components/mdx/link";
+import { cn } from "../../lib/utils";
+import { Link, linkVariants } from "../mdx/link";
 import { PaginationKeys } from "./pagination-keys";
 
 interface PaginationFooterProps {

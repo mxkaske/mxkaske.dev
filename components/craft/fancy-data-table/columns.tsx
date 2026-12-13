@@ -1,6 +1,4 @@
-"use client";
-
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "../../ui/badge";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Check, Minus } from "lucide-react";
 import { tagsColor } from "./constants";

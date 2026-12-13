@@ -1,4 +1,4 @@
-import { llmsTxt } from "@/lib/markdown";
+import { llmsTxt } from "../../lib/markdown";
 
 // Built once: everything in it comes from the content collections.
 export const dynamic = "force-static";

@@ -1,11 +1,9 @@
-"use client";
-
-import { cn } from "@/lib/utils";
+import { cn } from "../../lib/utils";
 import { Name } from "./name";
-import { Button } from "@/components/content/button";
-import Link from "next/link";
+import { Button } from "../../components/content/button";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { Link } from "@hamur/adapter-react";
 
 const level = [
   {
@@ -92,7 +90,7 @@ export function Header({
           // desktop row the padding only grows the tap target.
           <Button key={item.name} asChild className="py-2.5 sm:py-2">
             <Link
-              href={item.href}
+              to={item.href}
               aria-current={active === item.active ? "page" : undefined}
               onClick={() => setOpen(false)}
             >

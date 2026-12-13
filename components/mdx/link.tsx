@@ -1,7 +1,8 @@
-import NextLink, { type LinkProps as NextLinkProps } from "next/link";
+import { type LinkProps as NextLinkProps } from "next/link";
 import React from "react";
 import { type VariantProps, cva } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+import { cn } from "../../lib/utils";
+import { Link as NextLink } from "@hamur/adapter-react";
 
 /**
  * Links wear underlines; the underline darkens on hover. Pressed, a link
