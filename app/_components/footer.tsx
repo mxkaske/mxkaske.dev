@@ -7,6 +7,10 @@ import { cn } from "@/lib/utils";
 // negative margin cancels the padding, so nothing moves): "X" alone is 1ch.
 const tap = "-mx-[1.5ch] px-[1.5ch] py-2.5";
 
+// Vercel sets this at build time; anywhere else there is no deploy to name.
+const SHA = process.env.VERCEL_GIT_COMMIT_SHA;
+const REPO = "https://github.com/mxkaske/mxkaske.dev";
+
 export function Footer({
   className,
   ...props
@@ -23,8 +27,9 @@ export function Footer({
         <Link href="https://x.com/mxkaske" className={tap}>
           X
         </Link>
-        <Link href="https://github.com/mxkaske/mxkaske.dev" className={tap}>
-          Source
+        {/* The source of exactly what is being served: the deployed commit. */}
+        <Link href={SHA ? `${REPO}/commit/${SHA}` : REPO} className={tap}>
+          Source{SHA ? `@${SHA.slice(0, 7)}` : null}
         </Link>
         <Link href="https://openstatus.dev" className={tap}>
           OpenStatus

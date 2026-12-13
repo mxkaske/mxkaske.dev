@@ -32,7 +32,7 @@ export function NewsletterForm() {
       success: (value) => {
         return value?.message ?? "Thanks for subscribing!";
       },
-      loading: "Subscribing...",
+      loading: "Subscribing…",
       error: (error) => {
         if (error instanceof Error) return error.message;
         return "Something went wrong. Please try again.";

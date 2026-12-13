@@ -20,6 +20,9 @@
  * Dates   ISO (`2026-12-01`), a fixed 10ch column to the left of a title.
  * Links   underlined; the underline darkens on hover. Buttons and the
  *         section nav are bracketed. Descriptions are `//` comments.
+ * Invert  reverse video (foreground behind, background-coloured text) for
+ *         the two things a terminal inverts: selected text and a pressed
+ *         button.
  * Rule    one dashed hairline: under the header, above the footer, and
  *         between the sections of a page.
  * Border  one hairline: 1px solid `border`, never rounded. Only around
@@ -108,6 +111,12 @@
       "calt" 1;
     /* A missing bold or italic shows as missing rather than being faked. */
     font-synthesis: none;
+  }
+
+  /* Selected text is shown the way a terminal shows it: reverse video. */
+  ::selection {
+    background-color: hsl(var(--foreground));
+    color: hsl(var(--background));
   }
 
   /* Components that draw their own ring opt out with `focus-visible:outline-none`. */
@@ -269,5 +278,15 @@
   .bracketed:is([aria-current="page"], [aria-pressed="true"])::before,
   .bracketed:is([aria-current="page"], [aria-pressed="true"])::after {
     @apply text-foreground;
+  }
+  /* Pressed, it flips to reverse video for as long as it is held: there or
+   * not, no transition. The padding is tap target, not button, so the block
+   * is clipped to the text. */
+  .bracketed:active:not(:disabled) {
+    @apply bg-foreground bg-clip-content text-background;
+  }
+  .bracketed:active:not(:disabled)::before,
+  .bracketed:active:not(:disabled)::after {
+    @apply text-background;
   }
 }

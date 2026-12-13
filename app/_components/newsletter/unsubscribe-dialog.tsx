@@ -40,7 +40,7 @@ export function UnsubscribeDialog(props: DialogTriggerProps) {
           "Unsubscribed! Feel free to subscribe again at any time."
         );
       },
-      loading: "Unsubscribing...",
+      loading: "Unsubscribing…",
       error: (error) => {
         if (error instanceof Error) return error.message;
         return "Something went wrong. Please try again.";

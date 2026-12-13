@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * A description, written as a `//` comment. The slashes are decoration and
- * hidden from screen readers.
+ * A description, written as a `//` comment. The slashes are decoration:
+ * hidden from screen readers and left out of a text selection.
  */
 export function Comment({
   className,
@@ -11,7 +11,9 @@ export function Comment({
 }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
     <span className={cn("text-muted-foreground", className)} {...props}>
-      <span aria-hidden>{"// "}</span>
+      <span aria-hidden className="select-none">
+        {"// "}
+      </span>
       {children}
     </span>
   );
