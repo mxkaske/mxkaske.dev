@@ -1,34 +1,27 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+This is a [Hamur](https://github.com/productdevbook/hamur) app with React. The posts and photos in `content/` are built by [content-collections](https://www.content-collections.dev).
 
-## Getting Started
+## Running
 
-First, run the development server:
+Hamur runs on [Bun](https://bun.sh) 1.4.4 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+bun install
+bun run dev    # http://localhost:3000
+bun run build  # .output/, or .vercel/output/ on Vercel
+bun run start  # serves the build
+bun run tsc    # type check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+With npm, `npm install` and `npm run <script>` work the same, as long as Bun is installed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The sections are subdomains: [craft.localhost:3000](http://craft.localhost:3000), [brew.localhost:3000](http://brew.localhost:3000) and [gallery.localhost:3000](http://gallery.localhost:3000), or [localhost:3000/craft](http://localhost:3000/craft) and friends.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Environment variables, none needed to run it:
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+- `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`: page views and the newsletter. Without them every page shows 0 views.
+- `GOOGLE_API_KEY`: the Google Places autocomplete demo.
+- `VERCEL_ENV`, `VERCEL_GIT_COMMIT_SHA`: set by Vercel. In production `/craft`, `/brew` and `/gallery` redirect to their subdomains, and the footer links the commit.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+`hamur build` picks its Vercel preset when `VERCEL` is set and writes `.vercel/output/`, which Vercel deploys as it is. `bunx hamur deploy` builds and deploys from your machine.
