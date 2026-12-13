@@ -283,19 +283,12 @@
   }
 
   /* The cursor line of a list (components/content/entry.tsx): the row under
-   * the pointer, focused or pressed shows its date and title in reverse
-   * video, one line from edge to edge. Each cell carries its own background,
-   * so a title that wraps takes the cursor with it. A one-line row (home)
-   * inverts whole, its note included; a note on its own line stays as it is. */
-  .entry:is(:focus-visible, :active) .entry-cell,
-  .entry-inline:is(:focus-visible, :active),
-  .entry-inline:is(:focus-visible, :active) .entry-note {
+   * the pointer, focused or pressed is shown in reverse video, edge to edge. */
+  .entry:is(:focus-visible, :active) {
     @apply reverse-video;
   }
   @media (hover: hover) {
-    .entry:hover .entry-cell,
-    .entry-inline:hover,
-    .entry-inline:hover .entry-note {
+    .entry:hover {
       @apply reverse-video;
     }
   }

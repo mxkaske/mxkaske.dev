@@ -41,7 +41,6 @@ export type SiteLink = {
   label: string;
   href: string;
   year?: number;
-  note?: string;
   /** A link to this site that only looks external (a section's subdomain). */
   internal?: boolean;
 };

@@ -68,10 +68,8 @@ function mdxToMarkdown(mdx: string, demoUrl?: string) {
 
 function linkList(items: SiteLink[]) {
   return items
-    .map(({ label, href, year, note }) =>
-      ["-", year, `[${label}](${href})${note ? `: ${note}` : ""}`]
-        .filter(Boolean)
-        .join(" "),
+    .map(({ label, href, year }) =>
+      ["-", year, `[${label}](${href})`].filter(Boolean).join(" "),
     )
     .join("\n");
 }

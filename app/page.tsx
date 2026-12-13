@@ -3,7 +3,6 @@ import {
   Entry,
   EntryDate,
   EntryList,
-  EntryNote,
   EntryTitle,
 } from "@/components/content/entry";
 import { InlineList } from "@/components/content/inline-list";
@@ -48,11 +47,10 @@ export default function Home() {
         <section>
           <h2 className="section-title">Building</h2>
           <EntryList>
-            {building.map(({ label, year, note, ...props }) => (
+            {building.map(({ label, year, ...props }) => (
               <Entry key={props.href} {...props}>
                 <EntryDate>{year}</EntryDate>
                 <EntryTitle>{label}</EntryTitle>
-                {note ? <EntryNote>{note}</EntryNote> : null}
               </Entry>
             ))}
           </EntryList>
@@ -72,7 +70,7 @@ export default function Home() {
         <section>
           <h2 className="section-title">Versioning</h2>
           <EntryList>
-            {versions.map(({ label, year, note, ...props }) => (
+            {versions.map(({ label, year, ...props }) => (
               <Entry key={props.href} {...props}>
                 <EntryDate>{year}</EntryDate>
                 <EntryTitle>{label}</EntryTitle>

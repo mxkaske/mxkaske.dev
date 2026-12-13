@@ -3,7 +3,6 @@ import {
   Entry,
   EntryDate,
   EntryList,
-  EntryNote,
   EntryTitle,
 } from "@/components/content/entry";
 import { PageHeaderTitle } from "@/components/content/page-header";
@@ -42,14 +41,13 @@ export default function Page() {
   return (
     <BasicLayout>
       <PageHeaderTitle className="mb-6">Never. Stop. Crafting.</PageHeaderTitle>
-      <EntryList className="space-y-3">
+      <EntryList>
         {sortedCrafts.map((post) => (
-          <Entry key={post.slug} href={post.url} layout="stacked">
+          <Entry key={post.slug} href={post.url}>
             <EntryDate dateTime={post.date.toISOString()}>
               {formatDay(post.date)}
             </EntryDate>
             <EntryTitle>{post.title}</EntryTitle>
-            <EntryNote>{post.description}</EntryNote>
           </Entry>
         ))}
       </EntryList>
