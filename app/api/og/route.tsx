@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { COLORS } from "./colors";
+import { fonts } from "./fonts";
 
 export const runtime = "edge";
 
@@ -34,6 +35,6 @@ export async function GET(request: Request) {
         </div>
       </div>
     </div>,
-    { width: 1200, height: 630 },
+    { width: 1200, height: 630, fonts: await fonts() },
   );
 }

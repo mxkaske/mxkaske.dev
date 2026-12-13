@@ -283,13 +283,21 @@
   }
 
   /* The cursor line of a list (components/content/entry.tsx): the row under
-   * the pointer, focused or pressed is shown in reverse video, edge to edge. */
+   * the pointer, focused or pressed is shown in reverse video, edge to edge.
+   * The date and the title set their own colours, so they are told to take
+   * the row's. */
   .entry:is(:focus-visible, :active) {
     @apply reverse-video;
+  }
+  .entry:is(:focus-visible, :active) > * {
+    color: inherit;
   }
   @media (hover: hover) {
     .entry:hover {
       @apply reverse-video;
+    }
+    .entry:hover > * {
+      color: inherit;
     }
   }
 

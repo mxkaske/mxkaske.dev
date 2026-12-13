@@ -2,6 +2,7 @@
 import { allPhotos } from "@/.content-collections/generated";
 import { ImageResponse } from "next/og";
 import { COLORS } from "../colors";
+import { fonts } from "../fonts";
 
 export const runtime = "edge";
 
@@ -33,8 +34,8 @@ function layout({ width, height }: { width: number; height: number }) {
 /**
  * Satori has no way to tell us how wide a rendered string came out, so the size
  * is decided up front: wrap the title at each candidate size and take the first
- * pairing that holds. No font is bundled, so the renderer's built-in sans
- * draws the title; it averages ~0.55em per character in mixed case.
+ * pairing that holds. The title is set in Geist Mono, where every character
+ * is 0.6em wide, so the wrap is counted exactly.
  *
  * The order encodes the preference: as large as possible over two lines, and
  * only a longer title is allowed to shrink further and take a third or fourth.
@@ -44,12 +45,12 @@ const FITS = [
   { lines: 3, sizes: [48, 40] },
   { lines: 4, sizes: [40, 32] },
 ];
-const AVG_CHAR = 0.55;
+const CHAR = 0.6;
 
 function fitTitle(title: string, width: number) {
   for (const { lines, sizes } of FITS) {
     const size = sizes.find((size) => {
-      const perLine = Math.floor(width / (size * AVG_CHAR));
+      const perLine = Math.floor(width / (size * CHAR));
       // A word never breaks, so the longest one has to fit a line by itself.
       const longest = Math.max(...title.split(" ").map((w) => w.length));
       return longest <= perLine && lineCount(title, perLine) <= lines;
@@ -123,6 +124,7 @@ export async function GET(request: Request) {
     {
       width: CANVAS.width,
       height: CANVAS.height,
+      fonts: await fonts(),
       headers: {
         "cache-control":
           "public, immutable, no-transform, max-age=31536000, s-maxage=31536000",
