@@ -3,7 +3,7 @@ import {
   allCrafts,
   allPhotos,
 } from "../.content-collections/generated";
-import { defineHandler } from "hamur/server";
+import { createError, defineHandler } from "hamur/server";
 import { z } from "zod";
 
 /**
@@ -53,14 +53,14 @@ const tile = ({
   blurDataURL,
 });
 
-/** The item at `slug` with its neighbours, or null if there is none. */
+/** The item at `slug` with its neighbours; a 404 if there is none. */
 function find<T extends Entry, R>(
   items: T[],
   slug: string,
   pick: (item: T) => R,
 ) {
   const index = items.findIndex((item) => item.slug === slug);
-  if (index === -1) return null;
+  if (index === -1) throw createError({ status: 404 });
   const prev = items[index - 1];
   const next = items[index + 1];
   return {

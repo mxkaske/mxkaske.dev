@@ -1,4 +1,4 @@
-import { useData } from "@hamur/adapter-react";
+import { useAsyncData, useHead, useRoute } from "@hamur/adapter-react";
 import { BasicLayout } from "../../../_components/basic-layout";
 import {
   PageHeader,
@@ -11,7 +11,8 @@ import { linkVariants } from "../../../../components/mdx/link";
 import { PhotoImage } from "../../../../components/gallery/photo-image";
 import { formatDay } from "../../../../lib/formats";
 import { Content } from "../../../gallery/photo/[slug]/content";
-import type { Route } from "./+types/[slug]";
+import { head as metadataHead } from "../../../../lib/metadata";
+import { getPhoto } from "#server";
 
 /**
  * Every photo is capped at the height a 3:2 landscape reaches across the full
@@ -27,8 +28,43 @@ const LANDSCAPE_RATIO = 3 / 2;
  */
 const CONTENT_WIDTH = 640;
 
+type Item = Awaited<ReturnType<typeof getPhoto>>["item"];
+
+const head = (photo: Item) => {
+  const og = `/api/og/gallery?slug=${photo.slug}`;
+  const description = `${photo.location} | ${photo.camera}`;
+
+  return metadataHead({
+    metadataBase: new URL("https://gallery.mxkaske.dev"),
+    // The markdown twin (see server/api/markdown.ts), so agents need not guess the suffix.
+    alternates: { types: { "text/markdown": `/photo/${photo.slug}.md` } },
+    title: photo.title,
+    description,
+    twitter: {
+      images: [og],
+      card: "summary_large_image",
+      title: photo.title,
+      description,
+    },
+    openGraph: {
+      type: "article",
+      images: [og],
+      title: photo.title,
+      description,
+      url: photo.url,
+    },
+  });
+};
+
 export default function PhotoPage() {
-  const { item: photo, prev, next } = useData<Route.Name>();
+  const { slug } = useRoute().params;
+  const { data, error } = useAsyncData(getPhoto, () => ({
+    slug: String(slug),
+  }));
+  if (error) throw error;
+  useHead(data ? head(data.item) : {});
+  if (!data) return null;
+  const { item: photo, prev, next } = data;
 
   // The cap has to be expressed as a width, since the frame keeps the photo's
   // own aspect ratio — and as a share of the container, so it holds at every
