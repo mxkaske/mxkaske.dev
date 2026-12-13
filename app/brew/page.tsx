@@ -1,7 +1,12 @@
-import React from "react";
 import { allBrews } from "@/.content-collections/generated";
 import { Metadata } from "next";
-import Link from "next/link";
+import {
+  Entry,
+  EntryDate,
+  EntryList,
+  EntryTitle,
+} from "@/components/content/entry";
+import { PageHeaderTitle } from "@/components/content/page-header";
 import { formatDay } from "@/lib/formats";
 
 const TITLE = "brew.mxkaske.dev";
@@ -11,6 +16,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   metadataBase: new URL("https://brew.mxkaske.dev"),
+  // The markdown twin (see next.config.js), so agents need not guess the suffix.
+  alternates: { types: { "text/markdown": "/index.md" } },
   twitter: {
     images: [`/api/og?title=${TITLE}&description=${DESCRIPTION}`],
     card: "summary_large_image",
@@ -25,33 +32,25 @@ export const metadata: Metadata = {
   },
 };
 
+const sortedBrews = [...allBrews].sort((a, b) =>
+  a.date.getTime() > b.date.getTime() ? -1 : 1,
+);
+
 export default function Page() {
   return (
-    <div className="space-y-8">
-      <h1 className="font-cal text-3xl text-foreground">
-        Never. Stop. Brewing.
-      </h1>
-      <div className="flex flex-col gap-6 sm:gap-8">
-        {allBrews
-          .sort((a, b) => (a.date.getTime() > b.date.getTime() ? -1 : 1))
-          .map((post) => {
-            return (
-              <Link key={post.slug} href={post.url} className="group">
-                <p className="font-mono text-xs font-light text-muted-foreground">
-                  <span>{formatDay(new Date(post.date))}</span>
-                  <span className="mx-1">·</span>
-                  <span>{post.readingTime}</span>
-                </p>
-                <p className="font-cal text-xl text-foreground group-hover:underline">
-                  {post.title}
-                </p>
-                <p className="font-light text-muted-foreground">
-                  {post.description}
-                </p>
-              </Link>
-            );
-          })}
-      </div>
-    </div>
+    <>
+      <PageHeaderTitle className="mb-6">Never. Stop. Brewing.</PageHeaderTitle>
+      <EntryList>
+        {sortedBrews.map((post) => (
+          <Entry key={post.slug} href={post.url}>
+            <EntryDate dateTime={post.date.toISOString()}>
+              {formatDay(post.date)}
+            </EntryDate>
+            <EntryTitle>{post.title}</EntryTitle>
+          </Entry>
+        ))}
+      </EntryList>
+      <p className="mt-6 text-muted-foreground">{sortedBrews.length} entries</p>
+    </>
   );
 }

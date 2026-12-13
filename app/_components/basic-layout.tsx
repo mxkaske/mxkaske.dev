@@ -1,7 +1,13 @@
+import { Rule } from "@/components/content/rule";
 import { cn } from "@/lib/utils";
 import { Footer } from "./footer";
 import { Header } from "./header";
 
+/**
+ * The page column. Everything outside prose is 14px mono on a 24px line (see
+ * the type system in styles/globals.css); children only change color, weight
+ * or style, never size.
+ */
 export function BasicLayout({
   children,
   className,
@@ -12,15 +18,15 @@ export function BasicLayout({
   return (
     <div
       className={cn(
-        "container mx-auto flex min-h-screen max-w-[calc(65ch+100px)] flex-col gap-4 px-2 py-4 md:px-4 md:py-8",
+        "mx-auto flex min-h-dvh max-w-2xl flex-col gap-6 px-4 py-8 font-mono text-sm lowercase tabular-nums leading-6 sm:px-6 sm:py-12",
         className,
       )}
     >
-      <Header className="px-4 sm:px-8" />
-      <main className="flex flex-1 flex-col rounded-lg border border-border/50 bg-background/50 p-4 backdrop-blur-[2px] sm:p-8">
-        {children}
-      </main>
-      <Footer className="px-4 sm:px-8" />
+      <Header />
+      <Rule />
+      <main className="flex flex-1 flex-col">{children}</main>
+      <Rule />
+      <Footer />
     </div>
   );
 }

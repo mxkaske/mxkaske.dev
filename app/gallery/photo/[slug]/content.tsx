@@ -11,7 +11,7 @@ export function Content({ photo }: { photo: Photo }) {
   }, [photo.slug]);
 
   return (
-    <div className="prose mx-auto dark:prose-invert prose-headings:font-cal prose-headings:font-normal prose-blockquote:font-light">
+    <div className="prose post">
       <MDXContent components={components} code={photo.mdx} />
     </div>
   );

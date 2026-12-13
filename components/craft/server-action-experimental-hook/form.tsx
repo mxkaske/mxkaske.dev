@@ -45,7 +45,7 @@ export function FormWithoutSuspense() {
   return (
     <form
       action={submitEmail}
-      className="grid gap-1.5 w-full max-w-sm not-prose"
+      className="grid gap-1.5 w-full max-w-sm"
     >
       <div className="grid gap-1.5 w-full">
         <div className="flex gap-1.5 items-end w-full">

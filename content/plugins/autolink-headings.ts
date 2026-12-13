@@ -1,14 +1,16 @@
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 
+// Styled by `.heading-anchor` in styles/globals.css, which renders the `##`
+// prefix. Hidden from assistive tech and the tab order: the heading itself
+// already carries the text.
 const autolinkHeadings = [
   rehypeAutolinkHeadings,
   {
-    behavior: "append",
+    behavior: "prepend",
     properties: {
-      className: [
-        // FIXME: seems like its not displayed
-        "no-underline after:content-['#'] ml-1 after:text-gray-200 hover:after:text-gray-500 hover:after:bg-gray-50 after:rounded-md after:p-1",
-      ],
+      className: ["heading-anchor"],
+      ariaHidden: true,
+      tabIndex: -1,
     },
   },
 ];

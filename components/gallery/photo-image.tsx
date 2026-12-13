@@ -59,7 +59,7 @@ export function PhotoImage({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-md bg-muted",
+        "relative overflow-hidden bg-muted",
         crop && "h-full w-full",
         className,
       )}

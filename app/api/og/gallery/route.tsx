@@ -1,15 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- satori renders plain <img>; next/image doesn't exist inside ImageResponse */
 import { allPhotos } from "@/.content-collections/generated";
 import { ImageResponse } from "next/og";
+import { COLORS } from "../colors";
+import { fonts } from "../fonts";
 
 export const runtime = "edge";
-
-const fontCal = fetch(
-  new URL("../../../../public/fonts/CalSans-SemiBold.ttf", import.meta.url),
-).then((res) => res.arrayBuffer());
-
-const GRID =
-  "linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, .05) 25%, rgba(255, 255, 255, .05) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, .05) 75%, rgba(255, 255, 255, .05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, .05) 25%, rgba(255, 255, 255, .05) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, .05) 75%, rgba(255, 255, 255, .05) 76%, transparent 77%, transparent)";
 
 const CANVAS = { width: 1200, height: 630 };
 
@@ -39,9 +34,8 @@ function layout({ width, height }: { width: number; height: number }) {
 /**
  * Satori has no way to tell us how wide a rendered string came out, so the size
  * is decided up front: wrap the title at each candidate size and take the first
- * pairing that holds. CalSans SemiBold measures ~0.55em per character in mixed
- * case — rounded down, so a title errs towards a step smaller rather than
- * overflowing the column.
+ * pairing that holds. The title is set in Geist Mono, where every character
+ * is 0.6em wide, so the wrap is counted exactly.
  *
  * The order encodes the preference: as large as possible over two lines, and
  * only a longer title is allowed to shrink further and take a third or fourth.
@@ -51,13 +45,15 @@ const FITS = [
   { lines: 3, sizes: [48, 40] },
   { lines: 4, sizes: [40, 32] },
 ];
-const AVG_CHAR = 0.55;
+const CHAR = 0.6;
 
 function fitTitle(title: string, width: number) {
   for (const { lines, sizes } of FITS) {
     const size = sizes.find((size) => {
-      const perLine = Math.floor(width / (size * AVG_CHAR));
-      return perLine > 0 && lineCount(title, perLine) <= lines;
+      const perLine = Math.floor(width / (size * CHAR));
+      // A word never breaks, so the longest one has to fit a line by itself.
+      const longest = Math.max(...title.split(" ").map((w) => w.length));
+      return longest <= perLine && lineCount(title, perLine) <= lines;
     });
     if (size) return size;
   }
@@ -80,7 +76,6 @@ function lineCount(text: string, perLine: number) {
 }
 
 export async function GET(request: Request) {
-  const fontCalData = await fontCal;
   const { searchParams } = new URL(request.url);
   const slug = searchParams.get("slug");
   const photo = slug ? allPhotos.find((p) => p.slug === slug) : undefined;
@@ -91,53 +86,45 @@ export async function GET(request: Request) {
   const titleSize = fitTitle(photo.title, column - PADDING.x * 2);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        height: "100%",
+        width: "100%",
+        display: "flex",
+        backgroundColor: COLORS.background,
+      }}
+    >
+      <img
+        src={new URL(photo.image, request.url).href}
+        width={photoWidth}
+        height={CANVAS.height}
+        alt=""
+        style={{ objectFit: "cover" }}
+      />
       <div
+        tw="flex flex-col justify-end"
         style={{
-          height: "100%",
-          width: "100%",
-          display: "flex",
-          position: "relative",
-          backgroundColor: "rgb(3, 7, 17)",
-          backgroundImage: "linear-gradient(rgb(3, 7, 17), rgb(15, 22, 41))",
+          width: column,
+          padding: `${PADDING.y}px ${PADDING.x}px`,
         }}
       >
         <div
-          tw="absolute inset-0 flex h-full bg-transparent"
-          style={{ backgroundImage: GRID, backgroundSize: "50px 50px" }}
-        />
-        <img
-          src={new URL(photo.image, request.url).href}
-          width={photoWidth}
-          height={CANVAS.height}
-          alt=""
-          style={{ objectFit: "cover" }}
-        />
-        <div
-          tw="flex flex-col justify-end"
           style={{
-            width: column,
-            padding: `${PADDING.y}px ${PADDING.x}px`,
+            display: "flex",
+            textTransform: "lowercase",
+            fontSize: titleSize,
+            lineHeight: 1.2,
+            color: COLORS.foreground,
           }}
         >
-          <div
-            tw="flex text-white"
-            style={{
-              fontFamily: "cal",
-              fontWeight: 600,
-              fontSize: titleSize,
-              lineHeight: 1.1,
-            }}
-          >
-            {photo.title}
-          </div>
+          {photo.title}
         </div>
       </div>
-    ),
+    </div>,
     {
       width: CANVAS.width,
       height: CANVAS.height,
-      fonts: [{ name: "cal", data: fontCalData, weight: 600 }],
+      fonts: await fonts(),
       headers: {
         "cache-control":
           "public, immutable, no-transform, max-age=31536000, s-maxage=31536000",

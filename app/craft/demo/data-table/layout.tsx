@@ -1,23 +1,22 @@
 import { Footer } from "@/app/_components/footer";
-import { Badge } from "@/components/ui/badge";
+import { Comment } from "@/components/content/comment";
 
+/**
+ * The table is the showcased work and keeps its sans; only the note above it
+ * and the footer speak in the site's mono.
+ */
 export default function BaseLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <main className="container mx-auto flex min-h-screen flex-col gap-4 px-2 py-4 md:px-4 md:py-8">
-      <div className="relative flex flex-1 flex-col rounded-lg border border-border/50 bg-background/50 p-4 backdrop-blur-[2px] sm:p-8">
-        {children}
-        <Badge
-          variant="outline"
-          className="absolute -top-2.5 left-4 bg-background sm:left-8"
-        >
-          Work in progress
-        </Badge>
-      </div>
-      <Footer />
+    <main className="container mx-auto flex min-h-screen flex-col gap-8 px-4 py-8">
+      <p className="font-mono text-sm lowercase leading-6">
+        <Comment>Work in progress</Comment>
+      </p>
+      <div className="flex flex-1 flex-col">{children}</div>
+      <Footer className="font-mono text-sm leading-6" />
     </main>
   );
 }

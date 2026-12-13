@@ -1,14 +1,39 @@
 import NextLink, { type LinkProps as NextLinkProps } from "next/link";
 import React from "react";
+import { type VariantProps, cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
 
-// TODO: add an arrow for external links
+/**
+ * Links wear underlines; the underline darkens on hover. Pressed, a link
+ * flips to reverse video like a button does (clipped to the text, so a
+ * padded tap target does not light up).
+ *
+ * default  the link itself is the underlined text.
+ * group    a link that wraps a whole row (date, title, comment). It owns the
+ *          hover and the press but draws nothing of its own.
+ * label    the underlined text inside a `group` link.
+ */
+const linkVariants = cva("text-foreground", {
+  variants: {
+    variant: {
+      default:
+        "underline decoration-muted-foreground/50 underline-offset-[3px] hover:decoration-foreground active:reverse-video active:bg-clip-content active:no-underline",
+      group: "group no-underline",
+      label:
+        "underline decoration-muted-foreground/50 underline-offset-[3px] group-hover:decoration-foreground group-active:reverse-video group-active:no-underline",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
 
-export interface LinkProps extends Omit<NextLinkProps, "href"> {
+export interface LinkProps
+  extends
+    Omit<NextLinkProps, "href">,
+    Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof NextLinkProps>,
+    VariantProps<typeof linkVariants> {
   href?: string;
-  className?: string;
-  children?: React.ReactNode;
   /**
    * Forcing the link to be considered internal.
    * @example https://craft.mxkaske.dev should be considered internal
@@ -16,8 +41,9 @@ export interface LinkProps extends Omit<NextLinkProps, "href"> {
   internal?: boolean;
 }
 
-export function Link({
+function Link({
   className,
+  variant,
   href,
   internal,
   children,
@@ -34,20 +60,15 @@ export function Link({
 
   return (
     <Anchor
-      className={cn(
-        // "ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded-md",
-        "group text-foreground underline underline-offset-4 decoration-border hover:decoration-foreground",
-        className,
-      )}
+      className={cn(linkVariants({ variant }), className)}
       // @ts-ignore FIXME: Url only works in NextLink
       href={href}
       {...externalLinkProps}
       {...props}
     >
       {children}
-      {!isInternal ? (
-        <ArrowUpRight className="text-muted-foreground w-4 h-4 inline-block ml-0.5 group-hover:text-foreground group-hover:-translate-y-px group-hover:translate-x-px" />
-      ) : null}
     </Anchor>
   );
 }
+
+export { Link, linkVariants };

@@ -1,6 +1,6 @@
 import { allPhotos } from "@/.content-collections/generated";
+import { PageHeaderTitle } from "@/components/content/page-header";
 import { PhotoImage } from "@/components/gallery/photo-image";
-import { formatDay } from "@/lib/formats";
 import { cn } from "@/lib/utils";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   metadataBase: new URL("https://gallery.mxkaske.dev"),
+  // The markdown twin (see next.config.js), so agents need not guess the suffix.
+  alternates: { types: { "text/markdown": "/index.md" } },
   twitter: {
     images: [`/api/og?title=${TITLE}&description=${DESCRIPTION}`],
     card: "summary_large_image",
@@ -39,10 +41,10 @@ const sortedPhotos = [...allPhotos].sort((a, b) =>
 export default function Page() {
   return (
     <BasicLayout>
-      <div className="space-y-8">
-        <h1 className="font-cal text-3xl text-foreground">
+      <div>
+        <PageHeaderTitle className="mb-6">
           Never. Stop. Looking.
-        </h1>
+        </PageHeaderTitle>
         {/* Tile height comes from the tile's own aspect ratio, not a fixed row
           track. A constant track height only matches the photo at one viewport
           width — everywhere else the column has grown or shrunk underneath it,
@@ -59,7 +61,7 @@ export default function Page() {
           share a two-column row, so the horizontal wrapped and left the cell
           beside the vertical empty; dense pulls a later single-column tile up
           into it. It's a no-op at four columns, where the set already packs. */}
-        <div className="grid grid-flow-row-dense grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-flow-row-dense grid-cols-2 gap-1 sm:grid-cols-4">
           {sortedPhotos.map((photo, index) => {
             const wide = photo.orientation === "horizontal";
             return (
@@ -91,41 +93,23 @@ export default function Page() {
                       : "(min-width: 640px) 170px, 50vw"
                   }
                 >
-                  <div
-                    className={cn(
-                      "pointer-events-none absolute inset-x-0 bottom-0 p-3 pt-10",
-                      // A two-stop ramp is already down to ~40% black where the
-                      // title sits, which loses white text against a bright sky
-                      // or a sunlit slope. Extra stops hold the scrim dark
-                      // through both caption lines and only then fall away.
-                      "bg-[linear-gradient(to_top,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.65)_35%,rgba(0,0,0,0.25)_70%,transparent_100%)]",
-                      "translate-y-2 opacity-0 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none",
-                      "group-hover:translate-y-0 group-hover:opacity-100",
-                      // Keyboard users tab to the link, so mirror hover on focus.
-                      "group-focus-visible:translate-y-0 group-focus-visible:opacity-100",
-                      // Touch devices never hover — leave it visible there.
-                      "[@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100",
-                    )}
-                  >
-                    {/* One line each — a narrow tile would otherwise wrap the
-                      title to three lines and push the overlay up the frame. */}
-                    {/* The shadow is the second line of defence: it rides along
-                      with the glyphs, so it still separates them from whatever
-                      detail the scrim alone doesn't flatten. */}
-                    <p className="truncate font-cal text-sm text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
-                      {photo.title}
-                    </p>
-                    <p className="truncate font-mono text-xs font-light text-white/80 [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
-                      <span>{photo.location}</span>
-                      <span className="mx-1">·</span>
-                      <span>{formatDay(new Date(photo.date))}</span>
-                    </p>
-                  </div>
+                  {/* The cursor, as in the lists: the title in reverse video
+                    while the tile is hovered, focused or pressed. One line,
+                    so it covers 24px of the photo and no more, and flush
+                    with the tile's edge like a list row. Hidden by opacity
+                    rather than `display`, so it stays part of the link's
+                    name for screen readers. */}
+                  <p className="reverse-video pointer-events-none absolute inset-x-0 bottom-0 truncate opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100">
+                    {photo.title}
+                  </p>
                 </PhotoImage>
               </Link>
             );
           })}
         </div>
+        <p className="mt-6 text-muted-foreground">
+          {sortedPhotos.length} photos
+        </p>
       </div>
     </BasicLayout>
   );

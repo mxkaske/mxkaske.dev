@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { Link, linkVariants } from "@/components/mdx/link";
+import { PaginationKeys } from "./pagination-keys";
 
 interface PaginationFooterProps {
   prev?: { url: string; slug: string; title: string };
@@ -8,25 +8,42 @@ interface PaginationFooterProps {
   className?: string;
 }
 
+const title = cn(linkVariants({ variant: "label" }), "block truncate");
+
+/**
+ * Every list on the site is newest first, so the entry before this one is
+ * the newer one: `prev` is labelled "newer" and `next` "older".
+ *
+ * The left and right arrow keys follow the two links (PaginationKeys).
+ *
+ * Two columns that each truncate their title to one line, so a long title on
+ * one side never pushes the other off a 320px screen.
+ */
 export function PaginationFooter({
   prev,
   next,
   className,
 }: PaginationFooterProps) {
   return (
-    <div className={cn("flex items-center justify-between", className)}>
+    <nav
+      aria-label="Pagination"
+      className={cn("mt-12 grid grid-cols-2 gap-[2ch]", className)}
+    >
+      <PaginationKeys prev={prev?.url} next={next?.url} />
       {prev ? (
         <Link
           href={prev.url}
-          className="group max-w-[200px] truncate sm:max-w-[300px]"
+          variant="group"
+          className="min-w-0"
+          aria-keyshortcuts="ArrowLeft"
         >
-          <span className="flex items-center gap-1">
-            <ChevronLeft className="h-3 w-3 text-muted-foreground group-hover:text-foreground" />
-            <span className="text-xs text-muted-foreground">Previous</span>
+          <span className="block text-muted-foreground">
+            <span aria-hidden className="select-none">
+              &lt;-{" "}
+            </span>
+            Newer
           </span>
-          <span className="text-sm text-foreground underline underline-offset-4 decoration-border group-hover:decoration-foreground">
-            {prev.title}
-          </span>
+          <span className={title}>{prev.title}</span>
         </Link>
       ) : (
         <div />
@@ -34,18 +51,20 @@ export function PaginationFooter({
       {next ? (
         <Link
           href={next.url}
-          className="group max-w-[200px] truncate sm:max-w-[300px]"
+          variant="group"
+          className="min-w-0 text-right"
+          aria-keyshortcuts="ArrowRight"
         >
-          <span className="flex items-center justify-end gap-1">
-            <span className="text-xs text-muted-foreground">Next</span>
-            <ChevronRight className="h-3 w-3 text-muted-foreground group-hover:text-foreground" />
+          <span className="block text-muted-foreground">
+            Older
+            <span aria-hidden className="select-none">
+              {" "}
+              -&gt;
+            </span>
           </span>
-
-          <span className="text-sm text-foreground underline underline-offset-4 decoration-border group-hover:decoration-foreground">
-            {next.title}
-          </span>
+          <span className={title}>{next.title}</span>
         </Link>
       ) : null}
-    </div>
+    </nav>
   );
 }

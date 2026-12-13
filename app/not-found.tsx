@@ -1,15 +1,18 @@
+import { Comment } from "@/components/content/comment";
+import { PageHeaderTitle } from "@/components/content/page-header";
 import { Link } from "@/components/mdx/link";
+import { BasicLayout } from "./_components/basic-layout";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen min-w-screen flex flex-col items-center justify-center gap-3">
-      <div className="space-y-1 text-center">
-        <h2 className="font-cal text-6xl">404 - Not Found</h2>
-        <p className="text-lg text-muted-foreground">
-          The page you are looking for doesn&apos;t exist.
-        </p>
-      </div>
-      <Link href="/">Return Home</Link>
-    </div>
+    <BasicLayout>
+      <PageHeaderTitle>404 Not Found</PageHeaderTitle>
+      <p>
+        <Comment>This page doesn&apos;t exist.</Comment>
+      </p>
+      <p>
+        <Link href="/">Return home</Link>
+      </p>
+    </BasicLayout>
   );
 }

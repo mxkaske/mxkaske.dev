@@ -10,7 +10,6 @@ import {
   PageHeaderTitle,
 } from "@/components/content/page-header";
 import { ViewsNumber } from "@/components/content/views-number";
-import { Separator } from "@/components/ui/separator";
 
 export async function generateMetadata({
   params,
@@ -21,6 +20,8 @@ export async function generateMetadata({
   const post = allBrews.find((c) => c.slug === slug);
   return {
     metadataBase: new URL("https://brew.mxkaske.dev"),
+    // The markdown twin (see next.config.js), so agents need not guess the suffix.
+    alternates: { types: { "text/markdown": `/post/${slug}.md` } },
     title: post?.title,
     description: post?.description,
     twitter: {
@@ -62,7 +63,7 @@ export default async function BrewPage({
   const next = sortedBrews[postIndex + 1];
 
   return (
-    <article className="space-y-8">
+    <article>
       <PageHeader>
         <PageHeaderTitle>{post.title}</PageHeaderTitle>
         <PageHeaderMeta>
@@ -72,7 +73,6 @@ export default async function BrewPage({
         </PageHeaderMeta>
       </PageHeader>
       <Content post={post} />
-      <Separator className="my-8" />
       <PaginationFooter prev={prev} next={next} />
     </article>
   );

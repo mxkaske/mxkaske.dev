@@ -2,17 +2,7 @@ export function formatNumber(value: number) {
   return new Intl.NumberFormat("en-US").format(value);
 }
 
-export function formatMonth(date: Date) {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
-  }).format(date);
-}
-
+/** "2026-12-01": ISO, always 10 characters, so dates line up in a mono column. */
 export function formatDay(date: Date) {
-  return new Intl.DateTimeFormat("en-US", {
-    day: "numeric",
-    year: "numeric",
-    month: "long",
-  }).format(date);
+  return date.toISOString().slice(0, 10);
 }

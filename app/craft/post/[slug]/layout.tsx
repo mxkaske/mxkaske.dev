@@ -1,6 +1,5 @@
 import { allCrafts } from "@/.content-collections/generated";
 import { BasicLayout } from "@/app/_components/basic-layout";
-import { Footer } from "@/app/_components/footer";
 import { Metadata } from "next";
 
 export async function generateMetadata({
@@ -12,6 +11,8 @@ export async function generateMetadata({
   const post = allCrafts.find((c) => c.slug === slug);
   return {
     metadataBase: new URL("https://craft.mxkaske.dev"),
+    // The markdown twin (see next.config.js), so agents need not guess the suffix.
+    alternates: { types: { "text/markdown": `/post/${slug}.md` } },
     title: post?.title,
     description: post?.description,
     twitter: {

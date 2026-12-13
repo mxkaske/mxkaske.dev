@@ -262,7 +262,8 @@ export function FancyBox() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      <div className="relative -mb-24 mt-3 h-24 overflow-y-auto">
+      {/* A fixed height, so selecting labels never resizes the demo frame. */}
+      <div className="relative mt-3 h-24 overflow-y-auto">
         {selectedValues.map(({ label, value, color }) => (
           <Badge
             key={value}

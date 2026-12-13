@@ -2,21 +2,17 @@ import { allPhotos } from "@/.content-collections/generated";
 import { BasicLayout } from "@/app/_components/basic-layout";
 import {
   PageHeader,
-  PageHeaderActions,
   PageHeaderMeta,
   PageHeaderTitle,
 } from "@/components/content/page-header";
 import { PaginationFooter } from "@/components/content/pagination-footer";
 import { ViewsNumber } from "@/components/content/views-number";
+import { linkVariants } from "@/components/mdx/link";
 import { PhotoImage } from "@/components/gallery/photo-image";
-import { Button } from "@/components/ui/button";
-import { formatDay, formatMonth } from "@/lib/formats";
-import { Download } from "lucide-react";
+import { formatDay } from "@/lib/formats";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import React from "react";
 import { Content } from "./content";
-import { Separator } from "@/components/ui/separator";
 
 export async function generateMetadata({
   params,
@@ -26,10 +22,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const photo = allPhotos.find((p) => p.slug === slug);
   const og = `/api/og/gallery?slug=${slug}`;
-  const description = photo ? `${photo.location} · ${photo.camera}` : undefined;
+  const description = photo ? `${photo.location} | ${photo.camera}` : undefined;
 
   return {
     metadataBase: new URL("https://gallery.mxkaske.dev"),
+    // The markdown twin (see next.config.js), so agents need not guess the suffix.
+    alternates: { types: { "text/markdown": `/photo/${slug}.md` } },
     title: photo?.title,
     description,
     twitter: {
@@ -64,9 +62,9 @@ const sortedPhotos = [...allPhotos].sort((a, b) =>
 const LANDSCAPE_RATIO = 3 / 2;
 
 /**
- * Rounded up from what `max-w-[calc(65ch+100px)]` less its padding actually
- * measures. Only feeds `sizes`, where guessing high costs a few bytes and
- * guessing low costs sharpness.
+ * Rounded up from what `max-w-2xl` less its padding actually measures. Only
+ * feeds `sizes`, where guessing high costs a few bytes and guessing low costs
+ * sharpness.
  */
 const CONTENT_WIDTH = 640;
 
@@ -91,27 +89,23 @@ export default async function PhotoPage({
 
   return (
     <BasicLayout>
-      <article className="space-y-8">
+      <article>
         <PageHeader>
           <PageHeaderTitle>{photo.title}</PageHeaderTitle>
           <PageHeaderMeta>
-            <span>{formatMonth(new Date(photo.date))}</span>
-            <span>{photo.readingTime}</span>
+            <span>{formatDay(new Date(photo.date))}</span>
+            {/* Same-origin, so `download` names the file the visitor gets
+                instead of navigating them to the raw asset. */}
+            <a
+              href={photo.image}
+              download={photo.image.split("/").pop()}
+              className={linkVariants()}
+            >
+              Download
+            </a>
+            {/* Last: its width changes when the count arrives. */}
             <ViewsNumber />
           </PageHeaderMeta>
-          <PageHeaderActions>
-            <Button variant="ghost" size="icon" asChild>
-              {/* Same-origin, so `download` names the file the visitor gets
-                  instead of navigating them to the raw asset. */}
-              <a
-                href={photo.image}
-                download={photo.image.split("/").pop()}
-                aria-label={`Download ${photo.title}`}
-              >
-                <Download className="h-4 w-4" />
-              </a>
-            </Button>
-          </PageHeaderActions>
         </PageHeader>
         <div
           className="mx-auto w-full"
@@ -124,22 +118,14 @@ export default async function PhotoPage({
             sizes={`(min-width: 920px) ${Math.round((CONTENT_WIDTH * widthShare) / 100)}px, ${Math.round(widthShare)}vw`}
           />
         </div>
-        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm font-mono [&_dt]:text-muted-foreground [&_dt]:uppercase [&_dt]:text-xs [&_dd]:text-foreground">
-          <div>
-            <dt>Date</dt>
-            <dd>{formatDay(new Date(photo.date))}</dd>
-          </div>
-          <div>
-            <dt>Location</dt>
-            <dd>{photo.location}</dd>
-          </div>
-          <div>
-            <dt>Camera</dt>
-            <dd>{photo.camera}</dd>
-          </div>
+        {/* Same 10ch label column as the dates on the index pages. */}
+        <dl className="my-6 grid grid-cols-[10ch_1fr] gap-x-[2ch] [&_dt]:text-muted-foreground">
+          <dt>Location</dt>
+          <dd>{photo.location}</dd>
+          <dt>Camera</dt>
+          <dd>{photo.camera}</dd>
         </dl>
         <Content photo={photo} />
-        <Separator />
         <PaginationFooter prev={prev} next={next} />
       </article>
     </BasicLayout>

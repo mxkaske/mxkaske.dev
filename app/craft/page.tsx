@@ -1,7 +1,12 @@
-import React from "react";
-import { type Craft, allCrafts } from "@/.content-collections/generated";
-import { components } from "@/lib/mdx";
-import { Thumbnail } from "./_components/thumbnail";
+import { allCrafts } from "@/.content-collections/generated";
+import {
+  Entry,
+  EntryDate,
+  EntryList,
+  EntryTitle,
+} from "@/components/content/entry";
+import { PageHeaderTitle } from "@/components/content/page-header";
+import { formatDay } from "@/lib/formats";
 import { Metadata } from "next";
 import { BasicLayout } from "../_components/basic-layout";
 
@@ -12,6 +17,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   metadataBase: new URL("https://craft.mxkaske.dev"),
+  // The markdown twin (see next.config.js), so agents need not guess the suffix.
+  alternates: { types: { "text/markdown": "/index.md" } },
   twitter: {
     images: [`/api/og?title=${TITLE}&description=${DESCRIPTION}`],
     card: "summary_large_image",
@@ -26,66 +33,27 @@ export const metadata: Metadata = {
   },
 };
 
-const allCraftsByMonth = allCrafts.reduce(
-  (acc, curr) => {
-    const month = new Date(curr.date).toLocaleString("default", {
-      month: "long",
-      year: "numeric",
-    });
-    if (acc.hasOwnProperty(month)) {
-      acc[month].push(curr);
-    } else {
-      acc[month] = [curr];
-    }
-
-    return acc;
-  },
-  {} as { [month: string]: Craft[] },
+const sortedCrafts = [...allCrafts].sort((a, b) =>
+  a.date.getTime() > b.date.getTime() ? -1 : 1,
 );
 
 export default function Page() {
   return (
     <BasicLayout>
-      <div className="space-y-8">
-        <h1 className="font-cal text-3xl text-foreground">
-          Never. Stop. Crafting.
-        </h1>
-        <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-8">
-          {Object.keys(allCraftsByMonth)
-            .sort((a, b) =>
-              new Date(a).getTime() > new Date(b).getTime() ? -1 : 1,
-            )
-            .map((month) => {
-              return (
-                <React.Fragment key={month}>
-                  <div>
-                    <p className="font-mono text-sm font-light text-muted-foreground">
-                      {month}
-                    </p>
-                  </div>
-                  <div className="grid gap-6 sm:gap-4">
-                    {allCraftsByMonth[month]
-                      .sort((a, b) => (a.date > b.date ? -1 : 1))
-                      .map((post) => {
-                        const Component =
-                          components[post.component as keyof typeof components];
-                        return (
-                          <Thumbnail
-                            key={post.slug}
-                            url={post.url}
-                            title={post.title}
-                            description={post.description}
-                            component={<Component />}
-                            componentClassName={post.componentClassName}
-                          />
-                        );
-                      })}
-                  </div>
-                </React.Fragment>
-              );
-            })}
-        </div>
-      </div>
+      <PageHeaderTitle className="mb-6">Never. Stop. Crafting.</PageHeaderTitle>
+      <EntryList>
+        {sortedCrafts.map((post) => (
+          <Entry key={post.slug} href={post.url}>
+            <EntryDate dateTime={post.date.toISOString()}>
+              {formatDay(post.date)}
+            </EntryDate>
+            <EntryTitle>{post.title}</EntryTitle>
+          </Entry>
+        ))}
+      </EntryList>
+      <p className="mt-6 text-muted-foreground">
+        {sortedCrafts.length} entries
+      </p>
     </BasicLayout>
   );
 }

@@ -1,15 +1,24 @@
-import React from "react";
 import { Metadata } from "next";
-import { Link, LinkProps } from "@/components/mdx/link";
+import {
+  Entry,
+  EntryDate,
+  EntryList,
+  EntryTitle,
+} from "@/components/content/entry";
+import { InlineList } from "@/components/content/inline-list";
+import { PageHeaderTitle } from "@/components/content/page-header";
+import { Rule } from "@/components/content/rule";
+import { Link } from "@/components/mdx/link";
+import { building, socials, versions } from "@/lib/site";
 import { BasicLayout } from "./_components/basic-layout";
-import { Separator } from "@/components/ui/separator";
 import { NewsletterForm } from "./_components/newsletter/form";
-import { Calendar } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "mxkaske.dev",
   description: "Never. Stop. Building.",
   metadataBase: new URL("https://mxkaske.dev"),
+  // The markdown twin (see next.config.js), so agents need not guess the suffix.
+  alternates: { types: { "text/markdown": "/index.md" } },
   twitter: {
     images: [`/api/og`],
     card: "summary_large_image",
@@ -27,85 +36,54 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <BasicLayout>
-      <div className="space-y-8">
-        <h1 className="font-cal text-3xl">Never. Stop. Building.</h1>
-        <div className="space-y-1">
-          <p className="font-medium text-muted-foreground">Building</p>
-          <ul className="list-inside list-disc space-y-1 marker:text-muted-foreground/70">
-            {links.map((props) => (
-              <li key={props.href}>
-                <Link {...props} />
-              </li>
+      <PageHeaderTitle className="mb-6">Never. Stop. Building.</PageHeaderTitle>
+      <p className="text-pretty text-muted-foreground">
+        I&apos;m the co-founder of{" "}
+        <Link href="https://openstatus.dev">openstatus.dev</Link>, the open
+        source status page, uptime monitoring and incident response platform.
+      </p>
+      <div className="mt-6 space-y-6">
+        <Rule />
+        <section>
+          <h2 className="section-title">Building</h2>
+          <EntryList>
+            {building.map(({ label, year, ...props }) => (
+              <Entry key={props.href} {...props}>
+                <EntryDate>{year}</EntryDate>
+                <EntryTitle>{label}</EntryTitle>
+              </Entry>
             ))}
-          </ul>
-        </div>
-        <Separator />
-        <div className="space-y-1">
-          <p className="font-medium text-muted-foreground">Sharing</p>
-          <ul className="list-inside list-disc space-y-1 marker:text-muted-foreground/70">
-            {socials.map((props) => (
-              <li key={props.href}>
-                <Link {...props} />
-              </li>
+          </EntryList>
+        </section>
+        <Rule />
+        <section>
+          <h2 className="section-title">Sharing</h2>
+          <InlineList>
+            {socials.map(({ label, href }) => (
+              <Link key={href} href={href}>
+                {label}
+              </Link>
             ))}
-          </ul>
-        </div>
-        <Separator />
-        <div className="space-y-1">
-          <p className="font-medium text-muted-foreground">Versioning</p>
-          <ul className="list-inside list-disc space-y-1 marker:text-muted-foreground/70">
-            {versions.map((props) => (
-              <li key={props.href} className="flex items-center gap-4">
-                <Link className="shrink-0" {...props} />
-                <Separator orientation="horizontal" className="shrink" />
-                <div className="flex items-center gap-1 font-mono shrink-0">
-                  {props.value}
-                  <Calendar className="h-4 w-4 text-muted-foreground" />
-                </div>
-              </li>
+          </InlineList>
+        </section>
+        <Rule />
+        <section>
+          <h2 className="section-title">Versioning</h2>
+          <EntryList>
+            {versions.map(({ label, year, ...props }) => (
+              <Entry key={props.href} {...props}>
+                <EntryDate>{year}</EntryDate>
+                <EntryTitle>{label}</EntryTitle>
+              </Entry>
             ))}
-          </ul>
-        </div>
-        <Separator />
-        <div className="border border-border rounded-lg p-4 bg-muted/50">
+          </EntryList>
+        </section>
+        <Rule />
+        <section>
+          <h2 className="section-title">Newsletter</h2>
           <NewsletterForm />
-        </div>
+        </section>
       </div>
     </BasicLayout>
   );
 }
-
-const links: LinkProps[] = [
-  { children: "openstatus.dev", href: "https://openstatus.dev" },
-  {
-    children: "craft.mxkaske.dev",
-    href: "https://craft.mxkaske.dev",
-    internal: true,
-  },
-  { children: "light.openstatus.dev", href: "https://light.openstatus.dev" },
-  { children: "time.openstatus.dev", href: "https://time.openstatus.dev" },
-  {
-    children: "data-table.openstatus.dev",
-    href: "https://data-table.openstatus.dev",
-  },
-];
-
-const socials: LinkProps[] = [
-  { children: "GitHub", href: "https://github.com/mxkaske" },
-  { children: "Twitter", href: "https://twitter.com/mxkaske" },
-  { children: "LinkedIn", href: "https://linkedin.com/in/mxkaske" },
-  { children: "BlueSky", href: "https://bsky.app/profile/mxkaske.dev" },
-];
-
-const versions: (LinkProps & { value: number })[] = [
-  {
-    children: "v1.mxkaske.dev",
-    href: "https://v1.mxkaske.dev",
-    value: 2020,
-  },
-  {
-    children: "v2.mxkaske.dev",
-    href: "https://v2.mxkaske.dev",
-    value: 2022,
-  },
-];

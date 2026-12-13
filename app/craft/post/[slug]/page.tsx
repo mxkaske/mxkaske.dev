@@ -1,18 +1,15 @@
 import { allCrafts } from "@/.content-collections/generated";
 import { notFound } from "next/navigation";
 import { Content } from "./content";
-import { Github } from "lucide-react";
-import { formatMonth } from "@/lib/formats";
+import { formatDay } from "@/lib/formats";
 import { PaginationFooter } from "@/components/content/pagination-footer";
 import {
   PageHeader,
-  PageHeaderActions,
   PageHeaderMeta,
   PageHeaderTitle,
 } from "@/components/content/page-header";
-import { Button } from "@/components/ui/button";
 import { ViewsNumber } from "@/components/content/views-number";
-import { Separator } from "@/components/ui/separator";
+import { Link } from "@/components/mdx/link";
 
 const sortedCrafts = allCrafts.sort((a, b) =>
   a.date.getTime() > b.date.getTime() ? -1 : 1,
@@ -37,20 +34,14 @@ export default async function CraftPage({
       <PageHeader>
         <PageHeaderTitle>{post.title}</PageHeaderTitle>
         <PageHeaderMeta>
-          <span>{formatMonth(new Date(post.date))}</span>
+          <span>{formatDay(new Date(post.date))}</span>
           <span>{post.readingTime}</span>
+          <Link href={post.githubUrl}>Source code</Link>
+          {/* Last: its width changes when the count arrives. */}
           <ViewsNumber />
         </PageHeaderMeta>
-        <PageHeaderActions>
-          <Button variant="ghost" size="icon" asChild>
-            <a href={post.githubUrl} target="_blank" rel="noreferrer">
-              <Github className="h-4 w-4" />
-            </a>
-          </Button>
-        </PageHeaderActions>
       </PageHeader>
       <Content post={post} />
-      <Separator className="my-8" />
       <PaginationFooter prev={prev} next={next} />
     </article>
   );
