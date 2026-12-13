@@ -21,8 +21,9 @@ export function EntryList({
 /**
  * One row, one link: the date, then the title. Nothing is underlined: the
  * row under the pointer is the cursor line, shown in reverse video from edge
- * to edge (`.entry` in styles/globals.css). On touch the row is padded to
- * 44px, since the rows stack with no gap.
+ * to edge (`.entry` in styles/globals.css). A row is always one line: a
+ * title too long for the column is cut with an ellipsis. On touch the row is
+ * padded to 44px, since the rows stack with no gap.
  */
 export function Entry({ className, ...props }: Omit<LinkProps, "variant">) {
   return (
@@ -56,6 +57,9 @@ export function EntryTitle({
   ...props
 }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
-    <span className={cn("min-w-0 text-foreground", className)} {...props} />
+    <span
+      className={cn("min-w-0 truncate text-foreground", className)}
+      {...props}
+    />
   );
 }
