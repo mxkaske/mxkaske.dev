@@ -11,8 +11,8 @@ const STEP_MS = 28;
 // How many steps a bracket spends as a random symbol before it settles. The
 // head runs this far past the end so the closing bracket gets to settle too.
 const SCRAMBLE = 4;
-// Narrow symbols only: the face is proportional, and an "@" standing in for
-// a "[" would shove "kaske" around on every step.
+// Light symbols only: a "[" is a thin stroke, and an "@" or "#" standing in
+// for it would flash dark on every step.
 const SYMBOLS = "*-+/!";
 
 // The typed slice of `text`. Letters type plainly; a bracket past `settled`

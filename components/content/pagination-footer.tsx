@@ -10,6 +10,9 @@ interface PaginationFooterProps {
 const title = cn(linkVariants({ variant: "label" }), "block truncate");
 
 /**
+ * Every list on the site is newest first, so the entry before this one is
+ * the newer one: `prev` is labelled "newer" and `next` "older".
+ *
  * Two columns that each truncate their title to one line, so a long title on
  * one side never pushes the other off a 320px screen.
  */
@@ -26,7 +29,7 @@ export function PaginationFooter({
       {prev ? (
         <Link href={prev.url} variant="group" className="min-w-0">
           <span className="block text-muted-foreground">
-            <span aria-hidden>&lt;- </span>Previous
+            <span aria-hidden>&lt;- </span>Newer
           </span>
           <span className={title}>{prev.title}</span>
         </Link>
@@ -36,7 +39,7 @@ export function PaginationFooter({
       {next ? (
         <Link href={next.url} variant="group" className="min-w-0 text-right">
           <span className="block text-muted-foreground">
-            Next<span aria-hidden> -&gt;</span>
+            Older<span aria-hidden> -&gt;</span>
           </span>
           <span className={title}>{next.title}</span>
         </Link>

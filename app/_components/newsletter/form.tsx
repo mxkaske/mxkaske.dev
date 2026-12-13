@@ -5,6 +5,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { generateServerActionPromise } from "@/lib/promise";
 import { Button } from "@/components/content/button";
+import { Comment } from "@/components/content/comment";
 import { Input } from "@/components/content/input";
 import { UnsubscribeDialog } from "./unsubscribe-dialog";
 
@@ -62,13 +63,11 @@ export function NewsletterForm() {
           Subscribe
         </Button>
       </form>
-      <p className="max-w-lg text-xs leading-5 text-muted-foreground">
-        Thanks for your trust. You will rarely receive an email from me. But
-        when you do, it&apos;s worth it.{" "}
-        <em className="text-foreground">
-          Your email is stored in a simple redis db.
-        </em>{" "}
-        You can <UnsubscribeDialog /> at any time.
+      <p>
+        <Comment>
+          You will rarely get an email, your address is stored in a simple redis
+          db, and you can <UnsubscribeDialog /> at any time.
+        </Comment>
       </p>
     </div>
   );

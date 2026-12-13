@@ -91,7 +91,7 @@ export default async function PhotoPage({
         <PageHeader>
           <PageHeaderTitle>{photo.title}</PageHeaderTitle>
           <PageHeaderMeta>
-            <span>{photo.readingTime}</span>
+            <span>{formatDay(new Date(photo.date))}</span>
             {/* Same-origin, so `download` names the file the visitor gets
                 instead of navigating them to the raw asset. */}
             <a
@@ -118,8 +118,6 @@ export default async function PhotoPage({
         </div>
         {/* Same 10ch label column as the dates on the index pages. */}
         <dl className="my-6 grid grid-cols-[10ch_1fr] gap-x-[2ch] [&_dt]:text-muted-foreground">
-          <dt>Date</dt>
-          <dd>{formatDay(new Date(photo.date))}</dd>
           <dt>Location</dt>
           <dd>{photo.location}</dd>
           <dt>Camera</dt>

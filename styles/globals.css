@@ -183,6 +183,11 @@
   .prose.post :where(ul > li):not(:where(.not-prose, .not-prose *)) {
     list-style-type: "- ";
   }
+  /* A list is one block: its items sit on consecutive lines, like the lists
+   * outside prose, rather than spaced out like paragraphs. */
+  .prose.post :where(li):not(:where(.not-prose, .not-prose *)) {
+    @apply my-0;
+  }
   .prose.post :where(li):not(:where(.not-prose, .not-prose *))::marker {
     @apply font-mono text-sm;
   }
@@ -235,6 +240,16 @@
     @apply font-normal text-muted-foreground;
     content: "# ";
     content: "# " / "";
+  }
+
+  /* A section of a page is a level-two heading. It is a label, not something
+   * to read, so the whole of it is muted. */
+  .section-title {
+    @apply text-muted-foreground;
+  }
+  .section-title::before {
+    content: "## ";
+    content: "## " / "";
   }
 
   /* Buttons and the section nav wear brackets; other links wear underlines. */

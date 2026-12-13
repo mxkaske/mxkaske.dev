@@ -1,7 +1,6 @@
 import { allPhotos } from "@/.content-collections/generated";
 import { PageHeaderTitle } from "@/components/content/page-header";
 import { PhotoImage } from "@/components/gallery/photo-image";
-import { formatDay } from "@/lib/formats";
 import { cn } from "@/lib/utils";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -92,43 +91,32 @@ export default function Page() {
                       : "(min-width: 640px) 170px, 50vw"
                   }
                 >
-                  <div
+                  {/* The title, on a strip of the page's own background: one
+                    line, so it covers 24px of the photo and no more. It is
+                    there or it is not, with no transition. Hidden by opacity
+                    rather than `display`, so it stays part of the link's
+                    name for screen readers. */}
+                  <p
                     className={cn(
-                      "pointer-events-none absolute inset-x-0 bottom-0 p-3 pt-10",
-                      // A two-stop ramp is already down to ~40% black where the
-                      // title sits, which loses white text against a bright sky
-                      // or a sunlit slope. Extra stops hold the scrim dark
-                      // through both caption lines and only then fall away.
-                      "bg-[linear-gradient(to_top,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.65)_35%,rgba(0,0,0,0.25)_70%,transparent_100%)]",
-                      "translate-y-2 opacity-0 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none",
-                      "group-hover:translate-y-0 group-hover:opacity-100",
+                      "pointer-events-none absolute inset-x-0 bottom-0 truncate bg-background px-[1ch] opacity-0",
+                      // Only where hover is real: a tap leaves a sticky hover
+                      // behind, and the tile already leads to the page that
+                      // has the title.
+                      "[@media(hover:hover)]:group-hover:opacity-100",
                       // Keyboard users tab to the link, so mirror hover on focus.
-                      "group-focus-visible:translate-y-0 group-focus-visible:opacity-100",
-                      // Touch devices never hover — leave it visible there.
-                      "[@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100",
+                      "group-focus-visible:opacity-100",
                     )}
                   >
-                    {/* One line each — a narrow tile would otherwise wrap the
-                      title to three lines and push the overlay up the frame. */}
-                    {/* The shadow is the second line of defence: it rides along
-                      with the glyphs, so it still separates them from whatever
-                      detail the scrim alone doesn't flatten. */}
-                    <p className="truncate text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
-                      {photo.title}
-                    </p>
-                    <p className="truncate text-white/80 [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">
-                      <span>{photo.location}</span>
-                      <span className="mx-[1ch]" aria-hidden>
-                        |
-                      </span>
-                      <span>{formatDay(new Date(photo.date))}</span>
-                    </p>
-                  </div>
+                    {photo.title}
+                  </p>
                 </PhotoImage>
               </Link>
             );
           })}
         </div>
+        <p className="mt-6 text-muted-foreground">
+          {sortedPhotos.length} photos
+        </p>
       </div>
     </BasicLayout>
   );

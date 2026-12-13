@@ -24,7 +24,7 @@ export function Footer({
           X
         </Link>
         <Link href="https://github.com/mxkaske/mxkaske.dev" className={tap}>
-          GitHub
+          Source
         </Link>
         <Link href="https://openstatus.dev" className={tap}>
           OpenStatus

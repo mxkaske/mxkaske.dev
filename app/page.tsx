@@ -43,7 +43,7 @@ export default function Home() {
       <div className="mt-6 space-y-6">
         <Rule />
         <section>
-          <h2 className="text-muted-foreground">Building</h2>
+          <h2 className="section-title">Building</h2>
           <EntryList>
             {links.map(({ year, note, children, ...props }) => (
               <Entry key={props.href} {...props}>
@@ -56,7 +56,7 @@ export default function Home() {
         </section>
         <Rule />
         <section>
-          <h2 className="text-muted-foreground">Sharing</h2>
+          <h2 className="section-title">Sharing</h2>
           <InlineList>
             {socials.map((props) => (
               <Link key={props.href} {...props} />
@@ -65,7 +65,7 @@ export default function Home() {
         </section>
         <Rule />
         <section>
-          <h2 className="text-muted-foreground">Versioning</h2>
+          <h2 className="section-title">Versioning</h2>
           <EntryList>
             {versions.map(({ year, children, ...props }) => (
               <Entry key={props.href} {...props}>
@@ -77,7 +77,7 @@ export default function Home() {
         </section>
         <Rule />
         <section>
-          <h2 className="text-muted-foreground">Newsletter</h2>
+          <h2 className="section-title">Newsletter</h2>
           <NewsletterForm />
         </section>
       </div>
@@ -124,7 +124,7 @@ const links: (LinkProps & { year: number; note?: string })[] = [
 
 const socials: LinkProps[] = [
   { children: "GitHub", href: "https://github.com/mxkaske" },
-  { children: "Twitter", href: "https://twitter.com/mxkaske" },
+  { children: "X (formerly Twitter)", href: "https://x.com/mxkaske" },
   { children: "LinkedIn", href: "https://linkedin.com/in/mxkaske" },
   { children: "BlueSky", href: "https://bsky.app/profile/mxkaske.dev" },
 ];

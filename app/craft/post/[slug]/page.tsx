@@ -1,7 +1,7 @@
 import { allCrafts } from "@/.content-collections/generated";
 import { notFound } from "next/navigation";
 import { Content } from "./content";
-import { formatMonth } from "@/lib/formats";
+import { formatDay } from "@/lib/formats";
 import { PaginationFooter } from "@/components/content/pagination-footer";
 import {
   PageHeader,
@@ -34,7 +34,7 @@ export default async function CraftPage({
       <PageHeader>
         <PageHeaderTitle>{post.title}</PageHeaderTitle>
         <PageHeaderMeta>
-          <span>{formatMonth(new Date(post.date))}</span>
+          <span>{formatDay(new Date(post.date))}</span>
           <span>{post.readingTime}</span>
           <Link href={post.githubUrl}>Source code</Link>
           {/* Last: its width changes when the count arrives. */}
