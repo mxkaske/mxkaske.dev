@@ -93,22 +93,13 @@ export default function Page() {
                       : "(min-width: 640px) 170px, 50vw"
                   }
                 >
-                  {/* The title, on a strip of the page's own background: one
-                    line, so it covers 24px of the photo and no more. It is
-                    there or it is not, with no transition. Hidden by opacity
+                  {/* The cursor, as in the lists: the title in reverse video
+                    while the tile is hovered, focused or pressed. One line,
+                    so it covers 24px of the photo and no more, and flush
+                    with the tile's edge like a list row. Hidden by opacity
                     rather than `display`, so it stays part of the link's
                     name for screen readers. */}
-                  <p
-                    className={cn(
-                      "pointer-events-none absolute inset-x-0 bottom-0 truncate bg-background px-[1ch] opacity-0",
-                      // Only where hover is real: a tap leaves a sticky hover
-                      // behind, and the tile already leads to the page that
-                      // has the title.
-                      "[@media(hover:hover)]:group-hover:opacity-100",
-                      // Keyboard users tab to the link, so mirror hover on focus.
-                      "group-focus-visible:opacity-100",
-                    )}
-                  >
+                  <p className="reverse-video pointer-events-none absolute inset-x-0 bottom-0 truncate opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100">
                     {photo.title}
                   </p>
                 </PhotoImage>

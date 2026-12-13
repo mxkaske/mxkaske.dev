@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
+  // `hover:` and `group-hover:` only where there is a pointer that hovers. A
+  // tap would otherwise leave the hover style stuck on until the next tap.
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "app/**/*.{ts,tsx}",
     "components/**/*.{ts,tsx}",

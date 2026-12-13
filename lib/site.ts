@@ -73,7 +73,6 @@ export const building: SiteLink[] = [
     label: "openstatus.dev",
     href: "https://openstatus.dev",
     year: 2023,
-    note: "co-founder",
   },
   {
     label: "craft.mxkaske.dev",

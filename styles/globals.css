@@ -18,11 +18,16 @@
  * Case    lowercase for everything in mono, set by CSS (`lowercase` on the
  *         page column), never typed. Prose and live demos keep their case.
  * Dates   ISO (`2026-12-01`), a fixed 10ch column to the left of a title.
- * Links   underlined; the underline darkens on hover. Buttons and the
+ * Links   underlined; the underline darkens on hover. Not in a list, where
+ *         the row is the link and its position says so. Buttons and the
  *         section nav are bracketed. Descriptions are `//` comments.
- * Invert  reverse video (foreground behind, background-coloured text) for
- *         the two things a terminal inverts: selected text and a pressed
- *         button.
+ * Invert  reverse video (foreground behind, background-coloured text; the
+ *         `reverse-video` utility) for what a terminal inverts: selected
+ *         text, anything while it is pressed, and the cursor, which is the
+ *         list row or the photo under the pointer.
+ * Hover   only where a pointer hovers, never left behind by a tap. It marks
+ *         without moving anything: a darker underline, lit brackets, or the
+ *         cursor. Nothing on the site transitions into a hover.
  * Rule    one dashed hairline: under the header, above the footer, and
  *         between the sections of a page.
  * Border  one hairline: 1px solid `border`, never rounded. Only around
@@ -115,8 +120,7 @@
 
   /* Selected text is shown the way a terminal shows it: reverse video. */
   ::selection {
-    background-color: hsl(var(--foreground));
-    color: hsl(var(--background));
+    @apply reverse-video;
   }
 
   /* Components that draw their own ring opt out with `focus-visible:outline-none`. */
@@ -211,12 +215,29 @@
     content: ">" / "";
   }
 
-  /* rehype-pretty-code emits both themes; pick by the class next-themes sets. */
-  .prose.post code[data-theme] span {
-    color: var(--shiki-light);
+  /* Syntax colours (content/plugins/rehype-pretty-code.ts). Code is set in
+   * the site's own grays: names in foreground, the language around them
+   * (keywords, punctuation) muted, comments fainter still. One warm tone
+   * marks literal values, the strings and constants. */
+  :root {
+    --code-literal: 28 45% 36%;
+    --code-comment: 0 0% 55%;
   }
-  .dark .prose.post code[data-theme] span {
-    color: var(--shiki-dark);
+  .dark {
+    --code-literal: 32 32% 70%;
+    --code-comment: 0 0% 45%;
+  }
+  code[data-theme] {
+    --code-foreground: hsl(var(--foreground));
+    --code-token-function: hsl(var(--foreground));
+    --code-token-parameter: hsl(var(--foreground));
+    --code-token-link: hsl(var(--foreground));
+    --code-token-keyword: hsl(var(--muted-foreground));
+    --code-token-punctuation: hsl(var(--muted-foreground));
+    --code-token-comment: hsl(var(--code-comment));
+    --code-token-string: hsl(var(--code-literal));
+    --code-token-string-expression: hsl(var(--code-literal));
+    --code-token-constant: hsl(var(--code-literal));
   }
 
   /* rehype-autolink-headings prepends a link to each heading; its text is
@@ -261,6 +282,24 @@
     content: "## " / "";
   }
 
+  /* The cursor line of a list (components/content/entry.tsx): the row under
+   * the pointer, focused or pressed shows its date and title in reverse
+   * video, one line from edge to edge. Each cell carries its own background,
+   * so a title that wraps takes the cursor with it. A one-line row (home)
+   * inverts whole, its note included; a note on its own line stays as it is. */
+  .entry:is(:focus-visible, :active) .entry-cell,
+  .entry-inline:is(:focus-visible, :active),
+  .entry-inline:is(:focus-visible, :active) .entry-note {
+    @apply reverse-video;
+  }
+  @media (hover: hover) {
+    .entry:hover .entry-cell,
+    .entry-inline:hover,
+    .entry-inline:hover .entry-note {
+      @apply reverse-video;
+    }
+  }
+
   /* Buttons and the section nav wear brackets; other links wear underlines. */
   .bracketed::before {
     @apply text-muted-foreground;
@@ -273,20 +312,32 @@
     content: "]" / "";
   }
   /* The current choice (section, theme) keeps its brackets lit. */
-  .bracketed:hover::before,
-  .bracketed:hover::after,
   .bracketed:is([aria-current="page"], [aria-pressed="true"])::before,
   .bracketed:is([aria-current="page"], [aria-pressed="true"])::after {
     @apply text-foreground;
   }
-  /* Pressed, it flips to reverse video for as long as it is held: there or
-   * not, no transition. The padding is tap target, not button, so the block
-   * is clipped to the text. */
+  @media (hover: hover) {
+    .bracketed:hover::before,
+    .bracketed:hover::after {
+      @apply text-foreground;
+    }
+  }
+  /* Pressed, it flips to reverse video for as long as it is held. The
+   * padding is tap target, not button, so the block is clipped to the text. */
   .bracketed:active:not(:disabled) {
-    @apply bg-foreground bg-clip-content text-background;
+    @apply reverse-video bg-clip-content;
   }
   .bracketed:active:not(:disabled)::before,
   .bracketed:active:not(:disabled)::after {
     @apply text-background;
+  }
+}
+
+@layer utilities {
+  /* Reverse video, defined once. As a utility it takes variants
+   * (`active:reverse-video`) and can be applied from the rules above. */
+  .reverse-video {
+    background-color: hsl(var(--foreground));
+    color: hsl(var(--background));
   }
 }

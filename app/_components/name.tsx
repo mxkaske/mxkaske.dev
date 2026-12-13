@@ -74,7 +74,9 @@ export function Name() {
       href="/"
       // The label stays the handle; the typing is for the eye only.
       aria-label="mxkaske"
-      className="whitespace-pre py-2 font-bold"
+      // Pressed, it inverts like every other link; the padding is tap
+      // target, so the block is clipped to the text.
+      className="whitespace-pre py-2 font-bold active:reverse-video active:bg-clip-content"
       onMouseEnter={() =>
         window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
         setEngaged(true)

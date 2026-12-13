@@ -1,8 +1,17 @@
 import rehypePrettyCode, { Options } from "rehype-pretty-code";
+import { createCssVariablesTheme } from "shiki";
+
+// One theme whose colours are CSS variables (`--code-*`), so the palette
+// lives in styles/globals.css next to the site's other tokens.
+const theme = createCssVariablesTheme({
+  name: "site",
+  variablePrefix: "--code-",
+  fontStyle: false,
+});
 
 const config = {
-  // Both themes are emitted as CSS variables; styles/globals.css picks one.
-  theme: { light: "github-light", dark: "github-dark" },
+  // The plugin's types only admit a raw theme; shiki resolves either.
+  theme: theme as Options["theme"],
   keepBackground: false,
   onVisitLine(node) {
     // Prevent lines from collapsing in `display: grid` mode, and
