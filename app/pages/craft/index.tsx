@@ -1,4 +1,4 @@
-import { useData, useHead } from "@hamur/adapter-react";
+import { useAsyncData, useHead } from "@hamur/adapter-react";
 import {
   Entry,
   EntryDate,
@@ -9,7 +9,7 @@ import { PageHeaderTitle } from "../../../components/content/page-header";
 import { formatDay } from "../../../lib/formats";
 import { BasicLayout } from "../../_components/basic-layout";
 import { head, type Metadata } from "../../../lib/metadata";
-import type { Route } from "./+types/index";
+import { getCrafts } from "#server";
 
 const TITLE = "craft.mxkaske.dev";
 const DESCRIPTION = "Never. Stop. Crafting.";
@@ -35,7 +35,7 @@ const metadata: Metadata = {
 };
 
 export default function Page() {
-  const { sortedCrafts } = useData<Route.Name>();
+  const { data: sortedCrafts = [] } = useAsyncData(getCrafts);
   useHead(head(metadata));
 
   return (

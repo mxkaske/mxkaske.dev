@@ -3,9 +3,9 @@ import { PhotoImage } from "../../../components/gallery/photo-image";
 import { cn } from "../../../lib/utils";
 import React from "react";
 import { BasicLayout } from "../../_components/basic-layout";
-import { Link, useData, useHead } from "@hamur/adapter-react";
+import { Link, useAsyncData, useHead } from "@hamur/adapter-react";
 import { head, type Metadata } from "../../../lib/metadata";
-import type { Route } from "./+types/index";
+import { getPhotos } from "#server";
 
 const TITLE = "gallery.mxkaske.dev";
 const DESCRIPTION = "Never. Stop. Looking.";
@@ -35,7 +35,7 @@ const metadata: Metadata = {
 const EAGER = 3;
 
 export default function Page() {
-  const { sortedPhotos } = useData<Route.Name>();
+  const { data: sortedPhotos = [] } = useAsyncData(getPhotos);
   useHead(head(metadata));
 
   return (

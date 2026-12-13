@@ -1,4 +1,4 @@
-import { useData, useHead } from "@hamur/adapter-react";
+import { useAsyncData, useHead } from "@hamur/adapter-react";
 import {
   Entry,
   EntryDate,
@@ -8,7 +8,7 @@ import {
 import { PageHeaderTitle } from "../../../components/content/page-header";
 import { formatDay } from "../../../lib/formats";
 import { head, type Metadata } from "../../../lib/metadata";
-import type { Route } from "./+types/index";
+import { getBrews } from "#server";
 
 const TITLE = "brew.mxkaske.dev";
 const DESCRIPTION = "Never. Stop. Brewing.";
@@ -34,7 +34,7 @@ const metadata: Metadata = {
 };
 
 export default function Page() {
-  const { sortedBrews } = useData<Route.Name>();
+  const { data: sortedBrews = [] } = useAsyncData(getBrews);
   useHead(head(metadata));
 
   return (
