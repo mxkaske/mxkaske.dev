@@ -2,8 +2,8 @@ import { defineServer } from "hamur/server";
 import { markdownTwin } from "./api/markdown";
 
 export { markdown } from "./api/markdown";
-export { og } from "./api/og/og.tsx";
-export { ogGallery } from "./api/og/gallery.tsx";
+export { og } from "./api/og/og";
+export { ogGallery } from "./api/og/gallery";
 export { unsubscribeLink } from "./api/unsubscribe";
 export { getViews, postViews } from "./api/views";
 export {
