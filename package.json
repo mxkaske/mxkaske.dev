@@ -12,9 +12,9 @@
     "format:write": "prettier --write ."
   },
   "dependencies": {
-    "@hamur/adapter-react": "0.0.7",
-    "@hamur/css": "0.0.7",
-    "@hamur/image": "0.0.8",
+    "@hamur/adapter-react": "0.1.0",
+    "@hamur/css": "0.1.0",
+    "@hamur/image": "0.1.0",
     "@hookform/resolvers": "^3.9.1",
     "@radix-ui/react-accordion": "^1.2.1",
     "@radix-ui/react-alert-dialog": "^1.1.2",
@@ -45,7 +45,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.0.4",
     "date-fns": "^3.6.0",
-    "hamur": "0.0.8",
+    "hamur": "0.1.0",
     "lucide-react": "^0.462.0",
     "next-themes": "^0.4.4",
     "postcss": "8.5.26",
@@ -78,6 +78,7 @@
     "@content-collections/mdx": "^0.2.0",
     "@types/bun": "^1.4.5",
     "@types/dom-speech-recognition": "^0.0.6",
+    "bun": "1.4.5",
     "prettier": "^3.4.1",
     "prettier-plugin-tailwindcss": "^0.6.9"
   }

@@ -2,7 +2,7 @@ This is a [Hamur](https://github.com/productdevbook/hamur) app with React. The p
 
 ## Running
 
-Hamur runs on [Bun](https://bun.sh) 1.4.4 or newer.
+Hamur runs on [Bun](https://bun.sh) 1.4.5 or newer.
 
 ```bash
 bun install
@@ -24,4 +24,4 @@ Environment variables, none needed to run it:
 
 ## Deploy on Vercel
 
-`hamur build` picks its Vercel preset when `VERCEL` is set and writes `.vercel/output/`, which Vercel deploys as it is. `bunx hamur deploy` builds and deploys from your machine.
+`hamur build` picks its Vercel preset when `VERCEL` is set and writes `.vercel/output/`, which Vercel deploys as it is. Its build image has Bun 1.4.4, so the `bun` package in `devDependencies` brings the version Hamur needs, and `vercel.json` sets the framework and the commands whatever the project settings say. `bunx hamur deploy` builds and deploys from your machine.
