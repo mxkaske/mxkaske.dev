@@ -3,8 +3,7 @@ import { Input } from "../../ui/input";
 import { Label } from "../../ui/label";
 import { submitEmail } from "#server";
 import { SubmitButton } from "./submit-button";
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { isRedirect } from "hamur/app";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Form as HamurForm, useRoute } from "@hamur/adapter-react";
 
@@ -21,21 +20,6 @@ export function FormWithoutSuspense() {
   const [search, setSearch] = useState(
     () => new URL(fullPath, "http://x").search,
   );
-
-  // Hamur 0.3.1 drops a handler's redirect inside an island, so it is followed here.
-  const action = useMemo(() => {
-    const { id, url, method } = submitEmail;
-    const submit = async (...args: Parameters<typeof submitEmail>) => {
-      try {
-        return await submitEmail(...args);
-      } catch (error) {
-        if (isRedirect(error))
-          setSearch(new URL(error.to, window.location.href).search);
-        throw error;
-      }
-    };
-    return Object.assign(submit, { id, url, method });
-  }, []);
 
   const resetSearchParams = useCallback(() => {
     const params = new URLSearchParams(search);
@@ -64,7 +48,7 @@ export function FormWithoutSuspense() {
   }, [search, resetSearchParams]);
 
   return (
-    <HamurForm action={action} className="grid gap-1.5 w-full max-w-sm">
+    <HamurForm action={submitEmail} className="grid gap-1.5 w-full max-w-sm">
       <div className="grid gap-1.5 w-full">
         <div className="flex gap-1.5 items-end w-full">
           <div className="grid gap-1.5 w-full">

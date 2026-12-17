@@ -12,9 +12,9 @@
     "format:write": "prettier --write ."
   },
   "dependencies": {
-    "@hamur/adapter-react": "0.3.1",
-    "@hamur/css": "0.3.1",
-    "@hamur/image": "0.3.1",
+    "@hamur/adapter-react": "0.3.2",
+    "@hamur/css": "0.3.2",
+    "@hamur/image": "0.3.2",
     "@hookform/resolvers": "^3.9.1",
     "@radix-ui/react-accordion": "^1.2.1",
     "@radix-ui/react-alert-dialog": "^1.1.2",
@@ -45,7 +45,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.0.4",
     "date-fns": "^3.6.0",
-    "hamur": "0.3.1",
+    "hamur": "0.3.2",
     "lucide-react": "^0.462.0",
     "postcss": "8.5.26",
     "react": "^19.3.1",
