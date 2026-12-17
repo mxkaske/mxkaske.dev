@@ -4,6 +4,8 @@ import { defineHandler } from "hamur/server";
 const redis = Redis.fromEnv();
 
 export const subscribe = defineHandler({
+  route: "/api/subscribe",
+  method: "POST",
   async handler({ email }: { email: string }) {
     // await new Promise((resolve) => setTimeout(resolve, 1000));
     if (typeof email !== "string")
@@ -25,6 +27,8 @@ export const subscribe = defineHandler({
 });
 
 export const unsubscribe = defineHandler({
+  route: "/api/unsubscribe",
+  method: "POST",
   async handler({ email }: { email: string }) {
     // await new Promise((resolve) => setTimeout(resolve, 1000));
     if (typeof email !== "string")

@@ -1,5 +1,5 @@
-import { ThemeProvider } from "../../components/theme/theme-provider";
-import { Toaster } from "../../components/ui/sonner";
+import { useHead } from "@hamur/adapter-react";
+import { applyTheme } from "../../components/theme/apply-theme";
 import "../styles/globals.css";
 
 export default function RootLayout({
@@ -7,15 +7,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-    >
-      {children}
-      <Toaster />
-    </ThemeProvider>
-  );
+  useHead({ script: [{ innerHTML: applyTheme }] });
+
+  return <>{children}</>;
 }

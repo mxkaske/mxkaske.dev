@@ -2,6 +2,9 @@ import { Outlet } from "@hamur/adapter-react";
 import { Footer } from "../../../_components/footer";
 import { Comment } from "../../../../components/content/comment";
 
+// The table keeps its state in the URL, so this page hydrates whole.
+export const meta = { hydrate: "full" };
+
 /**
  * The table is the showcased work and keeps its sans; only the note above it
  * and the footer speak in the site's mono.

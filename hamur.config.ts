@@ -42,26 +42,32 @@ const sectionRedirects =
       )
     : {};
 
-export default defineConfig({
+export default defineConfig(() => ({
   framework: "react",
-  modules: [css, image, contentCollections],
+  use: [
+    css(),
+    image({
+      // Where the photo page's column stops growing.
+      screens: { content: 920 },
+      presets: {
+        // The default is 75, which visibly smears rock and foliage detail once
+        // you look closely. Photographs are the whole point here, so pay the
+        // bytes.
+        photo: { modifiers: { quality: 90 } },
+      },
+    }),
+    contentCollections(),
+  ],
   app: {
+    // Pages ship HTML and CSS; only the live demos (app/islands) load React.
+    hydrate: "islands",
+    speculationRules: { prefetch: "moderate" },
     head: {
       ...head(metadata),
       htmlAttrs: { lang: "en" },
       bodyAttrs: { class: "font-sans antialiased" },
-      // next-themes sets the theme on <html> before React hydrates.
+      // components/theme/apply-theme.ts sets them before the first paint.
       hydrationSafe: ["class", "style"],
-    },
-  },
-  image: {
-    // Where the photo page's column stops growing.
-    screens: { content: 920 },
-    presets: {
-      // The default is 75, which visibly smears rock and foliage detail once
-      // you look closely. Photographs are the whole point here, so pay the
-      // bytes.
-      photo: { modifiers: { quality: 90 } },
     },
   },
   routeRules: sectionRedirects,
@@ -69,4 +75,4 @@ export default defineConfig({
     // It reads its wasm and fallback font from its own folder at run time.
     external: ["@vercel/og"],
   },
-});
+}));

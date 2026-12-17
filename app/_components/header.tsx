@@ -1,8 +1,8 @@
 import { cn } from "../../lib/utils";
 import { Name } from "./name";
 import { Button } from "../../components/content/button";
-import { useEffect, useId, useState } from "react";
-import { Link, useRoute } from "@hamur/adapter-react";
+import { Link, useHead, useRequestURL, useRoute } from "@hamur/adapter-react";
+import header from "./header.script.ts?script";
 
 const level = [
   {
@@ -31,25 +31,16 @@ export function Header({
   className,
   ...props
 }: React.PropsWithChildren<React.HTMLAttributes<HTMLElement>>) {
-  const pathname = useRoute().path;
-  const [active, setActive] = useState<string | null>(null);
+  useHead({ script: [header] });
 
   // In production the section is the subdomain (craft.mxkaske.dev). Anywhere
   // else (the apex domain, localhost, a preview URL) it is the first path
   // segment, and no segment means home.
-  useEffect(() => {
-    const host = window.location.host.split(".")[0];
-    const segment = pathname.split("/")[1];
-    const match = level.find(
-      (item) => item.active === host || item.active === segment,
-    );
-    setActive(match?.active ?? "www");
-  }, [pathname]);
-
-  // On a phone the sections fold into one button; a new page closes it.
-  const [open, setOpen] = useState(false);
-  const navId = useId();
-  useEffect(() => setOpen(false), [pathname]);
+  const host = useRequestURL().host.split(".")[0];
+  const segment = useRoute().path.split("/")[1];
+  const active =
+    level.find((item) => item.active === host || item.active === segment) ??
+    level[0];
 
   return (
     <header
@@ -62,26 +53,24 @@ export function Header({
       <Name />
       {/* Below `sm` the row does not fit beside the name, so it becomes a
         bracketed button that names the current section and lists the rest
-        as rows under the header. The section is only known after mount, so
-        the label stays hidden (but keeps its place) until then, rather than
-        flashing a wrong one. */}
+        as rows under the header (header.script.ts opens it). Without
+        JavaScript the rows are simply there. */}
       <Button
         type="button"
-        aria-expanded={open}
-        aria-controls={navId}
-        onClick={() => setOpen((value) => !value)}
-        className={cn("sm:hidden", !active && "invisible")}
+        aria-expanded={false}
+        aria-controls="sections"
+        className="group peer sm:hidden [@media(scripting:none)]:hidden"
       >
-        {level.find((item) => item.active === active)?.name ?? "menu"}{" "}
-        <span aria-hidden>{open ? "-" : "+"}</span>
+        {active.name}{" "}
+        <span
+          aria-hidden
+          className="before:content-['+'] group-aria-expanded:before:content-['-']"
+        />
       </Button>
       <nav
-        id={navId}
+        id="sections"
         aria-label="Sections"
-        className={cn(
-          "w-full flex-col sm:flex sm:w-auto sm:flex-row sm:gap-[1ch]",
-          open ? "flex" : "hidden",
-        )}
+        className="hidden w-full flex-col peer-aria-expanded:flex sm:flex sm:w-auto sm:flex-row sm:gap-[1ch] [@media(scripting:none)]:flex"
       >
         {level.map((item) => (
           // Bracketed like every button: the brackets turn foreground on
@@ -90,8 +79,7 @@ export function Header({
           <Button key={item.name} asChild className="py-2.5 sm:py-2">
             <Link
               to={item.href}
-              aria-current={active === item.active ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              aria-current={active === item ? "page" : undefined}
             >
               {item.name}
             </Link>

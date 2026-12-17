@@ -1,27 +1,12 @@
-import { useRoute } from "@hamur/adapter-react";
-import { useEffect, useState } from "react";
+import { useHead, useRoute } from "@hamur/adapter-react";
+import views from "./views-number.script.ts?script";
 
 // TODO: use dynamicIO to fetch the views number
 
+/** views-number.script.ts counts the visit and fills in the number. */
 export function ViewsNumber() {
-  const [value, setValue] = useState<number>();
-  const params = useRoute().params as { slug?: string };
+  const { slug } = useRoute().params as { slug?: string };
+  useHead({ script: [views] });
 
-  useEffect(() => {
-    if (!params.slug) return;
-
-    fetch(`/api/views?slug=${params.slug}`)
-      .then((res) => (res.ok ? res.text() : Promise.reject(res.status)))
-      .then((res) => {
-        const parsed = parseInt(res, 10);
-        setValue(Number.isFinite(parsed) ? parsed : 0);
-      })
-      .catch(() => setValue(0));
-  }, [params.slug]);
-
-  return (
-    <span>
-      {value === undefined ? "…" : new Intl.NumberFormat().format(value)} views
-    </span>
-  );
+  return <span data-views={slug}>… views</span>;
 }

@@ -1,6 +1,7 @@
 import { cn } from "../../lib/utils";
 import { Img } from "@hamur/image/react";
-import { useState } from "react";
+import { useHead } from "@hamur/adapter-react";
+import photoImage from "./photo-image.script.ts?script";
 
 type Photo = {
   image: string;
@@ -44,8 +45,7 @@ export function PhotoImage({
   crop,
   children,
 }: PhotoImageProps) {
-  const [loaded, setLoaded] = useState(false);
-  const [settled, setSettled] = useState(false);
+  useHead({ script: [photoImage] });
 
   const resolve = mode === "resolve";
 
@@ -76,27 +76,14 @@ export function PhotoImage({
         sizes={sizes}
         preset="photo"
         preload={priority}
-        // Img replays the load event when `img.complete` is already true, so
-        // this stays reliable for cached images — a raw <img> would miss loads
-        // that finished before hydration.
-        onLoad={() => setLoaded(true)}
-        onTransitionEnd={() => setSettled(true)}
+        data-photo
         className={cn(
-          "relative w-full ease-out motion-reduce:transition-none",
+          "relative w-full ease-out data-[loading]:transition-none motion-reduce:transition-none",
           crop ? "h-full object-cover" : "h-auto",
           resolve
-            ? [
-                "transition-[filter,transform] duration-700",
-                loaded ? "scale-100 blur-none" : "scale-105 blur-[20px]",
-              ]
-            : [
-                "transition-opacity duration-[400ms]",
-                loaded ? "opacity-100" : "opacity-0",
-              ],
+            ? "transition-[filter,transform] duration-700 data-[loading]:scale-105 data-[loading]:blur-[20px] data-[loading]:will-change-[filter,transform]"
+            : "transition-opacity duration-[400ms] data-[loading]:opacity-0",
         )}
-        style={
-          resolve && !settled ? { willChange: "filter, transform" } : undefined
-        }
       />
       {children}
     </div>
