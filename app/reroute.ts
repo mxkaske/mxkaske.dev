@@ -11,5 +11,8 @@ const SECTION_SOURCE =
 export function input(url: URL): string | undefined {
   const section = SECTION_HOST.exec(url.hostname)?.[1];
   if (!section || !SECTION_SOURCE.test(url.pathname)) return undefined;
+  // Without JavaScript a Form posts to the app path, which has the section already.
+  if (url.searchParams.has("_fn") && url.pathname.startsWith(`/${section}/`))
+    return undefined;
   return url.pathname === "/" ? `/${section}` : `/${section}${url.pathname}`;
 }
