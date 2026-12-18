@@ -1,12 +1,12 @@
 import { CalendarDays } from "lucide-react";
 import React from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar";
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
   HoverPortal,
-} from "@/components/ui/hover-card";
+} from "../../ui/hover-card";
 import { people } from "./data";
 
 interface Props {

@@ -2,20 +2,20 @@ import {
   allBrews,
   allCrafts,
   allPhotos,
-} from "@/.content-collections/generated";
-import { formatDay } from "@/lib/formats";
+} from "../.content-collections/generated";
+import { formatDay } from "./formats";
 import {
   SECTIONS,
   type SiteLink,
   building,
   socials,
   versions,
-} from "@/lib/site";
+} from "./site";
 
 /**
  * The markdown twin of every page, for agents and anything else that would
- * rather read text than an app shell. Served by app/api/markdown, which
- * next.config.js routes to for `<path>.md` and for `Accept: text/markdown`.
+ * rather read text than an app shell. Served by server/api/markdown.ts, which
+ * also routes `<path>.md` and `Accept: text/markdown` there.
  *
  * Links between pages of this site point at the `.md` twin, so a reader that
  * starts in markdown stays in markdown.

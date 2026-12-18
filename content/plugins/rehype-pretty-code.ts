@@ -2,7 +2,7 @@ import rehypePrettyCode, { Options } from "rehype-pretty-code";
 import { createCssVariablesTheme } from "shiki";
 
 // One theme whose colours are CSS variables (`--code-*`), so the palette
-// lives in styles/globals.css next to the site's other tokens.
+// lives in app/styles/globals.css next to the site's other tokens.
 const theme = createCssVariablesTheme({
   name: "site",
   variablePrefix: "--code-",

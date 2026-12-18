@@ -2,10 +2,10 @@ import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { type VariantProps, cva } from "class-variance-authority";
 
-import { cn } from "@/lib/utils";
+import { cn } from "../../lib/utils";
 
 /**
- * The site's button: a bracketed word (`.bracketed` in styles/globals.css).
+ * The site's button: a bracketed word (`.bracketed` in app/styles/globals.css).
  * The current choice (`aria-current="page"`, `aria-pressed`) is set bold.
  * Not to be confused with `ui/button`, which the craft demos are built on.
  *

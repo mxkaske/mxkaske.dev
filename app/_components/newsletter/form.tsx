@@ -1,74 +1,79 @@
-"use client";
+import { subscribe, unsubscribe } from "#server";
+import { Form, useAction, useHead } from "@hamur/adapter-react";
+import { Button } from "../../../components/content/button";
+import { Comment } from "../../../components/content/comment";
+import { Input } from "../../../components/content/input";
+import newsletter from "./newsletter.script.ts?script";
+import { UnsubscribeDialog, UnsubscribeTrigger } from "./unsubscribe-dialog";
 
-import { subscribe } from "./action";
-import { useState } from "react";
-import { toast } from "sonner";
-import { generateServerActionPromise } from "@/lib/promise";
-import { Button } from "@/components/content/button";
-import { Comment } from "@/components/content/comment";
-import { Input } from "@/components/content/input";
-import { UnsubscribeDialog } from "./unsubscribe-dialog";
+const SUCCESS = {
+  subscribe: "Thanks for subscribing!",
+  unsubscribe: "Unsubscribed! Feel free to subscribe again at any time.",
+};
+const ERROR = "Something went wrong. Please try again.";
 
-// How to avoid reseting the form: https://github.com/facebook/react/issues/29034#issuecomment-2398001316
-// Send toast notification on submission: https://github.com/vercel/next.js/discussions/67660
-
+/** Works without JavaScript; newsletter.script.ts turns the answer into a toast. */
 export function NewsletterForm() {
-  // Not useTransition: on React 18 it does not wait for the promise, so the
-  // button was never disabled while the request was in flight.
-  const [isPending, setIsPending] = useState(false);
+  const subscribed = useAction(subscribe);
+  const unsubscribed = useAction(unsubscribe);
+  const message =
+    subscribed.error || unsubscribed.error
+      ? ERROR
+      : subscribed.state
+        ? (subscribed.state.message ?? SUCCESS.subscribe)
+        : unsubscribed.state
+          ? (unsubscribed.state.message ?? SUCCESS.unsubscribe)
+          : undefined;
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget as typeof event.currentTarget & {
-      email: HTMLInputElement;
-    };
-    const values = { email: form.email.value };
-
-    if (isPending) return;
-    setIsPending(true);
-    const promise = generateServerActionPromise(subscribe(values));
-    promise.catch(() => {}).finally(() => setIsPending(false));
-    toast.promise(promise, {
-      success: (value) => {
-        return value?.message ?? "Thanks for subscribing!";
-      },
-      loading: "Subscribing…",
-      error: (error) => {
-        if (error instanceof Error) return error.message;
-        return "Something went wrong. Please try again.";
-      },
-    });
-  }
+  useHead({ script: [newsletter] });
 
   return (
-    <div className="space-y-3">
-      <form onSubmit={handleSubmit} className="flex items-baseline gap-[2ch]">
-        <label htmlFor="subscribe-email" className="sr-only">
-          Email
-        </label>
-        <Input
-          id="subscribe-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          placeholder="max@openstatus.dev"
-          required
-        />
-        <Button
-          type="submit"
-          size="flush"
-          disabled={isPending}
-          className="shrink-0"
+    <>
+      <div className="space-y-3">
+        <Form
+          action={subscribe}
+          className="flex items-baseline gap-[2ch]"
+          data-newsletter="/api/subscribe"
+          data-loading="Subscribing…"
+          data-success={SUCCESS.subscribe}
+          data-error={ERROR}
         >
-          Subscribe
-        </Button>
-      </form>
-      <p>
-        <Comment>
-          You will rarely get an email, your address is stored in a simple redis
-          db, and you can <UnsubscribeDialog /> at any time.
-        </Comment>
-      </p>
-    </div>
+          <label htmlFor="subscribe-email" className="sr-only">
+            Email
+          </label>
+          <Input
+            id="subscribe-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="max@openstatus.dev"
+            required
+          />
+          <Button type="submit" size="flush" className="shrink-0">
+            Subscribe
+          </Button>
+        </Form>
+        {message ? <p role="status">{message}</p> : null}
+        <p>
+          <Comment>
+            You will rarely get an email, your address is stored in a simple
+            redis db, and you can <UnsubscribeTrigger /> at any time.
+          </Comment>
+        </p>
+      </div>
+      <UnsubscribeDialog
+        data-newsletter="/api/unsubscribe"
+        data-loading="Unsubscribing…"
+        data-success={SUCCESS.unsubscribe}
+        data-error={ERROR}
+      />
+      {/* A popover, so it also shows above the open dialog. */}
+      <div
+        id="newsletter-toast"
+        popover="manual"
+        role="status"
+        className="fixed inset-auto bottom-4 right-4 m-0 w-[calc(100%-2rem)] border bg-background p-4 text-[13px] font-medium leading-normal text-foreground duration-300 animate-in fade-in-0 slide-in-from-bottom-full empty:hidden sm:bottom-8 sm:right-8 sm:w-[356px]"
+      />
+    </>
   );
 }

@@ -1,6 +1,4 @@
-"use client";
-
-import { cn } from "@/lib/utils";
+import { cn } from "../../../lib/utils";
 import { REGIONS, TAGS, type ColumnSchema } from "./schema";
 import type { DataTableFilterField, Option } from "./types";
 import { subDays, subHours, subMinutes } from "date-fns";

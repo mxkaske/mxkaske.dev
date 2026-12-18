@@ -1,16 +1,14 @@
-"use client";
-
-import useUpdateSearchParams from "@/hooks/use-update-search-params";
+import useUpdateSearchParams from "../../../hooks/use-update-search-params";
 import type { Table } from "@tanstack/react-table";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { DataTableCheckboxFilterField } from "./types";
-import { cn } from "@/lib/utils";
+import { cn } from "../../../lib/utils";
 import { Search } from "lucide-react";
-import { InputWithAddons } from "@/components/ui/input-with-addons";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
+import { InputWithAddons } from "../../ui/input-with-addons";
+import { Label } from "../../ui/label";
+import { Checkbox } from "../../ui/checkbox";
 import { ARRAY_DELIMITER } from "./schema";
+import { useRouter } from "@hamur/adapter-react";
 
 type DataTableFilterCheckboxProps<TData> =
   DataTableCheckboxFilterField<TData> & {

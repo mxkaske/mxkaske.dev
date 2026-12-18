@@ -1,25 +1,23 @@
-"use client";
-
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "../ui/popover";
 import {
   Form,
   FormControl,
   FormField,
   FormItem,
   FormLabel,
-} from "@/components/ui/form";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
+} from "../ui/form";
+import { Textarea } from "../ui/textarea";
+import { Button } from "../ui/button";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { useEffect, useState, useCallback, useRef } from "react";
-import { Kbd } from "@/components/ui/kbd";
+import { Kbd } from "../ui/kbd";
 import { AudioLines, Inbox, LoaderCircle, Mic } from "lucide-react";
 
 type Status = "idle" | "submitting" | "submitted";
