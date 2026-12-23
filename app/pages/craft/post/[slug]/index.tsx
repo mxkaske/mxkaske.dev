@@ -1,4 +1,4 @@
-import { useAsyncData, useHead, useRoute } from "@hamur/adapter-react";
+import { param, read, useData, useHead } from "@hamur/adapter-react";
 import { Content } from "../../../../craft/post/[slug]/content";
 import { formatDay } from "../../../../../lib/formats";
 import { PaginationFooter } from "../../../../../components/content/pagination-footer";
@@ -36,15 +36,11 @@ const head = (post: Item) =>
     },
   });
 
+export const reads = { craft: read(getCraft, { slug: param("slug") }) };
+
 export default function CraftPage() {
-  const { slug } = useRoute().params;
-  const { data, error } = useAsyncData(getCraft, () => ({
-    slug: String(slug),
-  }));
-  if (error) throw error;
-  useHead(data ? head(data.item) : {});
-  if (!data) return null;
-  const { item: post, prev, next } = data;
+  const { item: post, prev, next } = useData(reads).craft;
+  useHead(head(post));
 
   return (
     <article>

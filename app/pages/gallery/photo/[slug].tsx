@@ -1,4 +1,4 @@
-import { useAsyncData, useHead, useRoute } from "@hamur/adapter-react";
+import { param, read, useData, useHead } from "@hamur/adapter-react";
 import { BasicLayout } from "../../../_components/basic-layout";
 import {
   PageHeader,
@@ -56,15 +56,11 @@ const head = (photo: Item) => {
   });
 };
 
+export const reads = { photo: read(getPhoto, { slug: param("slug") }) };
+
 export default function PhotoPage() {
-  const { slug } = useRoute().params;
-  const { data, error } = useAsyncData(getPhoto, () => ({
-    slug: String(slug),
-  }));
-  if (error) throw error;
-  useHead(data ? head(data.item) : {});
-  if (!data) return null;
-  const { item: photo, prev, next } = data;
+  const { item: photo, prev, next } = useData(reads).photo;
+  useHead(head(photo));
 
   // The cap has to be expressed as a width, since the frame keeps the photo's
   // own aspect ratio — and as a share of the container, so it holds at every

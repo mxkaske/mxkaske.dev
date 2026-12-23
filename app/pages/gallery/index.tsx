@@ -3,7 +3,7 @@ import { PhotoImage } from "../../../components/gallery/photo-image";
 import { cn } from "../../../lib/utils";
 import React from "react";
 import { BasicLayout } from "../../_components/basic-layout";
-import { Link, useAsyncData, useHead } from "@hamur/adapter-react";
+import { Link, read, useData, useHead } from "@hamur/adapter-react";
 import { head, type Metadata } from "../../../lib/metadata";
 import { getPhotos } from "#server";
 
@@ -34,8 +34,10 @@ const metadata: Metadata = {
 // skip the placeholder entirely and keep LCP fast.
 const EAGER = 3;
 
+export const reads = { photos: read(getPhotos) };
+
 export default function Page() {
-  const { data: sortedPhotos = [] } = useAsyncData(getPhotos);
+  const { photos: sortedPhotos } = useData(reads);
   useHead(head(metadata));
 
   return (

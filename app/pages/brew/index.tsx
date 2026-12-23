@@ -1,4 +1,4 @@
-import { useAsyncData, useHead } from "@hamur/adapter-react";
+import { read, useData, useHead } from "@hamur/adapter-react";
 import {
   Entry,
   EntryDate,
@@ -33,8 +33,10 @@ const metadata: Metadata = {
   },
 };
 
+export const reads = { brews: read(getBrews) };
+
 export default function Page() {
-  const { data: sortedBrews = [] } = useAsyncData(getBrews);
+  const { brews: sortedBrews } = useData(reads);
   useHead(head(metadata));
 
   return (
