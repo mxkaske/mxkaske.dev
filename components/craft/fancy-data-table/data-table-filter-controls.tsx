@@ -1,5 +1,3 @@
-"use client";
-
 import type { ColumnDef, Table } from "@tanstack/react-table";
 
 import {
@@ -7,18 +5,18 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "../../ui/accordion";
 import type React from "react";
 import type { DataTableFilterField } from "./types";
 import { DataTableFilterResetButton } from "./data-table-filter-reset-button";
 import { DataTableFilterCheckobox } from "./data-table-filter-checkbox";
-import useUpdateSearchParams from "@/hooks/use-update-search-params";
-import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
+import useUpdateSearchParams from "../../../hooks/use-update-search-params";
+import { Button } from "../../ui/button";
 import { DataTableFilterSlider } from "./data-table-filter-slider";
 import { DataTableFilterInput } from "./data-table-filter-input";
 import { DataTableFilterTimerange } from "./data-table-filter-timerange";
 import { X } from "lucide-react";
+import { useRouter } from "@hamur/adapter-react";
 
 // TODO: only pass the columns to generate the filters!
 // https://tanstack.com/table/v8/docs/framework/react/examples/filters

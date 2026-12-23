@@ -1,5 +1,3 @@
-"use client";
-
 import type {
   ColumnDef,
   ColumnFiltersState,
@@ -27,15 +25,15 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "../../ui/table";
 import { DataTableFilterControls } from "./data-table-filter-controls";
 import { DataTablePagination } from "./data-table-pagination";
 import { DataTableFilterCommand } from "./data-table-filter-command";
 import { columnFilterSchema } from "./schema";
 import type { DataTableFilterField } from "./types";
 import { DataTableToolbar } from "./data-table-toolbar"; // TODO: check where to put this
-import { cn } from "@/lib/utils";
-import { useLocalStorage } from "@/hooks/use-local-storage";
+import { cn } from "../../../lib/utils";
+import { useLocalStorage } from "../../../hooks/use-local-storage";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];

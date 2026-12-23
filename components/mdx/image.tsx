@@ -1,4 +1,4 @@
-import { default as NextImage, ImageProps } from "next/image";
+import { Img } from "@hamur/image/react";
 
 // When using Next.js, I'm getting unintented Layout Shifts.
 export function Image({
@@ -9,11 +9,11 @@ export function Image({
     // TODO: how to change height?
     <div className="relative h-64 w-full">
       {/* TODO: put a placeholder `src` in here! */}
-      <NextImage
+      <Img
         src={src || ""}
         alt=""
-        fill={true}
-        className={"m-0 object-cover"}
+        sizes="100vw"
+        className={"absolute inset-0 m-0 h-full w-full object-cover"}
       />
     </div>
   );

@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "../../lib/utils";
 import * as React from "react";
 
 interface CraftWrapperProps extends React.HTMLAttributes<HTMLDivElement> {}

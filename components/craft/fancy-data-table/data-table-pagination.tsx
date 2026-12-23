@@ -1,5 +1,3 @@
-"use client";
-
 import type { Table } from "@tanstack/react-table";
 import {
   ChevronLeft,
@@ -7,7 +5,6 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
 
 import {
   Select,
@@ -15,10 +12,11 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
+} from "../../ui/select";
+import { Button } from "../../ui/button";
 
-import useUpdateSearchParams from "@/hooks/use-update-search-params";
+import useUpdateSearchParams from "../../../hooks/use-update-search-params";
+import { useRouter } from "@hamur/adapter-react";
 
 interface DataTablePaginationProps<TData> {
   table: Table<TData>;

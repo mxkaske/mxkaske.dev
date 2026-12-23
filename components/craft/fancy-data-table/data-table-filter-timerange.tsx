@@ -1,14 +1,12 @@
-"use client";
-
-import useUpdateSearchParams from "@/hooks/use-update-search-params";
+import useUpdateSearchParams from "../../../hooks/use-update-search-params";
 import type { Table } from "@tanstack/react-table";
-import { useRouter } from "next/navigation";
 import { useCallback, useMemo } from "react";
 import type { DataTableTimerangeFilterField } from "./types";
 import { isArrayOfDates } from "./utils";
 import { DatePickerWithRange } from "./date-picker-with-range";
 import type { DateRange } from "react-day-picker";
 import { RANGE_DELIMITER } from "./schema";
+import { useRouter } from "@hamur/adapter-react";
 
 type DataTableFilterTimerangeProps<TData> =
   DataTableTimerangeFilterField<TData> & {

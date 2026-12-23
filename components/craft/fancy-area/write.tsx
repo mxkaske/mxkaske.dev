@@ -1,15 +1,13 @@
-"use client";
-
 import React, { useRef, useState, useEffect, useCallback } from "react";
-import { Textarea } from "@/components/ui/textarea";
+import { Textarea } from "../../ui/textarea";
 import {
   Command,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command";
-import { cn } from "@/lib/utils";
+} from "../../ui/command";
+import { cn } from "../../../lib/utils";
 import { people } from "./data";
 import { getCaretCoordinates, getCurrentWord, replaceWord } from "./utils";
 

@@ -1,19 +1,17 @@
-"use client";
-
-import { Button } from "@/components/ui/button";
+import { Button } from "../../ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "../../ui/tooltip";
 import type { Table } from "@tanstack/react-table";
 import { PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { DataTableViewOptions } from "./data-table-view-options";
-import useUpdateSearchParams from "@/hooks/use-update-search-params";
-import { useRouter } from "next/navigation";
+import useUpdateSearchParams from "../../../hooks/use-update-search-params";
 import { useEffect } from "react";
-import { Kbd } from "@/components/ui/kbd";
+import { Kbd } from "../../ui/kbd";
+import { useRouter } from "@hamur/adapter-react";
 
 interface DataTableToolbarProps<TData> {
   table: Table<TData>;

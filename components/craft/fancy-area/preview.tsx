@@ -1,5 +1,3 @@
-"use client";
-
 import { useProcessor } from "./use-processor";
 
 interface Props {

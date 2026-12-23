@@ -1,5 +1,5 @@
-import { Link, type LinkProps } from "@/components/mdx/link";
-import { cn } from "@/lib/utils";
+import { Link, type LinkProps } from "../mdx/link";
+import { cn } from "../../lib/utils";
 
 /**
  * A dated list: the index pages and the lists on home.
@@ -21,7 +21,7 @@ export function EntryList({
 /**
  * One row, one link: the date, then the title. Nothing is underlined: the
  * row under the pointer is the cursor line, shown in reverse video from edge
- * to edge (`.entry` in styles/globals.css). A row is always one line: a
+ * to edge (`.entry` in app/styles/globals.css). A row is always one line: a
  * title too long for the column is cut with an ellipsis. On touch the row is
  * padded to 44px, since the rows stack with no gap.
  */

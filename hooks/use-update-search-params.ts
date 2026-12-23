@@ -1,8 +1,8 @@
-import { useSearchParams } from "next/navigation";
+import { useRoute } from "@hamur/adapter-react";
 import * as React from "react";
 
 export default function useUpdateSearchParams() {
-  const searchParams = useSearchParams();
+  const searchParams = new URL(useRoute().fullPath, "http://x").search;
 
   /**
    * Get a new searchParams string by merging the current searchParams with a provided key/value pair.
@@ -11,7 +11,7 @@ export default function useUpdateSearchParams() {
   const update = React.useCallback(
     (params: Record<string, unknown>, opts?: { override: boolean }) => {
       const newSearchParams = new URLSearchParams(
-        opts?.override ? undefined : searchParams?.toString(),
+        opts?.override ? undefined : searchParams,
       );
 
       for (const [key, value] of Object.entries(params)) {

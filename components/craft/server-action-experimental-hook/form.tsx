@@ -1,13 +1,11 @@
-"use client";
-
 /* eslint-disable react/no-unescaped-entities */
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { submitEmail } from "./actions";
+import { Input } from "../../ui/input";
+import { Label } from "../../ui/label";
+import { submitEmail } from "#server";
 import { SubmitButton } from "./submit-button";
-import { Suspense, useCallback, useEffect } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import { Form as HamurForm, useRoute } from "@hamur/adapter-react";
 
 export function Form() {
   return (
@@ -18,19 +16,26 @@ export function Form() {
 }
 
 export function FormWithoutSuspense() {
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
-  const router = useRouter();
+  const { fullPath } = useRoute();
+  const [search, setSearch] = useState(
+    () => new URL(fullPath, "http://x").search,
+  );
 
   const resetSearchParams = useCallback(() => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(search);
     console.log({ params });
     params.delete("email");
     params.delete("form");
-    router.replace(`${pathname}?${params.toString()}`);
-  }, [searchParams, router, pathname]);
+    setSearch(params.toString());
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}?${params.toString()}`,
+    );
+  }, [search]);
 
   useEffect(() => {
+    const searchParams = new URLSearchParams(search);
     const form = searchParams.has("form") && searchParams.get("form");
     const email = searchParams.has("email") && searchParams.get("email");
 
@@ -40,13 +45,10 @@ export function FormWithoutSuspense() {
       });
       resetSearchParams();
     }
-  }, [searchParams, resetSearchParams]);
+  }, [search, resetSearchParams]);
 
   return (
-    <form
-      action={submitEmail}
-      className="grid gap-1.5 w-full max-w-sm"
-    >
+    <HamurForm action={submitEmail} className="grid gap-1.5 w-full max-w-sm">
       <div className="grid gap-1.5 w-full">
         <div className="flex gap-1.5 items-end w-full">
           <div className="grid gap-1.5 w-full">
@@ -65,6 +67,6 @@ export function FormWithoutSuspense() {
           Enter any fake email schema.
         </p>
       </div>
-    </form>
+    </HamurForm>
   );
 }

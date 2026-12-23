@@ -14,7 +14,7 @@ export type Input = {
 
 export type Checkbox = {
   type: "checkbox";
-  component?: (props: Option) => JSX.Element | null;
+  component?: (props: Option) => React.JSX.Element | null;
   options?: Option[];
 };
 

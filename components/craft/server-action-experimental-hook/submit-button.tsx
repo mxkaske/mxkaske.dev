@@ -1,8 +1,6 @@
-"use client";
-
-import { Button } from "@/components/ui/button";
-import { useFormStatus } from "react-dom";
+import { Button } from "../../ui/button";
 import { LoadingAnimation } from "./loading-animation";
+import { useFormStatus } from "@hamur/adapter-react";
 
 export function SubmitButton() {
   const { pending } = useFormStatus();

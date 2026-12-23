@@ -1,11 +1,9 @@
-"use client";
-
-import useUpdateSearchParams from "@/hooks/use-update-search-params";
+import useUpdateSearchParams from "../../../hooks/use-update-search-params";
 import type { Table } from "@tanstack/react-table";
-import { useRouter } from "next/navigation";
 import type { DataTableFilterField } from "./types";
-import { Button } from "@/components/ui/button";
+import { Button } from "../../ui/button";
 import { X } from "lucide-react";
+import { useRouter } from "@hamur/adapter-react";
 
 type DataTableFilterResetButtonProps<TData> = DataTableFilterField<TData> & {
   table: Table<TData>;

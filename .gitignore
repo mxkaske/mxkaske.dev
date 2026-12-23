@@ -8,6 +8,10 @@
 # testing
 /coverage
 
+# hamur
+/.hamur/
+/.output/
+
 # next.js
 /.next/
 /out/

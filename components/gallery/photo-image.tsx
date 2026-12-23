@@ -1,8 +1,7 @@
-"use client";
-
-import { cn } from "@/lib/utils";
-import Image from "next/image";
-import { useState } from "react";
+import { cn } from "../../lib/utils";
+import { Img } from "@hamur/image/react";
+import { useHead } from "@hamur/adapter-react";
+import photoImage from "./photo-image.script.ts?script";
 
 type Photo = {
   image: string;
@@ -12,14 +11,9 @@ type Photo = {
   blurDataURL: string;
 };
 
-/**
- * Next defaults to 75, which visibly smears rock and foliage detail once you
- * look closely. Photographs are the whole point here, so pay the bytes.
- */
-const QUALITY = 90;
-
 type PhotoImageProps = {
   photo: Photo;
+  /** `@hamur/image` sizes: `"100vw sm:330px"`. */
   sizes: string;
   priority?: boolean;
   className?: string;
@@ -51,8 +45,7 @@ export function PhotoImage({
   crop,
   children,
 }: PhotoImageProps) {
-  const [loaded, setLoaded] = useState(false);
-  const [settled, setSettled] = useState(false);
+  useHead({ script: [photoImage] });
 
   const resolve = mode === "resolve";
 
@@ -75,35 +68,22 @@ export function PhotoImage({
         className="absolute inset-0 scale-110 bg-cover bg-center blur-xl"
         style={{ backgroundImage: `url(${photo.blurDataURL})` }}
       />
-      <Image
+      <Img
         src={photo.image}
         alt={photo.alt}
         width={photo.width}
         height={photo.height}
         sizes={sizes}
-        quality={QUALITY}
-        priority={priority}
-        // next/image invokes onLoad from a ref callback when `img.complete` is
-        // already true, so this stays reliable for cached images — a raw <img>
-        // would miss loads that finished before hydration.
-        onLoad={() => setLoaded(true)}
-        onTransitionEnd={() => setSettled(true)}
+        preset="photo"
+        preload={priority}
+        data-photo
         className={cn(
-          "relative w-full ease-out motion-reduce:transition-none",
+          "relative w-full ease-out data-[loading]:transition-none motion-reduce:transition-none",
           crop ? "h-full object-cover" : "h-auto",
           resolve
-            ? [
-                "transition-[filter,transform] duration-700",
-                loaded ? "scale-100 blur-none" : "scale-105 blur-[20px]",
-              ]
-            : [
-                "transition-opacity duration-[400ms]",
-                loaded ? "opacity-100" : "opacity-0",
-              ],
+            ? "transition-[filter,transform] duration-700 data-[loading]:scale-105 data-[loading]:blur-[20px] data-[loading]:will-change-[filter,transform]"
+            : "transition-opacity duration-[400ms] data-[loading]:opacity-0",
         )}
-        style={
-          resolve && !settled ? { willChange: "filter, transform" } : undefined
-        }
       />
       {children}
     </div>

@@ -1,15 +1,13 @@
-"use client";
-
-import useUpdateSearchParams from "@/hooks/use-update-search-params";
+import useUpdateSearchParams from "../../../hooks/use-update-search-params";
 import type { Table } from "@tanstack/react-table";
-import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import type { DataTableSliderFilterField } from "./types";
-import { InputWithAddons } from "@/components/ui/input-with-addons";
-import { Label } from "@/components/ui/label";
-import { Slider } from "@/components/ui/slider";
+import { InputWithAddons } from "../../ui/input-with-addons";
+import { Label } from "../../ui/label";
+import { Slider } from "../../ui/slider";
 import { isArrayOfNumbers } from "./utils";
 import { SLIDER_DELIMITER } from "./schema";
+import { useRouter } from "@hamur/adapter-react";
 
 type DataTableFilterSliderProps<TData> = DataTableSliderFilterField<TData> & {
   table: Table<TData>;

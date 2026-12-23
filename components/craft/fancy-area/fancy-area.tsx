@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../ui/tabs";
 import { Write } from "./write";

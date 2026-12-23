@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -10,19 +8,18 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from "@/components/ui/command";
+} from "../../../ui/command";
 import { Search, X } from "lucide-react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "../../../../lib/utils";
 
-import { Kbd } from "@/components/ui/kbd";
+import { Kbd } from "../../../ui/kbd";
 import type { Table } from "@tanstack/react-table";
 import type { z } from "zod";
 import type { DataTableFilterField } from "../types";
 import { deserialize, serializeColumFilters } from "../utils";
-import useUpdateSearchParams from "@/hooks/use-update-search-params";
-import { useRouter } from "next/navigation";
-import { Separator } from "@/components/ui/separator";
+import useUpdateSearchParams from "../../../../hooks/use-update-search-params";
+import { Separator } from "../../../ui/separator";
 import {
   getFieldOptions,
   getFieldValueByType,
@@ -31,7 +28,8 @@ import {
   replaceInputByFieldType,
 } from "./utils";
 import { formatDistanceToNow } from "date-fns";
-import { useLocalStorage } from "@/hooks/use-local-storage";
+import { useLocalStorage } from "../../../../hooks/use-local-storage";
+import { useRouter } from "@hamur/adapter-react";
 
 // FIXME: too many updates
 
